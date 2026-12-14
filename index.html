@@ -3,12 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// 패드처럼 넓은 화면에서는 앱(폭 520)을 통째로 키워서 화면에 꽉 차게 보여 줘요. 폰은 그대로예요.
+// 가로로 돌렸을 때는 문제 화면이 위아래로 모자라지 않을 만큼만(높이 700 이상 남게) 키워요.
+(function () {
+  var meta = document.querySelector('meta[name=viewport]'), APP_W = 520, MIN_H = 700, last = '';
+  var PLAIN = 'width=device-width, initial-scale=1, viewport-fit=cover';
+  function fit() {
+    var sw = screen.width, sh = screen.height;
+    var land = !!(window.matchMedia && window.matchMedia('(orientation: landscape)').matches);
+    var W = land ? Math.max(sw, sh) : Math.min(sw, sh), H = land ? Math.min(sw, sh) : Math.max(sw, sh);
+    var s = Math.min(W / APP_W, H / MIN_H), c = PLAIN;
+    if (s > 1.05) { var vw = Math.round(W / s); c = 'width=' + vw + ', initial-scale=' + (Math.floor(W / vw * 1000) / 1000) + ', viewport-fit=cover'; }
+    if (c !== last) { last = c; meta.setAttribute('content', c); }
+  }
+  fit();
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 60); });
+  window.addEventListener('resize', fit);
+})();
+</script>
 <meta name="theme-color" content="#C6E8F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="개미 구구단">
 <title>개미 구구단</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9C%3C/text%3E%3C/svg%3E">
+<!-- 앱 정보: 안드로이드 크롬에서 '앱 설치'로 크롬 표시 없는 진짜 앱처럼 깔리게 해요.
+     아이폰·아이패드·맥에는 넣지 않아요. 넣으면 홈 화면에 추가할 때 ?k= 가족 코드가 빠지기 때문이에요.
+     (안드로이드 앱은 크롬과 저장 공간을 같이 써서, 크롬에서 가족 링크를 한 번 열면 코드가 앱에도 남아요) -->
+<script>
+(function () {
+  if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) return;
+  var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.appendChild(l);
+})();
+</script>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <!-- 홈 화면 아이콘: index.html과 같은 폴더에 apple-touch-icon.png를 함께 올려 주세요 -->
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -808,7 +836,9 @@ const sfx = {
 
 /* ═══════════════ 읽어 주기 (기기 음성) ═══════════════ */
 const TTS_OK = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-let koVoice = null, curUtter = null;
+// 아이폰·아이패드인지 (아이패드 사파리는 '맥'으로 보여서 터치 여부로 함께 봐요)
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let koVoice = null, curUtter = null, lastStop = 0, sayGen = 0;
 function pickVoice() {
   if (!TTS_OK) return;
   try {
@@ -826,23 +856,33 @@ function say(text, opt) {
   let done = false, guard = 0;
   const fin = () => { if (done) return; done = true; clearTimeout(guard); if (onend && tk === token) onend(); };
   if (!TTS_OK || !data.sound) { guard = later(fin, Math.max(600, text.length * 150)); return; }
-  guard = later(fin, 1600 + text.length * 300);
-  try {
-    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(speakable(text));
-    u.lang = 'ko-KR'; if (koVoice) u.voice = koVoice;
-    u.rate = opt.rate || 0.9; u.pitch = 1.05;
-    u.onend = fin; u.onerror = fin;
-    curUtter = u;
-    speechSynthesis.speak(u);
-  } catch (e) { fin(); }
+  try { if (speechSynthesis.speaking || speechSynthesis.pending) stopSpeech(); } catch (e) {}
+  // 안드로이드 크롬은 말을 멈추자마자 새 말을 시키면 새 말까지 묻혀요. 멈춘 뒤 잠깐(0.25초) 쉬었다 말해요
+  const wait = IOS ? 0 : Math.max(0, lastStop + 250 - Date.now());
+  guard = later(fin, 1600 + text.length * 300 + wait);
+  const my = ++sayGen;
+  const go = () => {
+    if (my !== sayGen || tk !== token) { fin(); return; }   // 그사이 다른 말이나 다른 화면으로 넘어갔으면 건너뛰어요
+    try {
+      const u = new SpeechSynthesisUtterance(speakable(text));
+      // 안드로이드는 목소리를 따로 고르지 않고 기기 기본 한국어 목소리를 써요 (고른 목소리가 없으면 소리가 안 나는 기기가 있어요)
+      u.lang = 'ko-KR'; if (koVoice && IOS) u.voice = koVoice;
+      u.rate = opt.rate || 0.9; u.pitch = 1.05;
+      u.onend = fin; u.onerror = fin;
+      curUtter = u;
+      speechSynthesis.speak(u);
+    } catch (e) { fin(); }
+  };
+  if (wait) setTimeout(go, wait); else go();
 }
-function hush() { if (TTS_OK) { try { speechSynthesis.cancel(); } catch (e) {} } }
+function stopSpeech() { try { speechSynthesis.cancel(); } catch (e) {} lastStop = Date.now(); }
+function hush() { if (TTS_OK) stopSpeech(); }
 let unlocked = false;
 function unlock() {
   if (unlocked) return; unlocked = true;
   audio();
-  if (TTS_OK && data.sound) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ko-KR'; speechSynthesis.speak(u); } catch (e) {} }
+  // 아이폰·아이패드는 첫 터치 때 소리 없는 말을 한 번 해 둬야 나중에 읽어 줘요. 안드로이드는 필요 없어서 하지 않아요
+  if (IOS && TTS_OK && data.sound) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ko-KR'; speechSynthesis.speak(u); } catch (e) {} }
 }
 document.addEventListener('click', unlock, true);
 document.addEventListener('touchend', unlock, {capture: true, passive: true});
