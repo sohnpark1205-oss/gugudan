@@ -639,7 +639,9 @@ function readCode() {
   try { if (k) localStorage.setItem(CODE_KEY, k); else k = cleanCode(localStorage.getItem(CODE_KEY)); } catch (e) {}
   return k.length === 8 ? k : '';
 }
-let syncCode = readCode(), syncState = 'idle', syncAt = 0, syncBusy = null, syncTimer = 0;
+// 플레이스토어 앱으로 열면 주소에 ?from=play가 붙어요. 그때는 두 패드 연결을 끄고, 기록이 기기 밖으로 나가지 않게 해요
+const PLAY = /[?&]from=play(&|$)/.test(location.search);
+let syncCode = PLAY ? '' : readCode(), syncState = 'idle', syncAt = 0, syncBusy = null, syncTimer = 0;
 const syncOn = () => dbReady() && syncCode.length === 8;
 function newCode() {
   const v = new Uint32Array(8);
@@ -1536,7 +1538,7 @@ SCREENS.home = function () {
     <footer class="foot">
       <span class="chip">오늘 맞힌 문제 ${todayCount()}개</span>
       <button class="chip" data-act="sound">${data.sound ? '소리 켜짐' : '소리 꺼짐'}</button>
-      <button class="chip" data-act="sync">${syncLabel()}</button>
+      ${PLAY ? '' : `<button class="chip" data-act="sync">${syncLabel()}</button>`}
       <button class="chip" data-act="reset">기록 지우기</button>
     </footer>`;
   handlers.today = () => startTask(t);
@@ -2745,6 +2747,10 @@ SCREENS.result = function (p) {
 
 /* ═══════════════ 시작 ═══════════════ */
 ART.install(document.getElementById('sprite'));
+// 인터넷이 끊겨도 열리도록 화면 파일을 저장해 둬요 (https 주소에서만, sw.js가 같은 폴더에 있어야 해요)
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
 if (inTop) { try { history.replaceState({ant: 1}, ''); } catch (e) {} }
 render();
 // 다른 패드에서 바뀐 게 있으면 받아서 합치고, 첫 화면이면 다시 그려요
