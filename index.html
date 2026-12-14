@@ -383,6 +383,7 @@ svg{display:block}
 .i-ant{position:absolute;left:0;top:0;z-index:2;width:var(--aw);height:var(--ah);padding:0;color:var(--ant);transition:transform .7s cubic-bezier(.3,.7,.3,1)}
 .i-ant svg{width:100%;height:100%;pointer-events:none}
 .i-ant.fx svg{transform:scaleX(-1)}
+.intro-field.still .i-ant,.intro-field.still .i-group{transition:none!important}
 .i-ant .badge{position:absolute;top:-9px;right:-7px;display:none;place-items:center;min-width:21px;height:21px;padding:0 4px;border-radius:999px;background:var(--sun);box-shadow:0 2px 0 var(--sun-2);font-style:normal;font-size:12.5px;color:var(--ink)}
 .i-ant.counted .badge{display:grid}
 .i-ant.counted{color:#A8501C}
@@ -1939,19 +1940,37 @@ SCREENS.intro = function () {
     <div class="intro-field" id="fld"></div>
     <div class="intro-panel" id="pnl"></div>`;
   const fld = $('#fld'), pnl = $('#pnl'), sd = $('#sd');
-  const W = fld.clientWidth || 340, H = fld.clientHeight || 280;
-  const AW = Math.max(30, Math.min(44, Math.floor(W / 8.4))), AH = Math.round(AW * .75);
-  fld.style.setProperty('--aw', AW + 'px'); fld.style.setProperty('--ah', AH + 'px');
-  function place(a) { a.el.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px)`; }
-  // 4×3 칸에 한 마리씩, 칸 안에서 조금씩 흩어 놓기
+  // 판 크기는 화면이 자리 잡은 뒤에 다시 재서 개미 자리를 맞춰요.
+  // (아이폰에서 처음 잰 폭이 실제보다 넓게 나와 오른쪽 개미가 잘린 적이 있어요. 돌려도 다시 맞춰요)
+  let W = 340, H = 280, AW = 30, AH = 23, geo = null;
+  function measure(w, h) {
+    const r = fld.getBoundingClientRect();
+    W = w || r.width || fld.clientWidth || W; H = h || r.height || fld.clientHeight || H;
+    AW = Math.max(30, Math.min(44, Math.floor(W / 8.4))); AH = Math.round(AW * .75);
+    fld.style.setProperty('--aw', AW + 'px'); fld.style.setProperty('--ah', AH + 'px');
+  }
+  // 흩어져 있을 땐 4×3 칸 안의 제자리, 묶였을 땐 묶음 안의 자리. 어느 쪽이든 판 밖으로 나가지 않게 막아요
+  function place(a) {
+    let x, y;
+    if (a.slot && geo) {
+      const gr = geo.groups[a.slot.g];
+      x = gr.x0 + a.slot.px * (AW + 6); y = gr.y0 + a.slot.py * (AH + 6);
+    } else {
+      const cw = W / 4, ch = H / 3;
+      x = a.col * cw + 6 + a.rx * Math.max(0, cw - AW - 12);
+      y = a.row * ch + 10 + a.ry * Math.max(0, ch - AH - 20);
+    }
+    a.x = Math.max(0, Math.min(W - AW, x)); a.y = Math.max(0, Math.min(H - AH, y));
+    a.el.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px)`;
+  }
+  measure();
   const ants = shuffle(Array.from({length: N}, (_, i) => i)).map((c, i) => {
-    const cw = W / 4, ch = H / 3, col = c % 4, row = Math.floor(c / 4);
     const el = document.createElement('button');
     el.className = 'i-ant' + (Math.random() < .4 ? ' fx' : '');
     el.setAttribute('data-act', 'ant'); el.setAttribute('data-i', i); el.setAttribute('aria-label', '개미');
     el.innerHTML = '<svg viewBox="0 0 48 36" aria-hidden="true"><use href="#ant" xlink:href="#ant"/></svg><i class="badge"></i>';
     fld.appendChild(el);
-    const a = {el: el, x: col * cw + 6 + Math.random() * Math.max(0, cw - AW - 12), y: row * ch + 10 + Math.random() * Math.max(0, ch - AH - 20), n: 0, g: -1};
+    const a = {el: el, col: c % 4, row: Math.floor(c / 4), rx: Math.random(), ry: Math.random(), slot: null, x: 0, y: 0, n: 0, g: -1};
     place(a);
     return a;
   });
@@ -1959,42 +1978,75 @@ SCREENS.intro = function () {
     pnl.innerHTML = html;
     sd.innerHTML = [0, 1, 2, 3].map(i => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
   }
-  // size마리씩 묶기: 가까운 개미부터 자리로 옮기고 묶음 동그라미를 그려요
-  function groupInto(size) {
-    k = size;
-    const g = N / size, cols = g === 4 ? 2 : g === 6 ? 3 : g, rows = Math.ceil(g / cols);
-    const shape = {2: [[0, 0], [1, 0]], 3: [[0, 0], [1, 0], [.5, 1]], 4: [[0, 0], [1, 0], [0, 1], [1, 1]], 6: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]]}[size];
+  // size마리씩 묶을 때의 자리: 묶음마다 칸 가운데에 모여요
+  const SHAPES = {2: [[0, 0], [1, 0]], 3: [[0, 0], [1, 0], [.5, 1]], 4: [[0, 0], [1, 0], [0, 1], [1, 1]], 6: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]]};
+  function computeGeo(size) {
+    const g = N / size, cols = g === 4 ? 2 : g === 6 ? 3 : g, rows = Math.ceil(g / cols), shape = SHAPES[size];
     const ic = Math.max.apply(null, shape.map(p => p[0])) + 1, ir = Math.max.apply(null, shape.map(p => p[1])) + 1;
     const gap = 6, gw = ic * AW + (ic - 1) * gap, gh = ir * AH + (ir - 1) * gap, cellW = W / cols, cellH = H / rows;
-    const slots = [], groups = [];
+    const groups = [];
     for (let gi = 0; gi < g; gi++) {
       const cx = (gi % cols) * cellW + cellW / 2, cy = Math.floor(gi / cols) * cellH + cellH / 2 + 6;
-      const x0 = cx - gw / 2, y0 = cy - gh / 2;
-      groups.push({x: x0 - 12, y: y0 - 12, w: gw + 24, h: gh + 24});
-      shape.forEach(p => slots.push({x: x0 + p[0] * (AW + gap), y: y0 + p[1] * (AH + gap), g: gi}));
+      groups.push({x0: cx - gw / 2, y0: cy - gh / 2, box: {x: cx - gw / 2 - 12, y: cy - gh / 2 - 12, w: gw + 24, h: gh + 24}});
     }
+    return {g: g, shape: shape, groups: groups};
+  }
+  const boxStyle = b => `left:${b.x.toFixed(1)}px;top:${b.y.toFixed(1)}px;width:${b.w.toFixed(1)}px;height:${b.h.toFixed(1)}px`;
+  // size마리씩 묶기: 가까운 개미부터 자리로 옮기고 묶음 동그라미를 그려요
+  function groupInto(size) {
+    k = size; geo = computeGeo(size);
+    const slots = [];
+    geo.groups.forEach((gr, gi) => geo.shape.forEach(p => slots.push({g: gi, px: p[0], py: p[1], x: gr.x0 + p[0] * (AW + 6), y: gr.y0 + p[1] * (AH + 6)})));
     const free = ants.slice();
     slots.forEach((sl, si) => {
       let best = 0, bd = Infinity;
       free.forEach((a, ai) => { const d = (a.x - sl.x) * (a.x - sl.x) + (a.y - sl.y) * (a.y - sl.y); if (d < bd) { bd = d; best = ai; } });
       const a = free.splice(best, 1)[0];
-      a.x = sl.x; a.y = sl.y; a.g = sl.g;
+      a.slot = {g: sl.g, px: sl.px, py: sl.py}; a.g = sl.g;
       a.el.style.transitionDelay = (si * 25) + 'ms';
       a.el.classList.remove('counted');
       place(a);
     });
     fld.querySelectorAll('.i-group').forEach(e => e.remove());
-    groups.forEach((gr, gi) => {
+    geo.groups.forEach((gr, gi) => {
       const e = document.createElement('button');
       e.className = 'i-group';
       e.setAttribute('data-act', 'group'); e.setAttribute('data-g', gi); e.setAttribute('aria-label', (gi + 1) + '번째 묶음');
-      e.style.cssText = `left:${gr.x.toFixed(1)}px;top:${gr.y.toFixed(1)}px;width:${gr.w.toFixed(1)}px;height:${gr.h.toFixed(1)}px`;
+      e.style.cssText = boxStyle(gr.box);
       e.innerHTML = '<i class="g-count"></i>';
       fld.insertBefore(e, fld.firstChild);
       requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('show')));
     });
-    layout = {g: g, counted: new Set()};
+    layout = {g: geo.g, counted: new Set()};
   }
+  // 판 크기가 바뀌면(처음 자리 잡을 때, 화면을 돌릴 때) 움직임 없이 바로 다시 놓아요
+  function relayout(w, h) {
+    if (!fld.isConnected) return;
+    const w0 = W, h0 = H;
+    measure(w, h);
+    if (Math.abs(W - w0) < 1 && Math.abs(H - h0) < 1) return;
+    fld.classList.add('still');
+    if (geo) {
+      geo = computeGeo(k);
+      fld.querySelectorAll('.i-group').forEach(e => { const gr = geo.groups[+e.getAttribute('data-g')]; if (gr) e.style.cssText = boxStyle(gr.box); });
+    }
+    ants.forEach(place);
+    void fld.offsetWidth;
+    requestAnimationFrame(() => requestAnimationFrame(() => fld.classList.remove('still')));
+  }
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(en => {
+      if (!fld.isConnected) { ro.disconnect(); return; }
+      const r = en[0] && en[0].contentRect;
+      relayout(r && r.width, r && r.height);
+    });
+    ro.observe(fld);
+  } else {
+    const onR = () => { if (!fld.isConnected) { window.removeEventListener('resize', onR); return; } relayout(); };
+    window.addEventListener('resize', onR);
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => relayout()));
+  later(() => relayout(), 500);
   function markGroup(gi, total) {
     const e = fld.querySelector(`.i-group[data-g="${gi}"]`);
     if (e) { e.classList.add('counted'); e.querySelector('.g-count').textContent = total; }
