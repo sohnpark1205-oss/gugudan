@@ -362,6 +362,19 @@ svg{display:block}
 .chip-k.on{background:var(--sun);box-shadow:0 3px 0 var(--sun-2)}
 .intro-panel .btn{width:100%;margin-top:auto}
 
+/* ───────── 두 패드 연결 ───────── */
+.sync .sy-p{font-family:var(--plain);font-size:14px;line-height:1.55;color:var(--ink-2);margin-bottom:12px;word-break:keep-all}
+.sync .sy-p b{font-family:var(--font);font-weight:400;color:var(--ink)}
+.sync .sy-code{font-size:40px;letter-spacing:3px;text-align:center;color:var(--leaf-2);margin:4px 0}
+.sync .sy-state{font-family:var(--plain);font-size:13px;color:var(--ink-2);text-align:center;min-height:18px}
+.sync .sy-or{font-family:var(--plain);font-size:13px;color:var(--ink-2);text-align:center;margin:18px 0 8px}
+.sync .sy-row{display:flex;gap:8px}
+.sync .sy-in{flex:1;min-width:0;height:56px;padding:0 10px;border-radius:16px;border:2px solid var(--light-edge);background:#fff;color:var(--ink);font:inherit;font-size:24px;letter-spacing:2px;text-align:center;text-transform:uppercase}
+.sync .sy-in:focus{outline:none;border-color:var(--sun)}
+.sync .sy-row .btn{width:auto;margin-top:0;min-height:56px;padding:0 22px}
+.sync .sy-link{font-family:var(--plain);font-size:12px;color:var(--ink-2);text-align:center;word-break:break-all;margin-top:8px;-webkit-user-select:all;user-select:all}
+.sync .btn-link{display:block;margin:8px auto 0}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -506,7 +519,143 @@ function load() {
   return fresh();
 }
 let data = load();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+function save() { saveLocal(); scheduleSync(); }
+
+/* ═══════════════ 두 패드에서 같이 쓰기 (Firebase Realtime Database) ═══════════════ */
+// 가족 달력과 같은 Firebase 프로젝트(sohnpark-cde70)의 Realtime Database
+const DB_NAME = 'sohnpark-cde70-default-rtdb';
+// 데이터베이스가 있는 지역에 따라 주소가 달라서, 세 곳 중 맞는 주소를 찾아 기억해 둬요
+const DB_HOSTS = ['https://' + DB_NAME + '.firebaseio.com',
+  'https://' + DB_NAME + '.asia-southeast1.firebasedatabase.app',
+  'https://' + DB_NAME + '.europe-west1.firebasedatabase.app'];
+const DB_KEY = 'ant-gugudan-db';
+let dbBase = (() => { try { const v = localStorage.getItem(DB_KEY) || ''; return DB_HOSTS.indexOf(v) >= 0 || /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.firebasedatabase\.app$/.test(v) ? v : ''; } catch (e) { return ''; } })();
+const SYNC_ROOT = 'gugudan';                 // 데이터베이스 안에서 쓰는 자리: gugudan/연결코드
+const CODE_KEY = 'ant-gugudan-code';
+const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const dbReady = () => !!DB_NAME;
+async function findBase() {
+  if (dbBase) return dbBase;
+  for (const h of DB_HOSTS) {
+    try {
+      const r = await fetch(h + '/' + SYNC_ROOT + '/' + syncCode + '.json', {cache: 'no-store'});
+      if (r.status === 200 || r.status === 401 || r.status === 403) { dbBase = h; break; }
+      const m = (await r.text()).match(/https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.firebasedatabase\.app/i);   // "다른 지역에 있어요" 안내 주소
+      if (m) { dbBase = m[0].toLowerCase(); break; }
+    } catch (e) { /* 다음 주소로 */ }
+  }
+  if (dbBase) { try { localStorage.setItem(DB_KEY, dbBase); } catch (e) {} }
+  return dbBase;
+}
+const cleanCode = v => String(v || '').toUpperCase().replace(/[^A-Z2-9]/g, '');
+function readCode() {
+  let k = '';
+  try { k = cleanCode(new URLSearchParams(location.search).get('k')); } catch (e) {}
+  if (k.length !== 8) k = '';
+  try { if (k) localStorage.setItem(CODE_KEY, k); else k = cleanCode(localStorage.getItem(CODE_KEY)); } catch (e) {}
+  return k.length === 8 ? k : '';
+}
+let syncCode = readCode(), syncState = 'idle', syncAt = 0, syncBusy = null, syncTimer = 0;
+const syncOn = () => dbReady() && syncCode.length === 8;
+function newCode() {
+  const v = new Uint32Array(8);
+  try { crypto.getRandomValues(v); } catch (e) { for (let i = 0; i < 8; i++) v[i] = Math.floor(Math.random() * 1e9); }
+  return Array.from(v, x => CODE_ABC[x % CODE_ABC.length]).join('');
+}
+const fmtCode = c => c.slice(0, 4) + '-' + c.slice(4);
+function dayNum(d) {
+  const p = String(d || '').split('-').map(Number);
+  return p.length === 3 && p.every(n => n > 0) ? p[0] * 10000 + p[1] * 100 + p[2] : 0;
+}
+// 다른 기기 기록(R)을 이 기기 기록(L)에 합쳐요. 자란 단계는 큰 쪽, 도감은 합치고, 지운 기록은 따라가요.
+function mergeInto(L, R) {
+  if (!R || typeof R !== 'object') return false;
+  const ra = L.resetAt || 0, rb = R.resetAt || 0;
+  if (rb > ra) {
+    const keepSound = L.sound;
+    Object.keys(L).forEach(k => { delete L[k]; });
+    Object.assign(L, fresh(), JSON.parse(JSON.stringify(R)), {sound: keepSound});
+    return true;
+  }
+  if (ra > rb) return false;
+  let changed = false;
+  L.facts = L.facts || {};
+  Object.keys(R.facts || {}).forEach(k => {
+    const y = R.facts[k] || {}, x = L.facts[k];
+    if (!x) { L.facts[k] = Object.assign({s: 0, c: 0, w: 0, r: 0}, y); changed = true; return; }
+    const before = JSON.stringify(x);
+    if ((y.t || 0) > (x.t || 0)) { x.r = y.r || 0; x.t = y.t; }
+    x.s = Math.max(x.s || 0, y.s || 0); x.c = Math.max(x.c || 0, y.c || 0); x.w = Math.max(x.w || 0, y.w || 0);
+    if (JSON.stringify(x) !== before) changed = true;
+  });
+  L.steps = L.steps || {};
+  Object.keys(R.steps || {}).forEach(k => {
+    const y = R.steps[k] || {}, x = L.steps[k] || (L.steps[k] = {learn: false, recite: false});
+    if (y.learn && !x.learn) { x.learn = true; changed = true; }
+    if (y.recite && !x.recite) { x.recite = true; changed = true; }
+  });
+  if (R.intro && !L.intro) { L.intro = true; changed = true; }
+  L.story = L.story || {n: 0};
+  if (R.story && (R.story.n || 0) > (L.story.n || 0)) { L.story.n = R.story.n; changed = true; }
+  L.dex = L.dex || {got: {}, day: ''}; L.dex.got = L.dex.got || {};
+  const rg = (R.dex && R.dex.got) || {};
+  Object.keys(rg).forEach(id => {
+    const mine = L.dex.got[id];
+    if (!mine || (dayNum(rg[id]) && dayNum(rg[id]) < dayNum(mine))) { if (mine !== rg[id]) { L.dex.got[id] = rg[id]; changed = true; } }
+  });
+  if (R.dex && dayNum(R.dex.day) > dayNum(L.dex.day)) { L.dex.day = R.dex.day; changed = true; }
+  const rd = R.day || {d: '', n: 0};
+  L.day = L.day || {d: '', n: 0};
+  if (rd.d === L.day.d) { if ((rd.n || 0) > (L.day.n || 0)) { L.day.n = rd.n; changed = true; } }
+  else if (dayNum(rd.d) > dayNum(L.day.d)) { L.day = {d: rd.d, n: rd.n || 0}; changed = true; }
+  return changed;
+}
+const remoteURL = () => dbBase + '/' + SYNC_ROOT + '/' + syncCode + '.json';
+// 받아서 합치고 → 합친 걸 다시 올려요
+function syncNow() {
+  if (!syncOn()) return Promise.resolve(false);
+  if (syncBusy) return syncBusy;
+  syncState = 'busy'; updateSyncChip();
+  syncBusy = (async () => {
+    let changed = false;
+    try {
+      if (!(await findBase())) throw {status: 0};
+      const r = await fetch(remoteURL(), {cache: 'no-store'});
+      if (r.status === 401 || r.status === 403) throw {denied: true};
+      if (!r.ok) throw {status: r.status};
+      changed = mergeInto(data, await r.json());
+      saveLocal();
+      const body = JSON.parse(JSON.stringify(data));
+      delete body.sound;
+      const w = await fetch(remoteURL(), {method: 'PUT', body: JSON.stringify(body)});
+      if (w.status === 401 || w.status === 403) throw {denied: true};
+      if (!w.ok) throw {status: w.status};
+      syncState = 'ok'; syncAt = Date.now();
+    } catch (e) { syncState = e && e.denied ? 'denied' : 'err'; }
+    syncBusy = null;
+    updateSyncChip();
+    return changed;
+  })();
+  return syncBusy;
+}
+function scheduleSync() {
+  if (!syncOn()) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { syncNow(); }, 1500);
+}
+function syncLabel() {
+  if (!syncOn()) return '두 패드 연결';
+  return syncState === 'err' || syncState === 'denied' ? '연결 확인 필요' : '두 패드 연결됨';
+}
+function updateSyncChip() { const c = document.querySelector('.foot [data-act=sync]'); if (c) c.textContent = syncLabel(); }
+function syncStateText() {
+  if (syncState === 'busy') return '저장하는 중…';
+  if (syncState === 'denied') return 'Firebase 규칙에 gugudan 자리를 추가해야 해요.';
+  if (syncState === 'err') return '인터넷 연결을 확인해 주세요. 연결되면 다시 저장해요.';
+  if (syncAt) { const d = new Date(syncAt); return `마지막 저장 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2, '0')}분`; }
+  return '';
+}
 
 const fk = (a, b) => a + 'x' + b;
 // s: 자란 단계(0 알 ~ 3 개미), c: 한 번에 맞힌 횟수, w: 틀린 횟수, r: 다시 풀 문제인지
@@ -741,6 +890,31 @@ function startTask(t, replace) {
   else go('quiz', {mode: 'all'}, replace);
 }
 
+function shareLink() { return location.href.split('#')[0].split('?')[0] + '?k=' + syncCode; }
+function copyText(t) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(() => true, () => false); } catch (e) {}
+  return Promise.resolve(false);
+}
+function openSyncSheet() {
+  let body;
+  if (!dbReady()) {
+    body = '<p class="sy-p">아직 Firebase 데이터베이스 이름이 비어 있어요. 파일 위쪽 <b>DB_NAME</b>을 확인해 주세요.</p>';
+  } else if (!syncCode) {
+    body = `<p class="sy-p">같은 코드로 연결한 패드끼리 키운 개미, 도감, 이야기 문제 기록을 함께 저장해요.</p>
+      <button class="btn btn-main" data-act="syncStart">이 패드에서 시작하기</button>
+      <p class="sy-or">다른 패드에서 이미 시작했다면 코드를 넣어 주세요</p>
+      <div class="sy-row"><input id="syIn" class="sy-in" maxlength="9" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD-EFGH" aria-label="연결 코드"><button class="btn btn-soft" data-act="syncJoin">연결</button></div>`;
+  } else {
+    body = `<p class="sy-p">이 코드로 연결한 패드끼리 기록이 함께 저장돼요.</p>
+      <div class="sy-code">${fmtCode(syncCode)}</div>
+      <p class="sy-state">${syncStateText()}</p>
+      <button class="btn btn-main" data-act="syncShare">다른 패드로 링크 보내기</button>
+      <p class="sy-link">${shareLink()}</p>
+      <button class="btn-link" data-act="syncOff">이 패드 연결 끊기</button>`;
+  }
+  openSheet('hint', `<div class="sync"><div class="hint-head"><b>두 패드에서 같이 쓰기</b></div>${body}<button class="btn btn-soft" data-act="closeHint">닫기</button></div>`, true);
+}
+
 /* ═══════════════ 홈: 개미굴 ═══════════════ */
 function grassPath() {
   let d = 'M0 34', x = 0, i = 0;
@@ -856,6 +1030,7 @@ SCREENS.home = function () {
     <footer class="foot">
       <span class="chip">오늘 맞힌 문제 ${todayCount()}개</span>
       <button class="chip" data-act="sound">${data.sound ? '소리 켜짐' : '소리 꺼짐'}</button>
+      <button class="chip" data-act="sync">${syncLabel()}</button>
       <button class="chip" data-act="reset">기록 지우기</button>
     </footer>`;
   handlers.today = () => startTask(t);
@@ -865,6 +1040,34 @@ SCREENS.home = function () {
     go('story', {});
   };
   handlers.dex = () => go('dex', {});
+  handlers.sync = () => openSyncSheet();
+  handlers.syncStart = async () => {
+    syncCode = newCode();
+    try { localStorage.setItem(CODE_KEY, syncCode); } catch (e) {}
+    openSyncSheet();
+    await syncNow();
+    if (sheetEl) openSyncSheet();
+  };
+  handlers.syncJoin = async () => {
+    const v = cleanCode(($('#syIn') || {}).value);
+    if (v.length !== 8) { toast('코드 8자리를 확인해 주세요'); return; }
+    syncCode = v;
+    try { localStorage.setItem(CODE_KEY, v); } catch (e) {}
+    await syncNow();
+    if (syncState === 'ok') { closeSheet(); render(); toast('연결됐어요! 두 패드 기록을 합쳤어요'); }
+    else openSyncSheet();
+  };
+  handlers.syncShare = () => {
+    const url = shareLink();
+    if (navigator.share) { navigator.share({title: '개미 구구단', url: url}).catch(() => {}); return; }
+    copyText(url).then(ok => toast(ok ? '링크를 복사했어요' : '아래 링크를 길게 눌러 복사해 주세요'));
+  };
+  handlers.syncOff = () => {
+    syncCode = '';
+    try { localStorage.removeItem(CODE_KEY); } catch (e) {}
+    closeSheet(); render(); toast('이 패드는 이제 혼자 저장해요');
+  };
+  handlers.closeHint = () => closeSheet();
   handlers.dan = el => go('dan', {a: +el.getAttribute('data-a')});
   handlers.sound = el => { data.sound = !data.sound; save(); hush(); el.textContent = data.sound ? '소리 켜짐' : '소리 꺼짐'; };
   let armed = false;
@@ -874,7 +1077,7 @@ SCREENS.home = function () {
       later(() => { armed = false; el.textContent = '기록 지우기'; el.classList.remove('warn'); }, 3000);
       return;
     }
-    data = fresh(); save(); render();
+    data = fresh(); data.resetAt = Date.now(); save(); render();
   };
   requestAnimationFrame(drawTunnels);
 };
@@ -1128,6 +1331,7 @@ SCREENS.quiz = function (p) {
     if (locked || !input || !cur) return;
     locked = true;
     const x = cur[0], y = cur[1], k = fk(x, y), f = fact(x, y);
+    f.t = Date.now();
     const ans = mode === 'blank' ? y : x * y;
     const first = !R.tries[k], hinted = R.hinted.has(k), myQ = qid;
     R.tries[k] = (R.tries[k] || 0) + 1;
@@ -1587,7 +1791,7 @@ SCREENS.story = function (p) {
     }
     // 틀렸을 때: 왜 그런지 보여 주고 조금 뒤에 다시 내요
     queue.splice(Math.min(2, queue.length), 0, ci);
-    if (v === 'calc' && !add) { const f = fact(P.a, P.b); f.w++; f.r = 1; }
+    if (v === 'calc' && !add) { const f = fact(P.a, P.b); f.w++; f.r = 1; f.t = Date.now(); }
     save(); sfx.soft();
     let big, small, pic = '';
     if (v === 'op') {
@@ -1886,6 +2090,16 @@ SCREENS.result = function (p) {
 /* ═══════════════ 시작 ═══════════════ */
 if (inTop) { try { history.replaceState({ant: 1}, ''); } catch (e) {} }
 render();
+// 다른 패드에서 바뀐 게 있으면 받아서 합치고, 첫 화면이면 다시 그려요
+function refreshIfIdle(changed) {
+  if (!changed || sheetEl || revealEl) return;
+  const sc = stack[stack.length - 1].screen;
+  if (sc === 'home' || sc === 'dex' || sc === 'dan') render();
+}
+if (syncOn()) syncNow().then(refreshIfIdle);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && syncOn()) syncNow().then(refreshIfIdle);
+});
 })();
 </script>
 </body>
