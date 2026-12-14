@@ -76,6 +76,7 @@ svg{display:block}
 .title-row h1 svg{width:44px;height:33px;color:var(--ant)}
 .grown{flex:none;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.75);border-radius:999px;padding:6px 12px 6px 8px;font-size:19px}
 .grown svg{width:30px;height:23px;color:var(--ant)}
+.grown .ammo{width:26px;height:26px}
 .grown small{font-size:14px;color:var(--ink-2)}
 .today{position:relative;z-index:1;margin-top:14px;background:rgba(255,255,255,.86);border-radius:26px;padding:16px 16px 16px 18px;box-shadow:0 12px 26px -18px rgba(30,90,110,.6)}
 .today-q{font-size:25px;line-height:1.25;word-break:keep-all}
@@ -99,8 +100,7 @@ svg{display:block}
 .ch-num{grid-row:1/3;font-size:38px;line-height:1;display:flex;align-items:baseline;padding-left:2px}
 .ch-num small{font-size:16px;margin-left:2px}
 .chamber.done .ch-num{color:var(--leaf-2)}
-.ch-brood{display:grid;grid-template-columns:repeat(3,22px);gap:2px 3px;justify-content:end}
-.ch-brood .st{width:22px;height:22px}
+.ch-board{display:block;justify-self:end;width:72px;height:72px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px rgba(130,80,30,.28)}
 .ch-cap{grid-column:2;justify-self:end;font-family:var(--plain);font-size:12.5px;color:var(--ink-2);margin-top:5px}
 .chamber.done .ch-cap{color:var(--leaf-2)}
 .chamber .crown{position:absolute;left:14px;top:-13px;width:34px;height:20px}
@@ -111,13 +111,31 @@ svg{display:block}
 .chip.warn{background:#FFE0D0;color:#8A3B1D;border-color:#F3B79E}
 
 /* ───────── 단 화면 ───────── */
-.brood-room{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;border-radius:26px;background:radial-gradient(rgba(60,28,8,.14) 1.5px,transparent 2px) 0 0/22px 22px,var(--soil)}
+/* 화석 조각 그림: 문제 9개 = 그림 9조각 (흙 → 화석 → 밑그림 → 복원) */
+.tic{display:block;flex:none;width:40px;height:40px;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(90,50,20,.26)}
+.tic svg,.ch-board svg,.board svg,.fb-board svg{display:block;width:100%;height:100%}
+.dig{padding:10px;border-radius:26px;background:radial-gradient(rgba(60,28,8,.14) 1.5px,transparent 2px) 0 0/22px 22px,var(--soil)}
+.board{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1/1;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px rgba(80,40,12,.22)}
+.bgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.bl{position:relative;display:flex;align-items:flex-end;padding:6px}
+.bl span{font-size:15px;line-height:1;padding:4px 7px 3px;border-radius:9px;background:rgba(255,248,232,.92);box-shadow:0 1px 0 rgba(90,45,15,.18);white-space:nowrap}
+.bl.s3 span{font-size:12.5px;color:var(--ink-2);background:rgba(255,255,255,.62)}
+.bl.up{animation:glow 1s ease-in-out .5s 2 both}
+.bl.up::after{content:"짠!";position:absolute;top:6px;right:6px;font-size:12px;line-height:1;background:var(--leaf);color:#fff;border-radius:999px;padding:3px 6px;animation:popin .5s .4s both}
+@keyframes glow{0%,100%{box-shadow:inset 0 0 0 3px var(--sun)}50%{box-shadow:inset 0 0 0 5px var(--sun),inset 0 0 22px rgba(255,197,58,.75)}}
+.board .sk{position:absolute;inset:0;transition:opacity .6s}
+.board:not(.cover) .sk{opacity:0;pointer-events:none}
+.dig-cap{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 10px;margin-top:10px;color:var(--soil-ink);font-size:22px;text-align:center}
+.dig-cap small{font-family:var(--plain);font-size:13px;opacity:.9}
+.dig-cap .btn-link{color:var(--soil-ink);padding:4px 2px;font-size:13px}
 .cell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;background:var(--cave);border-radius:22px 26px 24px 20px/20px 22px 26px 24px;box-shadow:inset 0 5px 0 rgba(130,80,30,.12)}
 .cell .st{width:46px;height:40px}
 .cell span{font-size:16px;color:var(--ink-2);white-space:nowrap}
 .cell.s3 span{color:var(--ink)}
 .grow-note{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;font-family:var(--plain);font-size:13.5px;color:var(--ink-2);margin:12px 0 2px}
-.grow-note .st{width:24px;height:22px}
+.grow-note .gn-lead{flex-basis:100%;text-align:center;margin-bottom:4px}
+.grow-note .gn{display:inline-flex;align-items:center;gap:4px;margin:0 1px}
+.grow-note .tic{width:24px;height:24px;border-radius:6px}
 .grow-note i{font-style:normal;font-family:var(--font);color:var(--cave-wall);font-size:16px}
 .path{margin-top:10px;background:var(--light);border-radius:24px;padding:4px 12px;box-shadow:0 4px 0 var(--light-edge)}
 .path-step{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 2px;border-bottom:2px dashed #EBD4A9}
@@ -132,7 +150,7 @@ svg{display:block}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 0 12px}
 .level{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 9px;border-radius:18px;background:var(--sand)}
 .level:active{transform:translateY(2px)}
-.level .st{width:40px;height:34px}
+.level .tic{width:38px;height:38px;margin-bottom:3px}
 .level b{font-size:19px;font-weight:400}
 .level span{font-family:var(--plain);font-size:11.5px;color:var(--ink-2)}
 .level.rec{background:var(--sun-soft);box-shadow:0 0 0 3px var(--sun)}
@@ -191,7 +209,7 @@ svg{display:block}
 .qz-count{flex:none;min-width:48px;text-align:right;font-size:17px;color:var(--ink-2)}
 .qz{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:190px}
 .qz-who{display:flex;align-items:center;gap:6px;font-family:var(--plain);font-size:13.5px;color:var(--ink-2)}
-.qz-who .st{width:34px;height:30px}
+.qz-who .tic{width:30px;height:30px;border-radius:8px}
 .qz-q{display:flex;align-items:center;justify-content:center;gap:.18em;font-size:clamp(44px,14.5vw,64px);line-height:1;margin:14px 0;white-space:nowrap}
 .qz-q .op{color:var(--ink-2);font-size:.8em}
 .slot{display:inline-grid;place-items:center;min-width:1.5em;height:1.3em;padding:0 .14em;border-radius:.34em;background:#E3BC82;box-shadow:inset 0 .09em 0 rgba(90,45,15,.28);color:var(--ink)}
@@ -225,10 +243,8 @@ svg{display:block}
 .sheet.wrong .fb-big{color:#A35A12}
 .fb-sub{font-size:21px;margin-top:6px;line-height:1.25}
 .fb-sub small{display:block;font-family:var(--plain);font-size:13.5px;color:var(--ink-2);margin-top:4px;line-height:1.45;word-break:keep-all}
-.fb-grow{flex:none;display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.75);border-radius:18px;padding:8px 10px}
-.fb-grow .st{width:40px;height:36px}
-.fb-grow .arrow{color:var(--cave-wall);font-size:20px}
-.fb-grow .new{animation:popin .55s .2s both}
+.fb-board{position:relative;flex:none;width:80px;height:80px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px #fff}
+.fb-board .hl{position:absolute;width:33.34%;height:33.34%;border-radius:4px;box-shadow:0 0 0 2.5px var(--sun),inset 0 0 0 1px #fff;animation:popin .55s .2s both}
 @keyframes popin{0%{transform:scale(0) rotate(-25deg)}70%{transform:scale(1.25)}100%{transform:none}}
 .sheet .btn{width:100%;margin-top:14px}
 .backdrop{position:fixed;inset:0;z-index:19;background:rgba(58,35,20,.3);animation:fade .2s both}
@@ -247,8 +263,10 @@ svg{display:block}
 .res .sub{font-family:var(--plain);font-size:14.5px;color:var(--ink-2);margin-top:6px;word-break:keep-all}
 .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin:16px 0 4px;padding:10px;border-radius:26px;background:radial-gradient(rgba(60,28,8,.14) 1.5px,transparent 2px) 0 0/22px 22px,var(--soil)}
 .res-grid .cell{position:relative}
-.res-grid .cell.up .st{animation:popin .6s both;animation-delay:calc(.35s + var(--i) * .12s)}
-.res-grid .cell.up::after{content:"쑥!";position:absolute;top:5px;right:5px;font-size:12px;line-height:1;background:var(--leaf);color:#fff;border-radius:999px;padding:3px 6px}
+.res-grid .cell.up .tic{animation:popin .6s both;animation-delay:calc(.35s + var(--i) * .12s)}
+.res .dig{margin:16px 0 4px}
+.res .board{max-width:300px}
+.res-grid .cell.up::after{content:"짠!";position:absolute;top:5px;right:5px;font-size:12px;line-height:1;background:var(--leaf);color:#fff;border-radius:999px;padding:3px 6px}
 .res-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:18px}
 
 /* ───────── 이야기 문제 ───────── */
@@ -313,6 +331,21 @@ svg{display:block}
 .dex-detail b{display:block;font-size:27px;font-weight:400;margin-top:10px}
 .dex-detail p{font-family:var(--plain);font-size:15px;line-height:1.55;margin-top:6px;word-break:keep-all}
 .dex-detail small{display:block;font-family:var(--plain);font-size:12.5px;color:var(--ink-2);margin-top:8px}
+.dex-h{display:flex;align-items:baseline;gap:8px;font-size:22px;font-weight:400;margin:4px 2px 2px}
+.dex-h small{font-family:var(--plain);font-size:13px;color:var(--ink-2)}
+.dex-h + .dex-note{text-align:left;margin:0 2px 10px}
+.dex-grid + .dex-h{margin-top:24px}
+.dex-card.cre .art{aspect-ratio:1/1}
+.dex-card.cre.locked .art svg{filter:none;opacity:1}
+.dex-card.cre b.long{font-size:12.5px;letter-spacing:-.3px}
+.dex-detail.cre .art{width:66%;aspect-ratio:1/1}
+.cre-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.cre-chips span{font-family:var(--plain);font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--sand);color:var(--ink-2)}
+.dex-detail .cre-link{font-family:var(--font);font-size:17px;color:var(--leaf-2);margin-top:10px}
+.dex-detail ul{list-style:none;text-align:left;margin:8px 2px 0}
+.dex-detail li{position:relative;font-family:var(--plain);font-size:15px;line-height:1.55;padding:7px 0 7px 18px;word-break:keep-all}
+.dex-detail li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.dex-detail li+li{border-top:1px dashed #EBD4A9}
 .reveal{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:rgba(40,22,10,.9);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fade .25s both}
 .rv-title{color:#FFF6E0;font-size:26px;text-align:center}
 .flip{width:min(76vw,290px);aspect-ratio:3/4;perspective:1000px;padding:0}
@@ -329,6 +362,18 @@ svg{display:block}
 .face.front b{font-size:30px;font-weight:400}
 .face.front .fact{font-family:var(--plain);font-size:14.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 .reveal .btn{min-width:210px}
+.reveal.rs{gap:16px}
+.rs-board{position:relative;width:min(72vw,300px);aspect-ratio:1/1;border-radius:22px;overflow:hidden;box-shadow:0 0 0 5px var(--sun),0 18px 40px -12px rgba(0,0,0,.55)}
+.rs-board svg{display:block;width:100%;height:100%}
+.rs-board .rt{opacity:0;animation:fadein .5s ease-out forwards}
+@keyframes fadein{to{opacity:1}}
+.rs-board.done::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%) 0 0/250% 100% no-repeat;animation:sweep 1s ease-out both}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-20% 0}}
+.rs-info{min-height:118px;text-align:center;color:#FFF6E0;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.rs-info.on{opacity:1;transform:none}
+.rs-info b{display:block;font-size:36px;font-weight:400;line-height:1.1}
+.rs-kick{display:inline-block;margin-top:8px;font-size:16px;padding:5px 13px;border-radius:999px;background:var(--sun);color:var(--ink)}
+.rs-info p{font-family:var(--plain);font-size:14.5px;line-height:1.5;margin:8px auto 0;max-width:300px;word-break:keep-all;opacity:.92}
 
 /* ───────── 곱셈이 뭘까? ───────── */
 .step-dots{flex:none;display:flex;gap:6px;padding-right:4px}
@@ -379,8 +424,8 @@ svg{display:block}
 </style>
 </head>
 <body>
-<!-- 그림 조각: 개미 · 알 · 애벌레 · 번데기 · 잎 · 왕관 -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<!-- 그림 조각: 개미 · 알 · 잎 · 왕관 · 암모나이트 (생물 그림은 스크립트가 넣어요) -->
+<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="ant" viewBox="0 0 48 36">
     <g fill="none" stroke="currentColor" stroke-linecap="round">
       <path d="M27.5 21.5C25 24.5 22.5 27.5 19 30.5" stroke-width="2.4"/>
@@ -442,6 +487,11 @@ svg{display:block}
   <symbol id="dot" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="6.5" fill="#6E2D10"/>
   </symbol>
+  <symbol id="ammo" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10.2" fill="#E9D2A4" stroke="#9A6C3B" stroke-width="1.6"/>
+    <path d="M12.6 12.4c.2-1-.9-1.6-1.7-1-1 .8-.6 2.4.6 2.8 1.7.6 3.3-.9 3-2.6-.3-2.3-2.9-3.4-4.9-2.4-2.6 1.3-3 4.9-1 6.8 2.4 2.3 6.5 1.5 7.9-1.4 1.7-3.4-.2-7.4-3.8-8.4" fill="none" stroke="#9A6C3B" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M17 6.8l-1.2 1.6M19 10.4l-1.9.5M19 14.4l-1.9-.4M16.4 18.2l-1-1.6M12 19.6v-1.9M7.6 18l1-1.5M5.2 14.2l1.8-.6" stroke="#9A6C3B" stroke-width="1.1" stroke-linecap="round"/>
+  </symbol>
 </svg>
 
 <main id="app" aria-live="polite"></main>
@@ -455,19 +505,45 @@ svg{display:block}
 // 교과서 순서: 2·5단 → 3·6단 → 4·8단 → 7단 → 9단 → 1단
 const DANS = [2, 5, 3, 6, 4, 8, 7, 9, 1];
 const NUM = ['영', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
-const STAGE_ID = ['egg', 'larva', 'pupa', 'ant'];
-const STAGE_KO = ['알', '애벌레', '번데기', '개미'];
-const GROW_MSG = ['', '알이 애벌레가 됐어!', '애벌레가 번데기가 됐어!', '번데기가 개미가 됐어!'];
-// cap: 이 단계 문제를 맞히면 어디까지 자랄 수 있는지 (1 애벌레, 2 번데기, 3 개미)
+// 문제 하나 = 그림 한 조각. 한 번에 맞히면 흙 → 화석 → 밑그림 → 복원(색칠) 순서로 드러나요
+const STAGE_KO = ['흙', '화석', '밑그림', '복원'];
+const GROW_MSG = ['', '화석 조각을 찾았어!', '밑그림을 그렸어!', '색을 칠해서 복원했어!'];
+// cap: 이 단계 문제를 맞히면 어디까지 드러날 수 있는지 (1 화석, 2 밑그림, 3 복원)
 const MODES = {
-  order:  {label: '차례로', cap: 1, note: '애벌레까지'},
-  mix:    {label: '섞어서', cap: 2, note: '번데기까지'},
-  blank:  {label: '빈칸', cap: 3, note: '개미까지'},
+  order:  {label: '차례로', cap: 1, note: '화석까지'},
+  mix:    {label: '섞어서', cap: 2, note: '밑그림까지'},
+  blank:  {label: '빈칸', cap: 3, note: '복원까지'},
   review: {label: '틀린 문제', cap: 3, note: ''},
   all:    {label: '전체 섞어서', cap: 3, note: ''}
 };
 // 은/는을 붙이지 않고 읽는 것: 이사 팔, 삼이 육, 사이 팔 (집에서 다르게 읽으면 여기만 고치면 돼요)
 const NO_JOSA = new Set(['2x4', '3x2', '4x2']);
+
+/* ═══════════════ 단마다 숨은 생물 (9조각을 다 복원하면 만나요) ═══════════════ */
+// kind: gone 멸종 · alive 지금도 사는 희귀 생물 · back 사라진 줄 알았다가 다시 찾은 생물
+const CRE = {
+  2: {name: '도도새', kind: 'gone', era: '약 350년 전에 사라졌어요', link: '다리가 2개라서 2단!',
+    facts: ['인도양 모리셔스 섬에만 살던, 날지 못하는 새예요.', '비둘기와 친척이에요.', '사람들이 섬에 오고 100년도 안 돼서 모두 사라졌어요.']},
+  5: {name: '털매머드', kind: 'gone', era: '약 4천 년 전에 사라졌어요',
+    facts: ['추운 얼음 땅에 살아서 온몸이 긴 털로 덮여 있었어요.', '귀가 작아서 몸의 열을 덜 빼앗겼어요.', '마지막 매머드는 북극의 작은 섬에 살았어요. 이집트 피라미드가 생긴 뒤에도 살아 있었대요.']},
+  3: {name: '삼엽충', kind: 'gone', era: '약 2억 5천만 년 전에 사라졌어요', link: '몸이 세 갈래라서 3단!',
+    facts: ['몸이 가운데와 양옆, 세 갈래로 나뉘어서 삼엽충이라고 불러요.', '눈이 돌처럼 단단한 방해석으로 되어 있었어요.', '어떤 삼엽충은 위험하면 공벌레처럼 몸을 동그랗게 말았어요.']},
+  6: {name: '장수하늘소', kind: 'alive', era: '지금도 살아 있어요', link: '다리가 6개라서 6단!',
+    facts: ['우리나라에서 가장 큰 딱정벌레예요.', '1968년에 곤충 가운데 처음으로 천연기념물이 됐어요.', '우리나라에서는 광릉숲에만 살고 있어서 모두 함께 지켜 주고 있어요.']},
+  4: {name: '메가네우라', kind: 'gone', era: '약 3억 년 전에 살았어요', link: '날개가 4장이라서 4단!',
+    facts: ['잠자리를 닮은 옛날 곤충이에요. 공룡보다 훨씬 먼저 살았어요.', '날개를 활짝 펴면 70센티미터쯤 돼요. 날아다닌 곤충 가운데 가장 큰 편이에요.', '다리에 난 가시로 날면서 다른 곤충을 낚아챘어요.']},
+  8: {name: '덤보문어', kind: 'alive', era: '지금도 깊은 바다에 살아요', link: '다리가 8개라서 8단!',
+    facts: ['귀처럼 생긴 지느러미를 펄럭이며 헤엄쳐요.', '문어 가운데 가장 깊은 바다에 살아요. 7천 미터 가까이 내려간 곳에서도 발견됐어요.', '몸이 말랑말랑해서 깊은 바다의 엄청난 물의 힘도 견뎌요.']},
+  7: {name: '아노말로카리스', kind: 'gone', era: '약 5억 년 전에 살았어요',
+    facts: ['이름은 \'이상한 새우\'라는 뜻이에요.', '처음엔 몸 조각이 따로따로 발견돼서 새우, 해파리, 해삼인 줄 알았대요. 조각을 다 맞추고서야 한 동물인 걸 알았어요.', '그때 바다에서 가장 큰 사냥꾼 가운데 하나였어요.']},
+  9: {name: '메갈로돈', kind: 'gone', era: '약 360만 년 전에 사라졌어요',
+    facts: ['이름은 \'큰 이빨\'이라는 뜻이에요. 이빨 하나가 18센티미터까지 자랐어요.', '지금까지 살았던 상어 가운데 가장 컸어요. 백상아리보다 세 배쯤 길었대요.']},
+  1: {name: '실러캔스', kind: 'back', era: '지금도 살아 있어요', link: '1938년, 처음엔 딱 1마리가 잡혔어요!',
+    facts: ['공룡과 함께 사라진 줄 알았는데, 1938년에 남아프리카 바다에서 살아 있는 채로 잡혔어요.', '지느러미가 꼭 다리처럼 생겼어요.', '100년 가까이 살 수 있대요.']}
+};
+const KICK = {gone: '복원 완료!', alive: '지금도 살아 있어요!', back: '사라진 줄 알았는데 살아 있었어요!'};
+const josa = (w, a, b) => (hasBatchim(w) ? a : b);
+const creId = a => 'cre' + a;
 
 /* ═══════════════ 한국식 구구단 읽기 ═══════════════ */
 function hasBatchim(word) {
@@ -491,11 +567,15 @@ function reading(a, b) { const r = readParts(a, b); return r.head + ' ' + r.tail
 // 읽어 줄 때 숫자를 한글로: 세는 말 앞은 "다섯 줄·열두 마리", 나머지(곱셈식·날짜)는 "오, 십이"
 const N_UNIT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'];
 const N_TEN = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
+function sino4(n) {   // 1 ~ 9999
+  const th = Math.floor(n / 1000), h = Math.floor(n % 1000 / 100), r = n % 100;
+  return (th ? (th > 1 ? NUM[th] : '') + '천' : '') + (h ? (h > 1 ? NUM[h] : '') + '백' : '') + (r ? sino(r) : '');
+}
 function sinoAny(n) {
   if (n === 0) return '영';
-  if (n < 100) return sino(n);
-  const h = Math.floor(n / 100), r = n % 100;
-  return (h > 1 ? NUM[h] : '') + '백' + (r ? sino(r) : '');
+  if (n >= 1e8) return String(n);
+  const man = Math.floor(n / 10000), rest = n % 10000;
+  return (man ? (man > 1 ? sino4(man) : '') + '만' : '') + (rest ? sino4(rest) : '');
 }
 function nativeNum(n) {
   if (n <= 0 || n >= 100) return sinoAny(n);
@@ -658,7 +738,7 @@ function syncStateText() {
 }
 
 const fk = (a, b) => a + 'x' + b;
-// s: 자란 단계(0 알 ~ 3 개미), c: 한 번에 맞힌 횟수, w: 틀린 횟수, r: 다시 풀 문제인지
+// s: 드러난 단계(0 흙 · 1 화석 · 2 밑그림 · 3 복원), c: 한 번에 맞힌 횟수, w: 틀린 횟수, r: 다시 풀 문제인지
 function fact(a, b) { const k = fk(a, b); return data.facts[k] || (data.facts[k] = {s: 0, c: 0, w: 0, r: 0}); }
 function stageOf(a, b) { const f = data.facts[fk(a, b)]; return f ? f.s : 0; }
 function danStages(a) { const out = []; for (let b = 1; b <= 9; b++) out.push(stageOf(a, b)); return out; }
@@ -817,11 +897,434 @@ document.addEventListener('keydown', e => { if (keyHandler) keyHandler(e); });
 
 /* ═══════════════ 그리기 도우미 ═══════════════ */
 const $ = s => document.querySelector(s);
-const VB = {ant: '0 0 48 36', egg: '0 0 36 36', larva: '0 0 36 36', pupa: '0 0 36 36', leaf: '0 0 64 40', crown: '0 0 40 24', crumb: '0 0 24 24', cell: '0 0 24 24', dot: '0 0 24 24'};
+const VB = {ant: '0 0 48 36', egg: '0 0 36 36', larva: '0 0 36 36', pupa: '0 0 36 36', leaf: '0 0 64 40', crown: '0 0 40 24', crumb: '0 0 24 24', cell: '0 0 24 24', dot: '0 0 24 24', ammo: '0 0 24 24'};
 function sym(id, cls, style) {
   return `<svg class="${cls || ''}" viewBox="${VB[id]}"${style ? ` style="${style}"` : ''} aria-hidden="true"><use href="#${id}" xlink:href="#${id}"/></svg>`;
 }
-function stage(s, cls) { return sym(STAGE_ID[s], 'st st' + s + (cls ? ' ' + cls : '')); }
+/* ═══════════════ 단마다 숨어 있는 생물 그림 (120×120) ═══════════════ */
+// cr-단: 생물만, hb-단: 사는 곳 배경. 그림은 모두 새로 그렸어요.
+const ART = (function () {
+  const r1 = v => Math.round(v * 10) / 10;
+  const P = (d, fill, O, sw, extra) => `<path d="${d}" fill="${fill}"${O ? ` stroke="${O}" stroke-width="${sw || 1.6}" stroke-linejoin="round" stroke-linecap="round"` : ''}${extra ? ' ' + extra : ''}/>`;
+  const E = (cx, cy, rx, ry, fill, extra) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"${extra ? ' ' + extra : ''}/>`;
+  const L = (d, color, w, extra) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra ? ' ' + extra : ''}/>`;
+  // 귀여운 눈: 흰자 + 눈동자 + 반짝
+  function eye(x, y, r, O, look) {
+    const dx = (look == null ? .3 : look) * r;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"${O ? ` stroke="${O}" stroke-width="1"` : ''}/>` +
+      `<circle cx="${r1(x + dx)}" cy="${r1(y + r * .08)}" r="${r1(r * .6)}" fill="#22140C"/>` +
+      `<circle cx="${r1(x + dx + r * .22)}" cy="${r1(y - r * .22)}" r="${r1(r * .22)}" fill="#fff"/>`;
+  }
+  const blush = (x, y, rx, ry, a) => E(x, y, rx, ry, '#FF8F86', `fill-opacity="${a || .5}"`);
+  const shine = (x, y, rx, ry, rot, a) => E(x, y, rx, ry, '#fff', `fill-opacity="${a || .28}"${rot ? ` transform="rotate(${rot} ${x} ${y})"` : ''}`);
+  // 좌우 뒤집기 (가운데 x=60 기준): 절대 좌표는 120-x, 상대 좌표는 -dx
+  function mirror(d) {
+    const toks = d.match(/[a-zA-Z]|-?\d*\.?\d+/g) || [];
+    let out = '', cmd = '', idx = 0;
+    toks.forEach(t => {
+      if (/[a-zA-Z]/.test(t)) { cmd = t; idx = 0; out += t; return; }
+      let v = +t;
+      const C = cmd.toUpperCase(), abs = cmd === C;
+      const isX = C === 'H' ? true : C === 'V' ? false : idx % 2 === 0;
+      if (isX) v = abs ? 120 - v : -v;
+      v = r1(v);
+      out += (/[\d.]$/.test(out) && v >= 0 ? ' ' : '') + v;
+      idx++;
+    });
+    return out;
+  }
+
+  /* 2단 도도새 */
+  function dodo() {
+    const O = '#444A56';
+    let s = '';
+    const leg = (x0, y0, x1, y1) => {
+      const toes = `M${x1} ${y1}l-7 2.6M${x1} ${y1}l-.6 4.2M${x1} ${y1}l6.4 2.4`;
+      return L(`M${x0} ${y0}L${x1} ${y1}`, O, 6.6) + L(toes, O, 3.6) + L(`M${x0} ${y0}L${x1} ${y1}`, '#E9B94E', 4.2) + L(toes, '#E9B94E', 1.8);
+    };
+    s += leg(50, 88, 48, 105) + leg(68, 88, 69, 105);
+    s += P('M34 56C26 57 19 52 21 45C24 50 29 51 33 50C27 46 26 39 31 35C32 42 36 46 41 47Z', '#F3EEE2', O);
+    s += P('M30 66C29 47 43 36 60 37C78 38 90 50 90 67C90 86 77 97 60 97C42 97 31 85 30 66Z', '#8F9BAA', O);
+    s += P('M37 75C42 88 52 93 62 93C74 92 84 84 87 71C79 82 67 86 57 85C49 84 42 81 37 75Z', '#B7C2CD');
+    s += shine(43, 52, 7, 3.4, -28, .24);
+    s += P('M47 58C54 50 67 53 69 63C70 73 61 80 52 77C47 72 45 65 47 58Z', '#7C8897', O);
+    s += L('M54 62C58 66 59 70 57 74M60 60C64 64 65 69 63 73', '#5F6A79', 1.2);
+    s += `<circle cx="84" cy="40" r="15" fill="#9DA8B5" stroke="${O}" stroke-width="1.6"/>`;
+    s += E(91, 41, 7.5, 7, '#BAC3CD');
+    s += shine(78, 30, 4.2, 2.2, -20, .32);
+    s += P('M93 31C102 28 112 31 115 40C117 46 115 52 111 52C111 48 108 46 104 46C100 47 96 47 92 46Z', '#E4D585', O);
+    s += P('M109 41C113 43 115 47 113 51C111 52 110 50 110 48C110 45 108 43 106 42Z', '#B9953E');
+    s += P('M93 46C99 48 104 48 109 50C105 54 97 54 92 51Z', '#D3C06C', O);
+    s += L('M101 35l3 1', O, 1.2);
+    s += eye(87, 37, 4.2, O, .35) + blush(85, 46.5, 3, 1.8, .55);
+    return s;
+  }
+  function dodoBg() {
+    let s = '<rect width="120" height="120" fill="url(#gSkyIsland)"/>';
+    s += P('M0 72C20 62 40 68 60 62C80 56 100 64 120 58V120H0Z', '#B8DC9B');
+    s += L('M15 104C16 84 18 66 25 48', '#8E6135', 4.6) + L('M16 96l3 1M17 86l3 1M19 76l3 1M21 66l3 1M23 57l3 1', '#B88A55', 1.2);
+    s += P('M25 48C18 40 8 40 2 46C10 44 18 46 25 50Z', '#5DA548') + P('M25 48C24 38 30 30 40 30C32 36 28 42 26 50Z', '#4E9A3D') +
+      P('M25 48C34 42 44 44 48 52C40 48 32 48 26 50Z', '#5DA548') + P('M25 48C20 40 20 30 26 24C24 32 25 40 27 49Z', '#6DB556');
+    s += `<circle cx="106" cy="90" r="13" fill="#6CB457"/><circle cx="118" cy="82" r="10" fill="#5DA548"/><circle cx="94" cy="98" r="9" fill="#7FC167"/>`;
+    s += P('M0 101C30 97 60 103 90 99C104 97 114 99 120 98V120H0Z', '#EFD9A5');
+    s += E(30, 110, 2.4, 1.4, '#D9BD84') + E(84, 112, 2, 1.2, '#D9BD84') + E(104, 108, 1.6, 1, '#D9BD84');
+    return s;
+  }
+
+  /* 5단 털매머드 */
+  function mammoth() {
+    const O = '#3D2412', fur = '#8C5A2F', dark = '#6C4321', head = '#98643B';
+    let s = '';
+    const leg = (x, top, c) => P(`M${x} ${top}L${x} 104Q${x} 108 ${x + 4} 108L${x + 10} 108Q${x + 14} 108 ${x + 14} 104L${x + 14} ${top}Z`, c, O);
+    s += leg(39, 76, dark) + leg(79, 70, dark);
+    s += leg(24, 74, fur) + leg(64, 72, fur);
+    s += `<g fill="#EADBBE">${[25.5, 29.5, 33.5, 65.5, 69.5, 73.5].map(x => `<ellipse cx="${x + 1.5}" cy="106.4" rx="1.5" ry="1.1"/>`).join('')}</g>`;
+    s += L('M15 60C10 62 8 66 9 72', O, 2.6) + L('M9 72l-3 4M9 72l1 5M9 72l3 3', O, 1.6);
+    s += P('M14 64C13 46 28 33 48 31C57 24 70 22 80 28L90 64C86 80 70 88 50 88C30 88 15 80 14 64Z', fur, O);
+    s += P('M18 77L22 88L26 82L30 91L34 84L38 92L42 85L46 93L50 86L54 93L58 85L62 92L66 84L70 90L74 82L79 87L84 76Z', fur, O, 1.4);
+    s += L('M30 46q3 6 0 12M42 40q3 6 0 12M54 36q3 6 0 12M36 62q3 6 0 12M50 58q3 6 0 12M64 52q3 6 0 10M24 58q3 5 0 10', dark, 1.4);
+    s += shine(46, 38, 9, 3, -12, .2);
+    s += P('M76 34C76 20 90 13 101 19C110 25 111 39 107 50C105 57 101 62 96 64L86 64C80 56 76 46 76 34Z', head, O);
+    s += L('M88 16C89 10 93 9 95 13M93 15C96 10 100 11 100 16', O, 1.3);
+    s += P('M80 40C76 38 74 44 76 50C78 54 83 53 84 49Z', dark, O, 1.4);
+    s += P('M101 54C107 62 109 76 105 88C103 94 97 96 95 92C99 89 101 82 100 74C99 66 97 61 95 58Z', head, O);
+    s += L('M100 66h4M101 72h4M101 78h4M100 84h3', dark, 1);
+    s += P('M93 60C99 70 110 72 116 62C118 56 116 50 113 48C113 56 110 62 104 63C99 63 96 61 95 58Z', '#E2D2AE', O, 1.4);
+    s += P('M97 58C103 70 116 70 118 56C119 50 117 45 114 44C115 53 112 60 106 61C101 61 99 58 98 55Z', '#F5E9CE', O, 1.4);
+    s += shine(88, 22, 5, 2.4, -20, .26);
+    s += eye(95, 36, 3.4, O, .3) + blush(97, 45, 2.8, 1.6, .45);
+    return s;
+  }
+  function mammothBg() {
+    let s = '<rect width="120" height="120" fill="url(#gSkyIce)"/>';
+    s += P('M0 76L18 54L30 64L46 42L62 62L76 50L94 68L108 52L120 62V120H0Z', '#C5DAE8');
+    s += P('M46 42L52 50L48 49L44 52L41 48Z', '#fff') + P('M18 54L22 59L18 58L15 60Z', '#fff') + P('M108 52L112 57L108 56L105 58Z', '#fff') + P('M76 50L80 55L76 54L73 56Z', '#fff');
+    s += P('M0 98C30 94 70 102 120 96V120H0Z', '#F8FBFD');
+    s += E(28, 112, 16, 2.6, '#DDE9F2') + E(96, 114, 14, 2.2, '#DDE9F2');
+    s += [[10, 14], [24, 30], [40, 12], [66, 20], [58, 36], [110, 14], [114, 34], [88, 8], [8, 40]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="1.4" fill="#fff"/>`).join('');
+    return s;
+  }
+
+  /* 3단 삼엽충: 가운데와 양옆, 세 갈래 */
+  function trilobite() {
+    const O = '#5B3418', shell = '#C98B52', axis = '#DDA367', dark = '#A2652F';
+    let s = '';
+    s += P('M27 43C22 56 19 68 18 80C23 70 28 58 33 46Z', '#B97C47', O) + P(mirror('M27 43C22 56 19 68 18 80C23 70 28 58 33 46Z'), '#B97C47', O);
+    s += P('M39 90C38 102 48 112 60 112C72 112 82 102 81 90Z', shell, O);
+    s += P('M54 90C54 98 57 104 60 106C63 104 66 98 66 90Z', axis, O, 1.1);
+    s += L('M43 96q8 2 12 0M77 96q-8 2-12 0M45 102q6 1.6 10 0M75 102q-6 1.6-10 0', dark, 1);
+    for (let i = 8; i >= 0; i--) {
+      const y = 47 + i * 4.9, w = 35 - i * 1.7;
+      s += P(`M${r1(60 - w)} ${r1(y)}Q60 ${r1(y + 1.6)} ${r1(60 + w)} ${r1(y)}L${r1(60 + w - 1.6)} ${r1(y + 5.6)}Q60 ${r1(y + 7.2)} ${r1(60 - w + 1.6)} ${r1(y + 5.6)}Z`, shell, O, 1.1);
+      s += L(`M${r1(60 - w + 3)} ${r1(y + 2.8)}L49 ${r1(y + 3.2)}M${r1(60 + w - 3)} ${r1(y + 2.8)}L71 ${r1(y + 3.2)}`, dark, .9);
+      s += E(60, r1(y + 3), r1(10.5 - i * .45), 2.7, axis, `stroke="${O}" stroke-width="1"`);
+    }
+    s += P('M22 40C22 20 40 9 60 9C80 9 98 20 98 40C98 44 95 47 91 47L29 47C25 47 22 44 22 40Z', shell, O);
+    s += L('M27 40C27 24 42 14 60 14C78 14 93 24 93 40', dark, 1.1);
+    s += P('M51 15C55 13 65 13 69 15C73 24 71 36 66 46L54 46C49 36 47 24 51 15Z', axis, O, 1.3);
+    s += L('M53 24q7 3 14 0M54 32q6 2.6 12 0', dark, 1.1);
+    s += shine(40, 19, 7, 2.4, -14, .3);
+    s += E(39, 30, 6.4, 5, '#F2E6CE', `stroke="${O}" stroke-width="1.2"`) + E(81, 30, 6.4, 5, '#F2E6CE', `stroke="${O}" stroke-width="1.2"`);
+    s += `<circle cx="39.6" cy="30.5" r="3" fill="#22140C"/><circle cx="80.4" cy="30.5" r="3" fill="#22140C"/><circle cx="40.6" cy="29.3" r="1" fill="#fff"/><circle cx="81.4" cy="29.3" r="1" fill="#fff"/>`;
+    s += blush(39, 39, 3, 1.5, .45) + blush(81, 39, 3, 1.5, .45);
+    return s;
+  }
+  function seaFloorBg() {
+    let s = '<rect width="120" height="120" fill="#E8D6A9"/>';
+    const wave = y => `M-4 ${y}q7.5 -4 15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0`;
+    s += L(wave(12) + wave(30) + wave(50) + wave(70) + wave(90) + wave(108), '#D6BF8C', 1.4);
+    s += L('M4 22c6-3 10 1 16-1M84 60c6-3 10 1 16-1M10 84c6-3 10 1 16-1M92 100c6-3 10 1 16-1', '#fff', 1.4, 'stroke-opacity=".45"');
+    s += P('M104 16c4-2 9 0 9 4s-5 6-8 3 0-6 3-4', 'none', '#B58E5C', 1.4) + E(14, 104, 3, 2.2, '#CBB079') + E(108, 82, 2.4, 1.8, '#CBB079');
+    s += L('M4 120C6 108 2 100 6 90M10 120C12 110 16 104 14 96', '#5FA06A', 3) + L('M116 0C114 10 118 18 114 28M110 0C108 8 104 12 106 20', '#5FA06A', 3);
+    return s;
+  }
+
+  /* 4단 메가네우라: 날개 4장 */
+  function meganeura() {
+    const O = '#24504C', body = '#3E827A', band = '#E3C35D', wing = '#EEF7F8', vein = '#86AEB9';
+    let s = '';
+    s += L('M56 40l-8-6l-3 2M56 44l-9 0l-2 3M56 48l-8 6l-1 4', O, 1.6) + L(mirror('M56 40l-8-6l-3 2M56 44l-9 0l-2 3M56 48l-8 6l-1 4'), O, 1.6);
+    s += P('M56.2 48L57.4 108Q60 114 62.6 108L63.8 48Z', body, O, 1.3);
+    for (let k = 0; k < 10; k++) { const y = 52 + k * 5.8, w = 3.6 - k * .2; s += `<rect x="${r1(60 - w)}" y="${r1(y)}" width="${r1(w * 2)}" height="1.7" rx=".8" fill="${band}"/>`; }
+    s += L('M58.4 111l-2.4 5M61.6 111l2.4 5', O, 1.3);
+    const fw = 'M56 37C44 31 22 26 8 27C3 28 2 33 6 35C20 39 42 41 56 41Z', hw = 'M56 43C44 44 22 46 9 50C4 52 4 57 9 57C24 56 44 51 56 47Z';
+    const veins = 'M55 39C40 34 22 31 7 31M54 40C40 38 24 36 10 34M55 45C42 46 24 49 8 53M54 46C42 48 26 52 10 55';
+    const cross = 'M46 33.6l-.6 5.4M38 32.4l-.6 5.4M30 31l-.6 5M22 29.8l-.6 4.8M14 29.4l-.4 4.2M46 45l.6 4.6M38 46.2l.6 4.6M30 47.6l.6 4.4M22 49.2l.6 4.2M14 51l.6 3.8';
+    s += `<g fill="${wing}" fill-opacity=".85" stroke="${vein}" stroke-width="1.1" stroke-linejoin="round">` +
+      `<path d="${fw}"/><path d="${hw}"/><path d="${mirror(fw)}"/><path d="${mirror(hw)}"/></g>`;
+    s += L(veins + mirror(veins), vein, .8) + L(cross + mirror(cross), vein, .6);
+    s += E(60, 42, 7.5, 8.5, body, `stroke="${O}" stroke-width="1.5"`);
+    s += L('M56 37q4 5 0 10M64 37q-4 5 0 10', band, 1.5);
+    s += E(60, 29, 8, 6.5, body, `stroke="${O}" stroke-width="1.5"`);
+    s += E(54.5, 27, 5.2, 5.6, '#6FC5BA', `stroke="${O}" stroke-width="1.2"`) + E(65.5, 27, 5.2, 5.6, '#6FC5BA', `stroke="${O}" stroke-width="1.2"`);
+    s += `<circle cx="55.2" cy="27.6" r="2.7" fill="#22140C"/><circle cx="64.8" cy="27.6" r="2.7" fill="#22140C"/><circle cx="56.1" cy="26.5" r=".9" fill="#fff"/><circle cx="65.7" cy="26.5" r=".9" fill="#fff"/>`;
+    s += L('M58 33q2 1.6 4 0', O, 1);
+    return s;
+  }
+  function swampBg() {
+    let s = '<rect width="120" height="120" fill="url(#gSkySwamp)"/>';
+    const trunk = (x, w) => {
+      let t = `<rect x="${x}" y="0" width="${w}" height="120" fill="#7FAE57"/>`;
+      for (let y = 8; y < 120; y += 16) t += `<rect x="${x - 1}" y="${y}" width="${w + 2}" height="2.4" rx="1.2" fill="#5E8C40"/>` +
+        L(`M${x} ${y + 1}l-7 -5M${x} ${y + 1}l-8 1M${x + w} ${y + 1}l7 -5M${x + w} ${y + 1}l8 1`, '#6C9C4A', 1);
+      return t;
+    };
+    s += trunk(6, 6) + trunk(108, 6);
+    s += `<rect x="0" y="104" width="120" height="16" fill="#A9D4C6"/>` + L('M10 110h14M40 114h18M78 109h16', '#fff', 1.2, 'stroke-opacity=".6"');
+    const frond = (x, y, dir) => {
+      let f = L(`M${x} ${y}q${dir * 14} -14 ${dir * 30} -10`, '#4E8C3D', 2);
+      for (let k = 1; k < 6; k++) { const px = x + dir * k * 5, py = y - k * 2.6 + k * k * .18; f += P(`M${r1(px)} ${r1(py)}q${dir * 3} -6 ${dir * 6} -6q${-dir} 4 ${-dir * 6} 6Z`, '#5E9A49') + P(`M${r1(px)} ${r1(py)}q${dir * 4} 3 ${dir * 7} 2q${-dir * 3} 2 ${-dir * 7} -2Z`, '#6FAA57'); }
+      return f;
+    };
+    s += frond(2, 110, 1) + frond(118, 112, -1);
+    return s;
+  }
+
+  /* 6단 장수하늘소: 다리 6개 */
+  function beetle() {
+    const O = '#26120A', ely = '#70361F', pron = '#5C2B19', head = '#53281A', leg = '#3E2016', gold = '#CC9F4F';
+    let s = '';
+    const legs = 'M47 36L34 30L24 18L20 12M45 52L31 54L19 62L13 66M47 64L34 74L25 90L21 99';
+    const legsR = mirror(legs);
+    s += L(legs + legsR, O, 5) + L(legs + legsR, leg, 3);
+    const ant = 'M55 15C46 6 32 5 23 13C15 21 11 35 10 50';
+    s += L(ant + mirror(ant), O, 3.4) + L(ant + mirror(ant), '#5A2E1D', 2) + L(ant + mirror(ant), '#8A5134', 2, 'stroke-dasharray="1 5"');
+    s += P('M55 13C51 9 50 5 53 3C54 6 56 8 58 10Z', '#3A1A10', O, 1.2) + P(mirror('M55 13C51 9 50 5 53 3C54 6 56 8 58 10Z'), '#3A1A10', O, 1.2);
+    s += P('M50 14C50 10 70 10 70 14L71 24C68 28 52 28 49 24Z', head, O, 1.4);
+    s += eye(52.5, 18.5, 2.7, O, .1) + eye(67.5, 18.5, 2.7, O, -.1);
+    s += P('M42 28C46 24 74 24 78 28L81 32L77 34L81 38L76 44C70 47 50 47 44 44L39 38L43 34L39 32Z', pron, O, 1.4);
+    s += E(60, 36, 9, 2.6, gold, 'fill-opacity=".45"') + shine(53, 31, 5, 1.8, -8, .22);
+    const elyL = 'M59.5 46L45 46C40 52 39 74 42 92C44 104 50 112 59.5 113Z';
+    s += P(elyL, ely, O, 1.5) + P(mirror(elyL), ely, O, 1.5);
+    s += P('M56 46L64 46L60 51Z', pron, O, 1);
+    const spots = [[51, 56, 4, 2.6], [47, 70, 3.4, 2.6], [53, 80, 4, 2.3], [48, 94, 3, 2.2], [54, 104, 2.8, 2], [55, 66, 2, 1.6], [50, 86, 2, 1.4]];
+    s += `<g fill="${gold}" fill-opacity=".7">` + spots.map(p => E(p[0], p[1], p[2], p[3], gold) + E(r1(120 - p[0]), p[1], p[2], p[3], gold)).join('') + '</g>';
+    s += shine(49, 62, 2.6, 9, 4, .16) + shine(71, 62, 2.6, 9, -4, .16);
+    return s;
+  }
+  function barkBg() {
+    let s = '<rect width="120" height="120" fill="#CDB894"/>';
+    for (let x = 6; x < 120; x += 17) s += L(`M${x} 0C${x - 3} 20 ${x + 4} 40 ${x} 60S${x - 3} 100 ${x + 1} 120`, '#A98F69', 2.2);
+    s += L('M14 30c2 6 0 10 3 16M98 70c2 6 0 10 3 16M30 100c2 4 1 8 3 12', '#B9A07A', 1.4);
+    s += P('M0 0H24C22 8 14 12 6 12C2 12 0 10 0 8Z', '#9EC277') + P('M120 108C110 104 98 110 96 120H120Z', '#9EC277') + P('M0 112C6 106 14 108 16 120H0Z', '#AFCD88');
+    s += P('M104 6C110 2 118 4 120 10C114 12 108 12 104 6Z', '#7DB55E') + L('M104 6L120 10', '#5E9446', .8);
+    return s;
+  }
+
+  /* 8단 덤보문어: 다리 8개 */
+  function dumbo() {
+    const O = '#8C4B43', mant = '#F4A99B', fin = '#EC8D81', web = '#F7C1B5', arm = '#F2A393';
+    let s = '';
+    const arms = [], W = [];
+    for (let i = 0; i < 8; i++) {
+      const t = (i - 3.5) / 3.5, sg = t < 0 ? -1 : 1;
+      const bx = 60 + t * 16, by = 64, tx = 60 + t * 49, ty = 99 + (1 - t * t) * 9;
+      const cx = 60 + t * 34, cy = 88 + (1 - t * t) * 6;
+      arms.push(`M${r1(bx)} ${by}Q${r1(cx)} ${r1(cy)} ${r1(tx)} ${r1(ty)}q${sg * 4} 1 ${sg * 5.6} -3.6`);
+      W.push([bx + (tx - bx) * .74, by + (ty - by) * .74]);
+    }
+    s += L(arms.join(''), O, 6.4) + L(arms.join(''), arm, 4.4);
+    let d = `M34 58L${r1(W[0][0])} ${r1(W[0][1])}`;
+    for (let i = 0; i < 7; i++) {
+      const a = W[i], b = W[i + 1], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      d += `Q${r1(mx + (60 - mx) * .16)} ${r1(my + (66 - my) * .28)} ${r1(b[0])} ${r1(b[1])}`;
+    }
+    s += P(d + 'L86 58Z', web, O, 1.4);
+    s += L(arms.map((a, i) => { const t = (i - 3.5) / 3.5; return `M${r1(60 + t * 16)} 66L${r1(W[i][0])} ${r1(W[i][1])}`; }).join(''), '#EB9B8C', 1.2);
+    const finL = 'M37 33C26 22 13 27 14 39C15 49 27 50 36 44Z';
+    s += P(finL, fin, O) + P(mirror(finL), fin, O);
+    s += L('M32 36C25 32 20 34 19 39' + mirror('M32 36C25 32 20 34 19 39'), O, .9, 'stroke-opacity=".45"');
+    s += P('M33 58C29 34 41 15 60 15C79 15 91 34 87 58C85 67 76 71 60 71C44 71 35 67 33 58Z', mant, O);
+    s += E(44, 36, 2.2, 1.6, '#E99486') + E(76, 30, 1.8, 1.3, '#E99486') + E(68, 22, 1.5, 1.1, '#E99486') + E(80, 50, 1.6, 1.2, '#E99486');
+    s += shine(51, 25, 7, 3.4, -18, .36);
+    s += eye(51, 47, 6.2, O, .1) + eye(69, 47, 6.2, O, -.1);
+    s += L('M57 58q3 2.4 6 0', O, 1.2);
+    s += blush(44, 56, 3.6, 2, .5) + blush(76, 56, 3.6, 2, .5);
+    return s;
+  }
+  function deepBg() {
+    let s = '<rect width="120" height="120" fill="url(#gDeep)"/>';
+    s += [[8, 12, .9], [22, 40, .7], [14, 70, .8], [34, 20, .6], [100, 16, .9], [112, 44, .7], [96, 74, .6], [106, 96, .8], [50, 8, .5], [78, 10, .7], [4, 92, .6], [116, 66, .5]]
+      .map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="#fff" fill-opacity=".55"/>`).join('');
+    s += [[18, 28], [104, 30], [12, 52], [110, 84]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="1.3" fill="#8BE3FF" fill-opacity=".85"/><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#8BE3FF" fill-opacity=".18"/>`).join('');
+    s += P('M0 108C30 102 70 110 120 104V120H0Z', '#2A4360');
+    return s;
+  }
+
+  /* 7단 아노말로카리스 */
+  function anomalo() {
+    const O = '#6A2C1B', body = '#E07F5E', flap = '#F0A283', flapD = '#E58D6C', tail = '#DB7556', app = '#E8906F', spine = '#F8D7BD';
+    let s = '';
+    [28, 50, 72].forEach(a => {
+      s += E(60, 109.5, 4.2, 11.5, tail, `stroke="${O}" stroke-width="1.2" transform="rotate(${a} 60 98)"`);
+      s += E(60, 109.5, 4.2, 11.5, tail, `stroke="${O}" stroke-width="1.2" transform="rotate(${-a} 60 98)"`);
+    });
+    for (let i = 10; i >= 0; i--) {
+      const y = 38 + i * 5.4, len = 25 - i * 1.5, bh = 12 - i * .5, c = i % 2 ? flapD : flap;
+      const fl = `M${r1(60 - bh)} ${r1(y)}C${r1(60 - bh - len * .5)} ${r1(y - 3)} ${r1(60 - bh - len)} ${r1(y + 1)} ${r1(60 - bh - len + 1)} ${r1(y + 4.4)}C${r1(60 - bh - len * .6)} ${r1(y + 8.4)} ${r1(60 - bh - 4)} ${r1(y + 8.2)} ${r1(60 - bh)} ${r1(y + 6.4)}Z`;
+      s += P(fl, c, O, 1.1) + P(mirror(fl), c, O, 1.1);
+    }
+    s += P('M47.5 34C48 28 72 28 72.5 34L70 92C68 101 52 101 50 92Z', body, O, 1.4);
+    let seg = '';
+    for (let i = 0; i < 11; i++) { const y = 42 + i * 5.4, bh = 11.6 - i * .5; seg += `M${r1(60 - bh)} ${r1(y)}q${r1(bh)} 1.6 ${r1(bh * 2)} 0`; }
+    s += L(seg, O, .8, 'stroke-opacity=".55"');
+    s += shine(55, 52, 2.4, 10, 0, .22);
+    // 앞다리(큰 집게): 머리 앞에서 앞으로 뻗었다가 안쪽으로 말려요, 가시는 안쪽을 향해요
+    const spk = [[50.4, 18.6], [46.4, 15], [43.6, 11], [43.4, 6.4]].map(p => `M${p[0]} ${r1(p[1] - 1.2)}L${r1(p[0] + 3.6)} ${r1(p[1] + 1.4)}L${r1(p[0] - .4)} ${r1(p[1] + 1.2)}Z`).join('');
+    s += P(spk + mirror(spk), spine, O, .9);
+    const apL = 'M55 23C47.5 19.5 41.5 13.5 41 7.5C40.6 3.4 44.6 1.6 47.4 4.4C48.8 5.8 48.8 8 47.6 9.4';
+    s += L(apL + mirror(apL), O, 7.2) + L(apL + mirror(apL), app, 5.2) + L(apL + mirror(apL), '#B65A3E', 5.2, 'stroke-dasharray=".7 3" stroke-linecap="butt"');
+    s += P('M47 36C45 26 52 18 60 18C68 18 75 26 73 36Z', body, O, 1.4);
+    s += L('M50 27L38 23M70 27L82 23', O, 4.4) + L('M50 27L38 23M70 27L82 23', '#C7664A', 2.4);
+    s += E(34, 22, 6, 5, '#2E1C16', `stroke="${O}" stroke-width="1.2"`) + E(86, 22, 6, 5, '#2E1C16', `stroke="${O}" stroke-width="1.2"`);
+    s += `<circle cx="32.4" cy="20.2" r="1.7" fill="#fff"/><circle cx="84.4" cy="20.2" r="1.7" fill="#fff"/><circle cx="35.6" cy="23.6" r=".8" fill="#fff"/><circle cx="87.6" cy="23.6" r=".8" fill="#fff"/>`;
+    s += blush(54, 31, 2.6, 1.4, .45) + blush(66, 31, 2.6, 1.4, .45);
+    return `<g transform="translate(4.8 7) scale(.92)">${s}</g>`;
+  }
+  function cambrianBg() {
+    let s = '<rect width="120" height="120" fill="url(#gCambrian)"/>';
+    s += P('M20 0L34 0L18 70L10 70Z', '#fff', null, null, 'fill-opacity=".16"') + P('M78 0L90 0L100 80L90 80Z', '#fff', null, null, 'fill-opacity=".12"');
+    s += P('M0 108C24 102 60 110 120 104V120H0Z', '#E5D3A2');
+    const sponge = (x, h, c) => P(`M${x} 112L${x - 2} ${112 - h}C${x - 2} ${110 - h} ${x + 6} ${110 - h} ${x + 6} ${112 - h}L${x + 4} 112Z`, c, '#B28440', 1.1) + E(x + 2, 112 - h, 3.6, 1.3, '#A5763A');
+    s += sponge(4, 22, '#E7C07A') + sponge(13, 14, '#EDCD8B') + sponge(104, 18, '#E7C07A') + sponge(112, 26, '#EDCD8B');
+    s += [[20, 20], [100, 30], [12, 50], [108, 60]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="1.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>`).join('');
+    return s;
+  }
+
+  /* 9단 메갈로돈 */
+  function megalodon() {
+    const O = '#2F4458', top = '#6F8EA8', belly = '#EEF3F6', fin = '#5D7C96', gill = '#4C6880';
+    let s = '';
+    s += P('M22 58C16 48 10 38 6 26C14 32 22 42 28 54Z', fin, O) + P('M22 64C17 72 12 80 8 88C17 82 24 74 29 66Z', fin, O);
+    s += P('M60 34C62 24 67 15 72 12C72 20 74 29 78 35Z', fin, O);
+    s += P('M20 61C30 44 54 33 82 33C98 33 110 42 116 54C117 57 116 60 115 61C111 70 99 77 84 79C56 83 31 76 20 61Z', top, O);
+    s += P('M22 63C40 66 70 68 114 61C110 70 98 77 84 79C56 83 33 76 22 63Z', belly);
+    s += L('M20 61C31 76 56 83 84 79C99 77 111 70 115 61', O, 1.6);
+    s += P('M32 50C33 46 35 44 37 43C37 46 38 48 40 50Z', fin, O, 1.2) + P('M36 72C36 76 35 79 33 81C37 79 40 76 42 73Z', fin, O, 1.2) + P('M50 77C49 82 47 85 44 87C50 86 54 82 56 78Z', fin, O, 1.2);
+    s += L([0, 1, 2, 3, 4].map(k => `M${r1(79 + k * 3.2)} 50q-1.8 7 0 14`).join(''), gill, 1.3);
+    s += P('M113 59L96 63L110 72C113 70 114 66 113 59Z', '#5B2630', O, 1.2);
+    let teeth = '';
+    for (let k = 0; k < 5; k++) { const px = 111 - k * 3, py = 59.5 + k * .8; teeth += `M${r1(px - 1.3)} ${r1(py)}L${r1(px)} ${r1(py + 3.4)}L${r1(px + 1.3)} ${r1(py)}Z`; }
+    for (let k = 0; k < 4; k++) { const px = 100 + k * 2.8, py = 65.6 + k * 1.6; teeth += `M${r1(px - 1.2)} ${r1(py)}L${r1(px + .4)} ${r1(py - 3.2)}L${r1(px + 1.4)} ${r1(py + .6)}Z`; }
+    s += P(teeth, '#fff', O, .6);
+    s += P('M74 72C72 82 66 90 58 95C66 92 74 86 80 76Z', fin, O);
+    s += shine(72, 40, 14, 2.8, -4, .22);
+    s += L('M111 52q1.6-.6 3 0', O, 1);
+    s += eye(101, 48, 3.4, O, .3);
+    return s;
+  }
+  function oceanBg() {
+    let s = '<rect width="120" height="120" fill="url(#gOcean)"/>';
+    s += P('M30 0L46 0L30 120L16 120Z', '#fff', null, null, 'fill-opacity=".1"') + P('M80 0L92 0L104 120L92 120Z', '#fff', null, null, 'fill-opacity=".08"');
+    const fish = (x, y) => P(`M${x} ${y}c2-2 6-2 8 0c-2 2-6 2-8 0zM${x + 8} ${y}l3-2v4z`, '#2D6A94', null, null, 'fill-opacity=".55"');
+    s += fish(96, 14) + fish(106, 20) + fish(92, 22) + fish(8, 104) + fish(18, 110);
+    s += [[12, 20, 2], [16, 30, 1.4], [108, 92, 2.2], [112, 102, 1.4], [40, 106, 1.6]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width=".8"/>`).join('');
+    return s;
+  }
+
+  /* 1단 실러캔스 */
+  function coelacanth() {
+    const O = '#14294A', body = '#2F5E98', belly = '#3D72AE', fin = '#3B6EA8', finD = '#24497A', spot = '#DCE7F3';
+    let s = '';
+    s += P('M26 62C20 52 12 42 4 36C6 46 8 54 12 62C8 70 6 78 4 88C12 82 20 72 26 62Z', fin, O);
+    s += L('M24 62L6 40M24 62L9 50M24 62L9 74M24 62L6 84', finD, .8);
+    s += P('M15 62C10 59 4 59 1 62C4 65 10 65 15 62Z', fin, O, 1.2);
+    const lobed = (x, y, ang, len) => {
+      const g = `<g transform="translate(${x} ${y}) rotate(${ang})">`;
+      return g + E(r1(len * .32), 0, r1(len * .36), 3.3, finD, `stroke="${O}" stroke-width="1.2"`) +
+        P(`M${r1(len * .58)} -2.8C${r1(len * .86)} -6.4 ${r1(len * 1.12)} -4 ${r1(len * 1.2)} 0C${r1(len * 1.12)} 4 ${r1(len * .86)} 6.4 ${r1(len * .58)} 2.8Z`, fin, O, 1.2) +
+        L(`M${r1(len * .62)} 0L${r1(len * 1.14)} 0M${r1(len * .62)} -1.2L${r1(len * 1.04)} -4M${r1(len * .62)} 1.2L${r1(len * 1.04)} 4`, finD, .7) + '</g>';
+    };
+    s += lobed(41, 46, -150, 13) + lobed(39, 74, 150, 13);
+    s += P('M58 40C58 32 62 26 68 24C70 30 70 36 71 40Z', fin, O, 1.3) + L('M62 39L63 29M66 39L67 27', finD, .8);
+    s += P('M22 62C28 48 46 40 70 39C88 38 102 44 110 54C113 58 113 63 110 67C102 76 88 80 70 80C46 80 28 74 22 62Z', body, O);
+    s += P('M30 68C46 76 70 79 92 75C100 73 106 70 110 66C102 76 88 80 70 80C50 80 36 75 30 68Z', belly);
+    s += [[40, 54, 3, 2, 20], [52, 48, 2.6, 1.8, -10], [60, 58, 3.4, 2.2, 15], [73, 49, 2.8, 2, 0], [48, 64, 2.4, 1.6, 30], [82, 58, 3, 2, -20], [66, 68, 2.6, 1.7, 10], [34, 61, 2, 1.4, 0], [90, 49, 2, 1.4, 0], [78, 70, 2.2, 1.5, 15], [57, 72, 1.8, 1.2, 0]]
+      .map(p => E(p[0], p[1], p[2], p[3], spot, `fill-opacity=".9" transform="rotate(${p[4]} ${p[0]} ${p[1]})"`)).join('');
+    s += L('M92 46C88 54 88 64 92 72', '#1E3F6A', 1.6);
+    s += shine(70, 44, 12, 2.6, -3, .2);
+    s += lobed(86, 68, 135, 17) + lobed(62, 78, 118, 13);
+    s += L('M112 62q-5 2-9 1', O, 1.4);
+    s += eye(101, 53, 4.8, O, .25) + blush(100, 61.5, 3, 1.5, .35);
+    return s;
+  }
+  function caveBg() {
+    let s = '<rect width="120" height="120" fill="url(#gCave)"/>';
+    s += P('M0 0H44C38 10 22 14 0 22Z', '#2B4A66') + P('M120 0V30C110 24 100 12 98 0Z', '#2B4A66');
+    s += P('M0 98C14 90 30 96 46 92C62 88 80 98 96 92C108 88 116 92 120 90V120H0Z', '#2B4A66');
+    s += P('M8 98C12 94 18 94 22 97Z', '#3B5E7E') + P('M70 95C76 91 84 92 88 96Z', '#3B5E7E');
+    s += [[30, 26], [56, 14], [86, 30], [14, 46], [108, 50], [64, 106]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r=".9" fill="#fff" fill-opacity=".6"/>`).join('');
+    return s;
+  }
+
+  const DRAW = {2: [dodo, dodoBg], 5: [mammoth, mammothBg], 3: [trilobite, seaFloorBg], 6: [beetle, barkBg], 4: [meganeura, swampBg],
+    8: [dumbo, deepBg], 7: [anomalo, cambrianBg], 9: [megalodon, oceanBg], 1: [coelacanth, caveBg]};
+  const grad = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const DEFS =
+    grad('gSkyIsland', '#C9EDE8', '#F1FAF1') + grad('gSkyIce', '#D2EAF6', '#F3F9FC') + grad('gSkySwamp', '#E6F1CC', '#F7FAE8') +
+    grad('gDeep', '#1F4568', '#0D2036') + grad('gCambrian', '#C4EDE9', '#7FC7CE') + grad('gOcean', '#A5DDF2', '#4C9BCB') + grad('gCave', '#7AB8D6', '#3B78A6') +
+    // 흙 · 돌 · 모눈종이
+    '<pattern id="pSoil" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#B07946"/><circle cx="3" cy="4" r="1.1" fill="#8C5A30"/><circle cx="9" cy="9" r=".9" fill="#C69560"/><circle cx="8.6" cy="2.4" r=".6" fill="#8C5A30"/></pattern>' +
+    '<pattern id="pStone" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#D9C8A8"/><circle cx="4" cy="5" r=".8" fill="#C0AE8D"/><circle cx="11" cy="10" r="1" fill="#E7DABF"/><path d="M1 12l3-2" stroke="#C4B293" stroke-width=".5"/></pattern>' +
+    '<pattern id="pPaper" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#FCF7EC"/><path d="M10 0V10H0" fill="none" stroke="#EBDFC6" stroke-width=".45"/></pattern>' +
+    // 흙 속: 흐릿한 그림자 / 화석: 돌빛으로 도드라지게 / 밑그림: 연필 선
+    '<filter id="fxSil" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .34  0 0 0 0 .2  0 0 0 0 .09  0 0 0 .36 0"/></filter>' +
+    '<filter id="fxFossil" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">' +
+      '<feColorMatrix in="SourceGraphic" type="matrix" values=".17 .34 .06 0 .35  .155 .31 .055 0 .31  .13 .26 .046 0 .25  0 0 0 1 0" result="t"/>' +
+      '<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .9  0 0 0 .85 0" result="h"/><feOffset in="h" dx="-.8" dy="-.8" result="h2"/>' +
+      '<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .16  0 0 0 .8 0" result="d"/><feOffset in="d" dx=".8" dy=".8" result="d2"/>' +
+      '<feMerge><feMergeNode in="h2"/><feMergeNode in="d2"/><feMergeNode in="t"/></feMerge></filter>' +
+    '<filter id="fxSketch" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/>' +
+      '<feComponentTransfer><feFuncR type="table" tableValues=".27 .66 .91 .98 1"/><feFuncG type="table" tableValues=".25 .62 .88 .96 .99"/><feFuncB type="table" tableValues=".23 .58 .83 .92 .96"/></feComponentTransfer></filter>';
+
+  function install(sprite) {
+    let s = '<defs>' + DEFS + '</defs>';
+    Object.keys(DRAW).forEach(a => {
+      s += `<symbol id="cr-${a}" viewBox="0 0 120 120">${DRAW[a][0]()}</symbol><symbol id="hb-${a}" viewBox="0 0 120 120">${DRAW[a][1]()}</symbol>`;
+    });
+    sprite.insertAdjacentHTML('beforeend', s);
+  }
+  return {install: install};
+})();
+
+// 조각 하나(b번째 문제)가 지금 어떤 모습인지: 0 흙 속, 1 화석, 2 밑그림, 3 복원
+function tileInner(a, s) {
+  const u = id => `<use href="#${id}" xlink:href="#${id}" width="120" height="120"`;
+  if (s >= 3) return `${u('hb-' + a)}/>${u('cr-' + a)}/>`;
+  if (s === 2) return `<rect width="120" height="120" fill="url(#pPaper)"/>${u('cr-' + a)} filter="url(#fxSketch)"/>`;
+  if (s === 1) return `<rect width="120" height="120" fill="url(#pStone)"/>${u('cr-' + a)} filter="url(#fxFossil)"/>`;
+  return `<rect width="120" height="120" fill="url(#pSoil)"/>${u('cr-' + a)} filter="url(#fxSil)"/>`;
+}
+const SEAMS = '<path d="M40 0V120M80 0V120M0 40H120M0 80H120" stroke="#4A2A12" stroke-opacity=".42" stroke-width="1"/>' +
+  '<path d="M41 0V120M81 0V120M0 41H120M0 81H120" stroke="#fff" stroke-opacity=".2" stroke-width=".6"/>';
+function tilePiece(a, i, st) {
+  const x = (i % 3) * 40, y = Math.floor(i / 3) * 40;
+  return `<svg x="${x}" y="${y}" width="40" height="40" viewBox="${x} ${y} 40 40">${tileInner(a, st)}</svg>`;
+}
+function boardSVG(a, stages, cls) {
+  let s = `<svg class="${cls || 'bd'}" viewBox="0 0 120 120" aria-hidden="true">`;
+  for (let i = 0; i < 9; i++) s += tilePiece(a, i, stages[i]);
+  if (!stages.every(v => v >= 3)) s += SEAMS;
+  return s + '</svg>';
+}
+function tileSVG(a, b, s, cls) {
+  const i = b - 1, x = (i % 3) * 40, y = Math.floor(i / 3) * 40;
+  return `<svg class="${cls || 'tl'}" viewBox="${x} ${y} 40 40" aria-hidden="true">${tileInner(a, s)}</svg>`;
+}
+// 작은 조각 그림: b번째 문제(a×b)의 조각
+function tic(a, b, st, cls) { return `<span class="tic${cls ? ' ' + cls : ''}">${tileSVG(a, b, st)}</span>`; }
+// 단 하나의 판: 조각 이름표(2×3)와 이번 판에 바뀐 조각 표시
+function boardView(a, o) {
+  o = o || {};
+  const st = danStages(a);
+  const cells = o.labels ? `<div class="bgrid">${st.map((v, i) => {
+    const up = o.up && o.up[fk(a, i + 1)] != null;
+    return `<span class="bl s${v}${up ? ' up' : ''}"><span>${a}×${i + 1}${v >= 3 ? '=' + a * (i + 1) : ''}</span></span>`;
+  }).join('')}</div>` : '';
+  const sk = o.cover ? boardSVG(a, st.map(v => Math.min(v, 2)), 'sk') : '';
+  return `<div class="board${o.cover ? ' cover' : ''}">${boardSVG(a, st)}${sk}${cells}</div>`;
+}
+
 function antRow(a, r, isNew, isLast) {
   let ants = '';
   for (let i = 0; i < a; i++) ants += `<svg class="a" viewBox="0 0 48 36" style="--i:${i}" aria-hidden="true"><use href="#ant" xlink:href="#ant"/></svg>`;
@@ -900,7 +1403,7 @@ function openSyncSheet() {
   if (!dbReady()) {
     body = '<p class="sy-p">아직 Firebase 데이터베이스 이름이 비어 있어요. 파일 위쪽 <b>DB_NAME</b>을 확인해 주세요.</p>';
   } else if (!syncCode) {
-    body = `<p class="sy-p">같은 코드로 연결한 패드끼리 키운 개미, 도감, 이야기 문제 기록을 함께 저장해요.</p>
+    body = `<p class="sy-p">같은 코드로 연결한 패드끼리 복원한 조각, 도감, 이야기 문제 기록을 함께 저장해요.</p>
       <button class="btn btn-main" data-act="syncStart">이 패드에서 시작하기</button>
       <p class="sy-or">다른 패드에서 이미 시작했다면 코드를 넣어 주세요</p>
       <div class="sy-row"><input id="syIn" class="sy-in" maxlength="9" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD-EFGH" aria-label="연결 코드"><button class="btn btn-soft" data-act="syncJoin">연결</button></div>`;
@@ -944,30 +1447,30 @@ function todayCopy(t) {
   if (t.type === 'recite') return {title: `${t.a}단을 소리 내어 외워 보자`, sub: `${reading(t.a, 1)}, ${reading(t.a, 2)}, ${reading(t.a, 3)}…`, btn: '듣고 따라 하기'};
   if (t.type === 'quiz') {
     const m = {
-      order: [`${t.a}단 알을 애벌레로 키우자`, `${t.a}×1부터 차례로 풀어요`],
-      mix: [`${t.a}단 애벌레를 번데기로 키우자`, '순서를 섞어서 풀어요'],
-      blank: [`${t.a}단 번데기를 개미로 키우자`, '빈칸에 알맞은 수를 넣어요']
+      order: [`${t.a}단 화석을 캐러 가자`, `${t.a}×1부터 차례로 풀어요`],
+      mix: [`${t.a}단 화석으로 밑그림을 그리자`, '순서를 섞어서 풀어요'],
+      blank: [`${t.a}단 밑그림에 색을 칠하자`, '빈칸을 채우면 색이 칠해져요']
     }[t.mode];
     return {title: m[0], sub: m[1], btn: '문제 풀기'};
   }
   if (t.type === 'review') return {title: '헷갈린 문제를 다시 풀어 보자', sub: `틀렸던 문제 ${reviewList().length}개가 기다려요`, btn: '다시 풀기'};
-  return {title: '개미 81마리를 다 키웠어!', sub: '가끔 섞어서 복습해요', btn: '섞어서 10문제'};
+  return {title: '숨은 생물 9마리를 다 복원했어!', sub: '가끔 섞어서 복습해요', btn: '섞어서 10문제'};
 }
 function chamber(a, i, t) {
-  const s = danStages(a), ants = s.filter(v => v >= 3).length, done = ants === 9, here = t.a === a;
+  const s = danStages(a), n3 = s.filter(v => v >= 3).length, done = n3 === 9, here = t.a === a;
   const st = data.steps[a] || {};
   const begun = s.some(v => v > 0) || st.learn || st.recite;
-  // 가장 많이 자란 단계를 보여 줘요 (0/9 같은 숫자 대신)
+  // 가장 많이 드러난 단계를 보여 줘요 (0/9 같은 숫자 대신)
   const top = Math.max.apply(null, s), topN = s.filter(v => v === top).length;
-  const cap = done ? '다 자랐어!'
+  const cap = done ? CRE[a].name
     : here && !begun ? '여기서 시작!'
-    : top === 3 ? `개미 ${ants}/9`
-    : top > 0 ? `${STAGE_KO[top]} ${topN}마리`
-    : '알 9개';
+    : top === 3 ? `복원 ${n3}/9`
+    : top > 0 ? `${STAGE_KO[top]} ${topN}조각`
+    : '누가 숨어 있을까?';
   return `<button class="chamber ${i % 2 ? 'r' : 'l'}${here ? ' here' : ''}${done ? ' done' : ''}" data-act="dan" data-a="${a}" aria-label="${a}단, ${cap}">` +
     (done ? sym('crown', 'crown') : '') +
     `<span class="ch-num">${a}<small>단</small></span>` +
-    `<span class="ch-brood">${s.map(v => stage(v)).join('')}</span>` +
+    `<span class="ch-board">${boardSVG(a, s)}</span>` +
     `<span class="ch-cap">${cap}</span>` +
     (here ? sym('ant', 'here-ant') : '') +
     '</button>';
@@ -995,13 +1498,13 @@ if (document.fonts && document.fonts.ready) {
 SCREENS.home = function () {
   const t = nextTask(), grown = grownTotal(), rv = reviewList().length, c = todayCopy(t);
   const learned = learnedDans(), storyN = (data.story && data.story.n) || 0;
-  const dexGot = (data.dex && data.dex.got) || {}, dexN = DEX.filter(s => dexGot[s.id]).length;
+  const dexGot = (data.dex && data.dex.got) || {}, dexN = DEX.filter(s => dexGot[s.id]).length + DANS.filter(a => dexGot[creId(a)]).length;
   const metToday = !!data.dex && data.dex.day === todayKey();
   app.innerHTML = `
     <header class="surface">
       <div class="title-row">
         <h1>${sym('ant')}개미 구구단</h1>
-        <div class="grown" aria-label="다 자란 개미 ${grown}마리">${sym('ant')}<b>${grown}</b><small>/81</small></div>
+        <div class="grown" aria-label="복원한 조각 ${grown}개">${sym('ammo', 'ammo')}<b>${grown}</b><small>/81</small></div>
       </div>
       <div class="today">
         <p class="today-q">${c.title}</p>
@@ -1017,7 +1520,7 @@ SCREENS.home = function () {
           <span class="t-sub">${!learned.length ? `${DANS[0]}단 알아보기를 하면 열려요` : storyN ? `${storyN}개 풀었어요` : '식 세우기 연습'}</span>
         </button>
         <button class="tile" data-act="dex">
-          <span class="t-ico t-dex">${sym('ant')}</span><em class="t-count">${dexN}/${DEX.length}</em><b>개미 도감</b>
+          <span class="t-ico t-dex">${sym('ant')}</span><em class="t-count">${dexN}/${DEX.length + DANS.length}</em><b>도감</b>
           <span class="t-sub">${metToday ? '오늘 친구를 만났어요' : '한 판 끝내면 새 친구!'}</span>
         </button>
       </div>
@@ -1080,14 +1583,16 @@ SCREENS.home = function () {
     data = fresh(); data.resetAt = Date.now(); save(); render();
   };
   requestAnimationFrame(drawTunnels);
+  // 다 복원했는데 아직 못 본 생물이 있으면 (다른 패드에서 끝냈거나 결과 화면을 빨리 넘긴 경우) 보여 줘요
+  if (pendingCre().length) later(() => { if (!revealEl && !sheetEl) celebrateCre(); }, 700);
 };
 
 /* ═══════════════ 단 화면 ═══════════════ */
 SCREENS.dan = function (p) {
-  const a = p.a, st = stepOf(a), s = danStages(a), done = danDone(a);
+  const a = p.a, st = stepOf(a), s = danStages(a), done = danDone(a), c = CRE[a];
   const cnt = [0, 0, 0, 0]; s.forEach(v => cnt[v]++);
-  const unit = ['개', '마리', '마리', '마리'];
-  const sub = [3, 2, 1, 0].filter(i => cnt[i]).map(i => `${STAGE_KO[i]} ${cnt[i]}${unit[i]}`).join(', ');
+  const sub = done ? `${c.name}${josa(c.name, '을', '를')} ${c.kind === 'gone' ? '복원했어요' : '찾았어요'}`
+    : [3, 2, 1, 0].filter(i => cnt[i]).map(i => `${STAGE_KO[i]} ${cnt[i]}조각`).join(', ');
   const rec = !st.learn ? 'learn' : !st.recite ? 'recite' : done ? 'story' : modeFor(a);
   const quizRec = ['order', 'mix', 'blank'].indexOf(rec) >= 0;
   app.innerHTML = `
@@ -1095,8 +1600,8 @@ SCREENS.dan = function (p) {
       <button class="icon-btn" data-act="back" aria-label="뒤로">${ICON.back}</button>
       <div class="tb-title col"><b>${a}단</b><span class="tb-sub">${sub}</span></div>
     </div>
-    <div class="brood-room">${s.map((v, i) => `<div class="cell s${v}">${stage(v)}<span>${a}×${i + 1}${v >= 3 ? ' = ' + a * (i + 1) : ''}</span></div>`).join('')}</div>
-    <p class="grow-note">한 번에 맞히면 한 단계씩 자라요 ${stage(0)}<i>›</i>${stage(1)}<i>›</i>${stage(2)}<i>›</i>${stage(3)}</p>
+    <div class="dig">${boardView(a, {labels: !done})}${done ? `<div class="dig-cap"><b>${c.name}</b><small>${c.era}</small><button class="btn-link" data-act="creCard">카드 보기</button></div>` : ''}</div>
+    ${done ? '' : `<p class="grow-note"><span class="gn-lead">한 번에 맞히면 한 단계씩 드러나요</span>${[0, 1, 2, 3].map(v => `<span class="gn">${tic(a, 5, v)}${STAGE_KO[v]}</span>`).join('<i>›</i>')}</p>`}
     <div class="path">
       <button class="path-step${st.learn ? ' done-step' : ''}${rec === 'learn' ? ' rec-step' : ''}" data-act="learn">
         <span class="num">${st.learn ? ICON.check : '1'}</span>
@@ -1108,16 +1613,16 @@ SCREENS.dan = function (p) {
       </button>
       <div class="path-step quiz-step${done ? ' done-step' : ''}${quizRec ? ' rec-step' : ''}">
         <span class="num">${done ? ICON.check : '3'}</span>
-        <span class="txt"><b>문제 풀기</b><span>어려운 단계일수록 더 크게 자라요</span></span>
+        <span class="txt"><b>문제 풀기</b><span>어려운 단계일수록 그림이 더 많이 드러나요</span></span>
       </div>
       <div class="levels">${['order', 'mix', 'blank'].map(m =>
-        `<button class="level${rec === m ? ' rec' : ''}" data-act="quiz" data-m="${m}">${stage(MODES[m].cap)}<b>${MODES[m].label}</b><span>${MODES[m].note}</span></button>`).join('')}</div>
+        `<button class="level${rec === m ? ' rec' : ''}" data-act="quiz" data-m="${m}">${tic(a, 5, MODES[m].cap)}<b>${MODES[m].label}</b><span>${MODES[m].note}</span></button>`).join('')}</div>
       <button class="path-step story-step${rec === 'story' ? ' rec-step' : ''}" data-act="story"${st.learn ? '' : ' aria-disabled="true"'}>
         <span class="num">4</span>
         <span class="txt"><b>이야기 문제</b><span>${a}단 이야기를 읽고 식을 세워요</span></span>
       </button>
     </div>
-    <p class="fine">힌트를 보고 맞히거나 틀린 문제는 그 판에선 자라지 않아요.<br>다음 판에 또 기회가 있어요.</p>
+    <p class="fine">힌트를 보고 맞히거나 틀린 문제는 그 판에선 그림이 바뀌지 않아요.<br>다음 판에 또 기회가 있어요.</p>
     <p class="fine"><button class="btn-link" data-act="intro">곱셈이 뭔지 다시 보기</button></p>`;
   handlers.learn = () => go('learn', {a: a});
   handlers.recite = () => go('recite', {a: a});
@@ -1127,6 +1632,8 @@ SCREENS.dan = function (p) {
     if (!stepOf(a).learn) { toast('개미로 알아보기를 먼저 해 봐!'); return; }
     go('story', {a: a});
   };
+  handlers.creCard = () => openCreSheet(a);
+  handlers.closeHint = () => closeSheet();
 };
 
 /* ═══════════════ 1. 개미로 알아보기 ═══════════════ */
@@ -1311,7 +1818,7 @@ SCREENS.quiz = function (p) {
       ? `<span>${x}</span><span class="op">×</span><span class="slot empty" id="slot">?</span><span class="op">=</span><span>${x * y}</span>`
       : `<span>${x}</span><span class="op">×</span><span>${y}</span><span class="op">=</span><span class="slot empty" id="slot">?</span>`;
     card.innerHTML = `
-      <div class="qz-who">${stage(stageOf(x, y))}<span>${title}${R.tries[k] ? ', 다시 나온 문제' : ''}</span></div>
+      <div class="qz-who">${tic(x, y, stageOf(x, y))}<span>${title}${R.tries[k] ? ', 다시 나온 문제' : ''}</span></div>
       <div class="qz-q" aria-label="${x} 곱하기 ${y}">${q}</div>
       <button class="hint-btn${R.hinted.has(k) ? ' used' : ''}" data-act="hint">${sym('ant')}개미로 보기</button>`;
     okb.disabled = true;
@@ -1351,15 +1858,15 @@ SCREENS.quiz = function (p) {
       const note = grew ? GROW_MSG[f.s]
         : !first ? '이번엔 맞혔다!'
         : hinted ? '다음엔 개미 없이 해 보자!'
-        : f.s >= 3 ? '다 자란 개미답게 척척!'
-        : '다음 단계 문제에서 더 자라요';
+        : f.s >= 3 ? '복원한 조각이라 척척!'
+        : '다음 단계 문제를 풀면 더 드러나요';
       openSheet('right', `
         <div class="fb-row">
           <div class="fb-text">
             <div class="fb-big">딩동댕!</div>
             <div class="fb-sub">${x} × ${y} = ${x * y}<small>${reading(x, y)}, ${note}</small></div>
           </div>
-          ${grew ? `<div class="fb-grow">${stage(from)}<span class="arrow">›</span>${stage(f.s, 'new')}</div>` : ''}
+          ${grew ? `<div class="fb-board">${boardSVG(x, danStages(x))}<i class="hl" style="left:${(y - 1) % 3 * 33.33}%;top:${Math.floor((y - 1) / 3) * 33.33}%"></i></div>` : ''}
         </div>`);
       sheetEl.setAttribute('data-act', 'next');
       handlers.next = () => { if (qid === myQ) ask(); };
@@ -1616,6 +2123,21 @@ const STORIES = [
     t: (a, b) => `개미 몸은 머리, 가슴, 배 3부분으로 나뉘어요. 개미 ${b}마리의 몸은 모두 몇 부분일까요?`,
     why: (a, b) => `3부분씩 개미 ${b}마리`}
 ];
+// 복원한 생물은 이야기 문제에도 나와요 (그 생물의 단에서만)
+STORIES.push(
+  {id: 'dodo', only: 2, cre: 2, item: 'dot', unit: '개', grp: '마리',
+    t: (a, b) => `도도새 한 마리는 다리가 2개예요. 도도새 ${b}마리의 다리는 모두 몇 개일까요?`,
+    why: (a, b) => `다리 2개씩 도도새 ${b}마리`},
+  {id: 'mega', only: 4, cre: 4, item: 'dot', unit: '장', grp: '마리',
+    t: (a, b) => `메가네우라 한 마리는 날개가 4장이에요. 메가네우라 ${b}마리의 날개는 모두 몇 장일까요?`,
+    why: (a, b) => `날개 4장씩 메가네우라 ${b}마리`},
+  {id: 'beetle', only: 6, cre: 6, item: 'dot', unit: '개', grp: '마리',
+    t: (a, b) => `장수하늘소 한 마리는 다리가 6개예요. 장수하늘소 ${b}마리의 다리는 모두 몇 개일까요?`,
+    why: (a, b) => `다리 6개씩 장수하늘소 ${b}마리`},
+  {id: 'dumbo', only: 8, cre: 8, item: 'dot', unit: '개', grp: '마리',
+    t: (a, b) => `덤보문어 한 마리는 다리가 8개예요. 덤보문어 ${b}마리의 다리는 모두 몇 개일까요?`,
+    why: (a, b) => `다리 8개씩 덤보문어 ${b}마리`}
+);
 // 한 판에 하나씩 섞이는 덧셈 문제: 곱셈인지 덧셈인지 가려내는 연습
 const ADD_STORIES = [
   {id: 'more', add: true, item: 'ant', unit: '마리', lbls: ['처음', '더'],
@@ -1634,7 +2156,7 @@ function makeStoryRound(a) {
   let guard = 0;
   while (out.length < 5 && guard++ < 400) {
     const d = dans[rnd(dans.length)];
-    const pool = STORIES.filter(s => (s.only ? s.only === d : true) && (usedT[s.id] || 0) < 2);
+    const pool = STORIES.filter(s => (s.only ? s.only === d : true) && (!s.cre || danDone(s.cre)) && (usedT[s.id] || 0) < 2);
     if (!pool.length) continue;
     const special = pool.filter(s => s.only);      // 다리·더듬이·몸 이야기는 조금 더 자주
     const s = special.length && Math.random() < .45 ? special[rnd(special.length)] : pool[rnd(pool.length)];
@@ -1815,7 +2337,7 @@ SCREENS.story = function (p) {
   }
   function finish() {
     go('result', {mode: 'story', a: a, first: first, total: total,
-      list: probs.map(P => ({add: !!P.s.add, a: P.a, b: P.b, item: P.s.item, unit: P.s.unit}))}, true);
+      list: probs.map(P => ({add: !!P.s.add, a: P.a, b: P.b, item: P.s.item, unit: P.s.unit, cre: P.s.cre || 0}))}, true);
   }
   handlers.key = el => press(el.getAttribute('data-k'));
   handlers.op = el => pressOp(el.getAttribute('data-o'));
@@ -1850,7 +2372,7 @@ SCREENS.story = function (p) {
 
 /* ═══════════════ 5. 개미 도감 ═══════════════ */
 // 단어장처럼 "끝내면 친구가 한 마리씩": 하루에 한 판(또는 알아보기·따라 하기)을 끝내면 다음 친구가 와요.
-// 단을 다 키운 날엔 한 마리 더, 81마리를 다 키우면 전설의 황금 개미.
+// 생물을 복원한 날엔 한 마리 더, 81조각을 다 복원하면 전설의 황금 개미.
 const DEX = [
   {id: 'worker', name: '일개미', art: {c: '#8A4520', bg: '#F6E1B6'},
     fact: '개미굴 일은 거의 다 일개미가 해요. 먹이를 나르고, 알을 돌보고, 굴도 파요.'},
@@ -1887,7 +2409,7 @@ const DEX = [
   {id: 'bullet', name: '총알개미', art: {c: '#3A1C12', g: 1.15, h: 1.1, spark: '#FFC53A', bg: '#F2DCCF'},
     fact: '쏘이면 총에 맞은 것처럼 아프다고 해서 총알개미라는 이름이 붙었어요.'},
   {id: 'legend', legend: true, name: '황금 개미', art: {c: '#E2A62A', shine: true, crown: true, scene: 'sparkle', bg: '#FFF2C9'},
-    fact: '구구단 개미 81마리를 모두 키운 친구에게만 나타나는 전설의 개미예요!'}
+    fact: '구구단 81조각을 모두 복원한 친구에게만 나타나는 전설의 개미예요!'}
 ];
 
 // 종마다 몸 비율·색·턱·날개 같은 걸 바꿔서 그려요 (개미 그림과 같은 48×36 좌표)
@@ -1951,23 +2473,39 @@ function antArt(o) {
 }
 
 function nextSpecies() { const got = (data.dex && data.dex.got) || {}; return DEX.find(s => !s.legend && !got[s.id]) || null; }
-// 무언가를 끝냈을 때 부르면: 오늘 친구가 아직이면 한 마리, 단을 다 키웠으면 한 마리 더
+// 9조각을 다 복원했는데 아직 복원 장면을 못 본 생물
+function pendingCre() { const g = (data.dex && data.dex.got) || {}; return DANS.filter(a => danDone(a) && !g[creId(a)]); }
+function takeCre() {
+  if (!data.dex || !data.dex.got) data.dex = {got: {}, day: ''};
+  const t = todayKey();
+  return pendingCre().map(a => { data.dex.got[creId(a)] = t; return {cre: a}; });
+}
+function celebrateCre() { const list = takeCre(); if (list.length) { save(); showReveals(list); } }
+// 결과 화면에서 밑그림으로 가려 둔 판을 색칠된 그림으로 바꿔요
+function uncover() { document.querySelectorAll('.board.cover').forEach(b => b.classList.remove('cover')); }
+// 무언가를 끝냈을 때 부르면: 복원한 생물 먼저, 오늘 친구가 아직이면 한 마리, 생물을 복원했으면 한 마리 더
 function celebrate(newly) {
   if (!data.dex || !data.dex.got) data.dex = {got: {}, day: ''};
-  const t = todayKey(), got = [];
+  const t = todayKey(), got = takeCre();
   const take = sp => { if (sp) { data.dex.got[sp.id] = t; got.push(sp); } };
   if (data.dex.day !== t) { const sp = nextSpecies(); if (sp) { data.dex.day = t; take(sp); } }
   (newly || []).forEach(() => take(nextSpecies()));
   const legend = DEX.find(s => s.legend);
   if (grownTotal() >= 81 && !data.dex.got[legend.id]) take(legend);
-  if (got.length) { save(); showReveals(got); }
+  if (got.length) { save(); showReveals(got); } else uncover();
 }
 let revealQ = [], revealEl = null;
 function showReveals(list) { revealQ = revealQ.concat(list); if (!revealEl) nextReveal(); }
 function nextReveal() {
   if (revealEl) { revealEl.remove(); revealEl = null; }
   const sp = revealQ.shift();
-  if (!sp) return;
+  if (!sp) {
+    uncover();
+    const sc = stack[stack.length - 1].screen;
+    if (sc === 'home' || sc === 'dex') render();
+    return;
+  }
+  if (sp.cre) { showRestore(sp.cre); return; }
   const el = document.createElement('div');
   el.className = 'reveal';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '새 개미 친구');
@@ -1992,16 +2530,74 @@ function nextReveal() {
   keep.addEventListener('click', () => { hush(); nextReveal(); });
   setTimeout(open, 1500);
 }
-function foundOn(d) { const p = String(d || '').split('-'); return p.length === 3 ? `${+p[1]}월 ${+p[2]}일에 만났어요` : ''; }
+function foundOn(d, verb) { const p = String(d || '').split('-'); return p.length === 3 ? `${+p[1]}월 ${+p[2]}일에 ${verb || '만났어요'}` : ''; }
+
+// 복원 장면: 밑그림 조각이 하나씩 색칠되고, 누구였는지 알려 줘요
+function restoreLine(a) {
+  const c = CRE[a], n = c.name;
+  if (c.kind === 'alive') return `${n}${josa(n, '을', '를')} 찾았어! 지금도 살아 있는 생물이야. ${c.facts[0]}`;
+  if (c.kind === 'back') return `${n}${copula(n)}! 지금도 살아 있대! ${c.facts[0]}`;
+  return `${n}${josa(n, '을', '를')} 복원했어! ${c.facts[0]}`;
+}
+function showRestore(a) {
+  const c = CRE[a], el = document.createElement('div');
+  el.className = 'reveal rs';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `${a}단에 숨은 생물`);
+  let sketch = '', color = '';
+  for (let i = 0; i < 9; i++) {
+    sketch += tilePiece(a, i, 2);
+    color += `<g class="rt" style="animation-delay:${(0.8 + i * 0.17).toFixed(2)}s">${tilePiece(a, i, 3)}</g>`;
+  }
+  el.innerHTML = `
+    <p class="rv-title">${a}단 조각을 다 맞췄어!</p>
+    <div class="rs-board"><svg viewBox="0 0 120 120" aria-hidden="true">${sketch}${color}</svg></div>
+    <div class="rs-info" aria-live="polite"><b>${c.name}</b><span class="rs-kick">${KICK[c.kind]}</span><p>${c.facts[0]}</p></div>
+    <button class="btn btn-main rv-keep" disabled>도감에 넣기</button>`;
+  document.body.appendChild(el);
+  revealEl = el;
+  const keep = el.querySelector('.rv-keep'), info = el.querySelector('.rs-info'), bd = el.querySelector('.rs-board');
+  let shown = false;
+  const show = () => {
+    if (shown || revealEl !== el) return;
+    shown = true;
+    bd.classList.add('done'); info.classList.add('on'); keep.disabled = false; sfx.fanfare();
+    setTimeout(() => { if (revealEl === el) say(restoreLine(a), {rate: .92}); }, 500);
+  };
+  setTimeout(show, 2500);
+  keep.addEventListener('click', () => { hush(); nextReveal(); });
+}
+function creArt(a, has) {
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${has ? tileInner(a, 3) : boardSVG(a, danStages(a)).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`;
+}
+function openCreSheet(a) {
+  const c = CRE[a], got = (data.dex && data.dex.got) || {};
+  openSheet('hint', `
+    <div class="dex-detail cre"><span class="art">${creArt(a, true)}</span>
+      <b>${c.name}</b>
+      <div class="cre-chips"><span>${a}단에 숨어 있던 생물</span><span>${c.era}</span></div>
+      ${c.link ? `<p class="cre-link">${c.link}</p>` : ''}
+      <ul>${c.facts.map(f => `<li>${f}</li>`).join('')}</ul>
+      <small>${foundOn(got[creId(a)], c.kind === 'gone' ? '복원했어요' : '찾았어요')}</small></div>
+    <button class="btn btn-soft" data-act="closeHint">닫기</button>`, true);
+  say(`${c.name}${copula(c.name)}. ${c.link ? c.link + ' ' : ''}${c.facts.join(' ')}`, {rate: .92});
+}
 
 SCREENS.dex = function () {
-  const got = (data.dex && data.dex.got) || {}, owned = DEX.filter(s => got[s.id]).length;
+  const got = (data.dex && data.dex.got) || {}, owned = DEX.filter(s => got[s.id]).length, creN = DANS.filter(a => got[creId(a)]).length;
   app.innerHTML = `
     <div class="topbar">
       <button class="icon-btn" data-act="back" aria-label="뒤로">${ICON.back}</button>
-      <div class="tb-title col"><b>개미 도감</b><span class="tb-sub">모은 친구 ${owned}/${DEX.length}</span></div>
+      <div class="tb-title col"><b>도감</b><span class="tb-sub">복원한 생물 ${creN}/${DANS.length}, 개미 친구 ${owned}/${DEX.length}</span></div>
     </div>
-    <p class="dex-note">하루에 한 판을 끝내면 새 친구가 한 마리씩 와요.<br>단을 다 키운 날엔 한 마리 더!</p>
+    <h3 class="dex-h">숨은 생물<small>${creN}/${DANS.length}</small></h3>
+    <p class="dex-note">단마다 생물이 하나씩 숨어 있어요. 9조각을 다 복원하면 만나요.</p>
+    <div class="dex-grid">${DANS.map(a => {
+      const has = !!got[creId(a)], nm = CRE[a].name;
+      return `<button class="dex-card cre${has ? '' : ' locked'}" data-act="cre" data-a="${a}" aria-label="${has ? nm : a + '단에 숨은 생물'}">` +
+        `<span class="art">${creArt(a, has)}</span><b${has && nm.length > 5 ? ' class="long"' : ''}>${has ? nm : a + '단 ?'}</b></button>`;
+    }).join('')}</div>
+    <h3 class="dex-h">개미 친구<small>${owned}/${DEX.length}</small></h3>
+    <p class="dex-note">하루에 한 판을 끝내면 새 친구가 한 마리씩 와요. 생물을 복원한 날엔 한 마리 더!</p>
     <div class="dex-grid">${DEX.map((s, i) => {
       const has = !!got[s.id];
       return `<button class="dex-card${has ? '' : ' locked'}${s.legend ? ' legend' : ''}" data-act="card" data-i="${i}" aria-label="${has ? s.name : '아직 못 만난 친구'}">` +
@@ -2009,12 +2605,17 @@ SCREENS.dex = function () {
     }).join('')}</div>`;
   handlers.card = el => {
     const s = DEX[+el.getAttribute('data-i')];
-    if (!got[s.id]) { toast(s.legend ? '구구단 개미 81마리를 다 키우면 나타나요!' : '한 판 끝내면 만날 수 있어!'); return; }
+    if (!got[s.id]) { toast(s.legend ? '81조각을 다 복원하면 나타나요!' : '한 판 끝내면 만날 수 있어!'); return; }
     openSheet('hint', `
       <div class="dex-detail"><span class="art" style="background:${s.art.bg}">${antArt(s.art)}</span>
         <b>${s.name}</b><p>${s.fact}</p><small>${foundOn(got[s.id])}</small></div>
       <button class="btn btn-soft" data-act="closeHint">닫기</button>`, true);
     say(`${s.name}${copula(s.name)}. ${s.fact}`, {rate: .92});
+  };
+  handlers.cre = el => {
+    const a = +el.getAttribute('data-a');
+    if (!got[creId(a)]) { toast(`${a}단 9조각을 다 복원하면 만날 수 있어!`); return; }
+    openCreSheet(a);
   };
   handlers.closeHint = () => closeSheet();
 };
@@ -2031,8 +2632,8 @@ SCREENS.result = function (p) {
         <p class="sub">식과 답을 한 번에 맞힌 문제 ${p.first}/${p.total}</p>
         <div class="res-grid story-grid">${(p.list || []).map(P => {
           const ans = P.add ? P.a + P.b : P.a * P.b;
-          const icon = P.item === 'dot' ? 'ant' : P.item;   // 다리·더듬이 이야기는 개미로 보여 줘요
-          return `<div class="cell">${sym(icon, 'st it-' + icon)}<span>${P.a}${P.add ? '+' : '×'}${P.b}=${ans}</span><small>답 ${ans}${P.unit}</small></div>`;
+          const icon = P.item === 'dot' ? 'ant' : P.item;   // 다리·더듬이 이야기는 개미로, 생물 이야기는 그 생물로 보여 줘요
+          return `<div class="cell">${P.cre ? tic(P.cre, 5, 3) : sym(icon, 'st it-' + icon)}<span>${P.a}${P.add ? '+' : '×'}${P.b}=${ans}</span><small>답 ${ans}${P.unit}</small></div>`;
         }).join('')}</div>
         <p class="sub">지금까지 이야기 문제를 ${n}개 풀었어요.</p>
         <div class="res-actions">
@@ -2047,7 +2648,8 @@ SCREENS.result = function (p) {
   }
   const items = p.items || [], grewN = Object.keys(p.grew || {}).length, newly = p.newly || [];
   const label = p.mode === 'review' ? '틀린 문제' : p.mode === 'all' ? '전체 섞어서' : `${p.a}단 ${MODES[p.mode].label}`;
-  const title = newly.length ? `${newly.join('단, ')}단 개미 9마리가<br>다 자랐어!` : `${label} 끝!`;
+  const title = newly.length ? `${newly.join('단, ')}단 조각을<br>다 맞췄어!` : `${label} 끝!`;
+  const single = !!p.a && ['order', 'mix', 'blank'].indexOf(p.mode) >= 0;
   let primary = null, second = null;
   if (p.mode === 'review') {
     if (reviewList().length) primary = {label: '남은 틀린 문제 풀기', run: () => go('quiz', {mode: 'review'}, true)};
@@ -2068,11 +2670,11 @@ SCREENS.result = function (p) {
       ${newly.length ? '<svg class="crown-ant" viewBox="0 0 48 46" aria-hidden="true"><use href="#ant" xlink:href="#ant" y="10" width="48" height="36"/><use href="#crown" xlink:href="#crown" x="31" y="6" width="17" height="11"/></svg>' : ''}
       <h2>${title}</h2>
       <p class="sub">한 번에 맞힌 문제 ${p.first}/${items.length}</p>
-      <div class="res-grid">${items.map((it, i) => {
+      ${single ? `<div class="dig">${boardView(p.a, {labels: true, up: p.grew, cover: newly.indexOf(p.a) >= 0})}</div>` : `<div class="res-grid">${items.map((it, i) => {
         const x = it[0], y = it[1], k = fk(x, y), up = p.grew && p.grew[k] != null;
-        return `<div class="cell s${stageOf(x, y)}${up ? ' up' : ''}" style="--i:${i}">${stage(stageOf(x, y))}<span>${x}×${y}</span></div>`;
-      }).join('')}</div>
-      <p class="sub">${grewN ? `${grewN}마리가 한 단계 자랐어요.` : '이번엔 자란 친구가 없어요. 다음 판에 또 기회가 있어요.'}</p>
+        return `<div class="cell s${stageOf(x, y)}${up ? ' up' : ''}" style="--i:${i}">${tic(x, y, stageOf(x, y))}<span>${x}×${y}</span></div>`;
+      }).join('')}</div>`}
+      <p class="sub">${grewN ? `조각 ${grewN}개가 한 단계 드러났어요.` : '이번엔 바뀐 조각이 없어요. 다음 판에 또 기회가 있어요.'}</p>
       <div class="res-actions">
         ${primary ? `<button class="btn btn-main" data-act="primary">${primary.label}</button>` : ''}
         ${second ? `<button class="btn btn-soft" data-act="second">${second.label}</button>` : ''}
@@ -2081,13 +2683,14 @@ SCREENS.result = function (p) {
     </div>`;
   if (primary) handlers.primary = () => primary.run();
   if (second) handlers.second = () => second.run();
-  if (newly.length) { sfx.fanfare(); later(() => say(`${newly[0]}단 개미가 다 자랐어! 정말 대단해!`), 700); }
-  else if (grewN) { sfx.grow(); later(() => say(`${grewN}마리가 자랐어!`), 500); }
+  if (newly.length) { sfx.fanfare(); later(() => say(`${newly[0]}단 조각을 다 맞췄어! 누가 나올까?`), 500); }
+  else if (grewN) { sfx.grow(); later(() => say(`조각 ${grewN}개가 드러났어!`), 500); }
   else later(() => say('잘했어!'), 400);
-  later(() => celebrate(newly), 2000);
+  later(() => celebrate(newly), newly.length ? 1600 : 2000);
 };
 
 /* ═══════════════ 시작 ═══════════════ */
+ART.install(document.getElementById('sprite'));
 if (inTop) { try { history.replaceState({ant: 1}, ''); } catch (e) {} }
 render();
 // 다른 패드에서 바뀐 게 있으면 받아서 합치고, 첫 화면이면 다시 그려요
