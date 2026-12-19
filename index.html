@@ -356,6 +356,9 @@ svg{display:block}
 .dex-card.locked .art svg{filter:brightness(0);opacity:.2}
 .dex-card.locked b{color:var(--ink-2)}
 .dex-card.legend{box-shadow:0 0 0 3px var(--sun),0 3px 0 var(--light-edge)}
+.dex-card.next{outline:2.5px dashed var(--sun-2);outline-offset:-3px}
+.dex-card.locked.next b{color:var(--ink);font-weight:700}
+.dex-note b{font-weight:700;color:var(--ink)}
 .dex-detail{text-align:center}
 .dex-detail .art{width:72%;margin:0 auto;border-radius:18px}
 .dex-detail b{display:block;font-size:27px;font-weight:400;margin-top:10px}
@@ -451,6 +454,145 @@ svg{display:block}
 .sync .sy-link{font-family:var(--plain);font-size:12px;color:var(--ink-2);text-align:center;word-break:break-all;margin-top:8px;-webkit-user-select:all;user-select:all}
 .sync .btn-link{display:block;margin:8px auto 0}
 
+
+/* ───────── 빨리 맞히기 · 반짝이 · 깨어나기 ───────── */
+.spks path{fill:#FFE27A;stroke:#fff;stroke-width:1.3;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:twinkle 1.8s ease-in-out infinite}
+.spks path:nth-child(2n){animation-delay:.6s}
+.spks path:nth-child(3n){animation-delay:1.2s}
+@keyframes twinkle{0%,100%{opacity:.65;transform:scale(.82)}50%{opacity:1;transform:scale(1.08)}}
+.alive{transform-box:fill-box;transform-origin:50% 100%;animation:alive 1.6s ease-in-out infinite}
+@keyframes alive{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-2.5deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-3px) rotate(2.5deg)}}
+.board.awake{box-shadow:0 0 0 3px var(--sun),0 0 22px rgba(255,197,58,.65)}
+.chamber.awake .ch-board{box-shadow:0 0 0 2px var(--sun),0 0 12px rgba(255,197,58,.8)}
+.rs-board.awake{box-shadow:0 0 0 5px var(--sun),0 0 46px 10px rgba(255,214,90,.5)}
+.speedbar{width:min(240px,70%);height:9px;border-radius:999px;background:#E9CF9F;overflow:hidden;margin:2px auto 0}
+.speedbar i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--leaf);transform-origin:left center;animation:drain 3s linear forwards}
+.speedbar.stop i{animation-play-state:paused}
+@keyframes drain{70%{background:var(--leaf)}to{transform:scaleX(0);background:var(--sun-2)}}
+.spd-note{font-family:var(--plain);font-size:13px;color:var(--ink-2);margin-top:8px}
+.tip{margin-top:12px;padding:10px 13px;border-radius:14px;background:rgba(255,255,255,.75);font-family:var(--plain);font-size:15px;line-height:1.5;word-break:keep-all}
+.tip b{display:block;font-family:var(--font);font-weight:400;font-size:16px;color:#A35A12;margin-bottom:2px}
+.levels{grid-template-columns:repeat(4,1fr);gap:6px}
+.level .lv-ico{display:grid;place-items:center;width:38px;height:38px;margin-bottom:3px;border-radius:10px;background:#FFE9A8;color:var(--sun-2)}
+.level .lv-ico svg{width:24px;height:24px}
+.cell.fast::before{content:"";position:absolute;top:6px;left:6px;width:12px;height:12px;background:#FFD54A;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.tips{margin-top:12px;background:var(--light);border-radius:22px;padding:12px 16px 10px;box-shadow:0 4px 0 var(--light-edge)}
+.tips b{font-size:19px;font-weight:400}
+.tips ul{list-style:none;margin-top:4px}
+.tips li{position:relative;font-family:var(--plain);font-size:14px;line-height:1.55;padding:5px 0 5px 16px;word-break:keep-all}
+.tips li::before{content:"";position:absolute;left:3px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--sun-2)}
+.tips li+li{border-top:1px dashed #EBD4A9}
+
+/* ───────── 홈: 시험 연습 칸 ───────── */
+.tiles{grid-template-columns:repeat(3,1fr)}
+.t-exam{background:#E3ECF8;color:#2F5D9E}
+.t-txt{display:flex;flex-direction:column;gap:3px}
+@media (max-width:419px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile.t-wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
+  .tile.t-wide .t-ico{margin-bottom:0}
+}
+
+/* ───────── 시험 연습 ───────── */
+.ex-h{font-size:19px;margin:2px 2px 8px}
+.ex-dans{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ex-dan{min-height:48px;border-radius:16px;background:var(--light);box-shadow:0 3px 0 var(--light-edge);font-size:19px;color:var(--ink-2)}
+.ex-dan.on{background:#2F5D9E;color:#fff;box-shadow:0 3px 0 #1F416F}
+.ex-dan:active{transform:translateY(2px)}
+.ex-pass{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:18px;background:#FDE9E4;color:#B33A26}
+.ex-pass svg{width:38px;height:38px;flex:none}
+.ex-pass b{display:block;font-size:20px;font-weight:400}
+.ex-pass small{font-family:var(--plain);font-size:12.5px;color:#9A5A4C}
+.ex-stages{margin-top:14px;background:var(--light);border-radius:24px;padding:4px 12px;box-shadow:0 4px 0 var(--light-edge)}
+.ex-stage{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 2px}
+.ex-stage+.ex-stage{border-top:2px dashed #EBD4A9}
+.ex-stage .num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sand);font-size:20px}
+.ex-stage.ok .num{background:var(--leaf);color:#fff}
+.ex-stage .num svg{width:22px;height:22px}
+.ex-stage .txt{flex:1;min-width:0}
+.ex-stage b{display:block;font-size:21px;font-weight:400}
+.ex-stage .txt span{display:block;font-family:var(--plain);font-size:13px;color:var(--ink-2);margin-top:2px}
+.ex-res{flex:none;text-align:right;font-family:var(--plain);font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.ex-res small{display:block;font-size:12px}
+.ex-stage.ok .ex-res{color:var(--leaf-2)}
+.ex-stage:active{transform:translateY(1px)}
+.ex-prog{flex:1;height:12px;border-radius:999px;background:#E2C38F;overflow:hidden}
+.ex-prog i{display:block;height:100%;width:0;background:var(--leaf);border-radius:inherit;transition:width .3s}
+.ex-tag{text-align:center;font-family:var(--plain);font-size:14px;color:var(--ink-2)}
+.ex-wrong{font-size:22px;color:#A35A12;margin-top:6px}
+.ex-stamp{align-self:center;display:grid;place-items:center;width:110px;height:110px;margin-top:6px;border-radius:50%;border:5px solid #D9452E;color:#D9452E;transform:rotate(-12deg);animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
+.ex-stamp svg{display:none}
+.ex-stamp b{font-size:34px;font-weight:400}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.2);opacity:0}}
+.ex-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.ex-list b{flex-basis:100%;font-size:17px;font-weight:400;color:#A35A12}
+.ex-list.slow b{color:var(--ink-2)}
+.ex-list span{font-size:17px;padding:5px 11px;border-radius:12px;background:#FFF0C9}
+.ex-list.slow span{background:var(--light)}
+.ex-steps{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.ex-steps span{display:inline-flex;align-items:center;gap:4px;font-family:var(--plain);font-size:13px;padding:6px 11px;border-radius:999px;background:var(--light);color:var(--ink-2)}
+.ex-steps span.ok{background:var(--leaf-soft);color:var(--leaf-2)}
+.ex-steps svg{width:14px;height:14px}
+
+/* ───────── 엄마 확인 ───────── */
+.pa-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pa-sum div{background:var(--light);border-radius:18px;padding:12px 10px;box-shadow:0 3px 0 var(--light-edge);text-align:center}
+.pa-sum b{display:block;font-size:28px;font-weight:400;line-height:1.1}
+.pa-sum b small{font-size:14px;color:var(--ink-2)}
+.pa-sum span{display:block;font-family:var(--plain);font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.35;word-break:keep-all}
+.pa-h{font-size:20px;font-weight:400;margin:20px 2px 8px}
+.pa-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 2px 8px;font-family:var(--plain);font-size:12.5px;color:var(--ink-2)}
+.pa-legend span{display:inline-flex;align-items:center;gap:5px}
+.pa-legend span::before{content:"";width:14px;height:14px;border-radius:4px}
+.pa-legend .fast::before,.pc.fast{background:#BFE3AE;color:#235E1F}
+.pa-legend .slow::before,.pc.slow{background:#FFE39A;color:#7A5A0A}
+.pa-legend .wrong::before,.pc.wrong{background:#F8B9A4;color:#8A2A12}
+.pa-legend .ok::before,.pc.ok{background:#FFF8EA;color:var(--ink);box-shadow:inset 0 0 0 1.5px #E2C38F}
+.pa-legend .none::before,.pc.none{background:#E9DCC4;color:#A8906E}
+.ptable{display:flex;flex-direction:column;gap:4px;background:var(--light);border-radius:18px;padding:10px 8px;box-shadow:0 3px 0 var(--light-edge)}
+.pr{display:grid;grid-template-columns:34px repeat(9,1fr) 18px;gap:3px;align-items:center}
+.pr b{font-size:14px;font-weight:400;color:var(--ink-2)}
+.pc{height:30px;border-radius:7px;font-family:var(--plain);font-size:12px;font-weight:600;padding:0}
+.pr-n{font-family:var(--plain);font-size:12px;color:var(--leaf-2);text-align:right}
+.pa-note{font-family:var(--plain);font-size:12.5px;color:var(--ink-2);line-height:1.55;margin:8px 2px 0;word-break:keep-all}
+.pa-btn{width:100%;margin-top:12px}
+.pa-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:var(--light);border-radius:18px;padding:12px 10px 10px;box-shadow:0 3px 0 var(--light-edge)}
+.pa-week div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.pa-week .bar{display:flex;align-items:flex-end;width:100%;max-width:28px;height:70px;border-radius:8px;background:#F3E3C2;overflow:hidden}
+.pa-week .bar i{display:block;width:100%;background:var(--leaf);border-radius:8px 8px 0 0}
+.pa-week b{font-family:var(--plain);font-size:12px;font-weight:600;min-height:15px}
+.pa-week small{font-family:var(--plain);font-size:11.5px;color:var(--ink-2)}
+.pa-test{background:var(--light);border-radius:18px;padding:10px 14px;box-shadow:0 3px 0 var(--light-edge);margin-bottom:8px}
+.pa-test b{display:block;font-size:18px;font-weight:400;margin-bottom:6px}
+.pa-test em{font-style:normal;font-family:var(--plain);font-size:12.5px;color:#B33A26;margin-left:6px}
+.pa-test span{display:inline-block;font-family:var(--plain);font-size:12.5px;padding:4px 9px;border-radius:999px;background:var(--sand);color:var(--ink-2);margin:0 4px 4px 0}
+.pa-test span.ok{background:var(--leaf-soft);color:var(--leaf-2)}
+.pa-test span.no{background:#FFF0C9;color:#A35A12}
+.pa-detail{text-align:center}
+.pa-detail b{display:block;font-size:32px;font-weight:400}
+.pa-detail .pc{display:inline-block;height:auto;padding:5px 12px;margin-top:6px;font-size:13px}
+.pa-detail ul{list-style:none;margin-top:10px}
+.pa-detail li{font-family:var(--plain);font-size:15px;padding:6px 0;border-top:1px dashed #EBD4A9}
+
+/* ───────── 도감: 깨어난 생물 · 개미 문제 ───────── */
+.dex-card{position:relative}
+.dc-sub{font-family:var(--plain);font-size:11.5px;color:var(--ink-2);margin-top:-3px}
+.dex-card.cre.awake{box-shadow:0 0 0 3px var(--sun),0 3px 0 var(--light-edge)}
+.dex-card.cre.awake .dc-sub{color:#B07A00;font-weight:600}
+.dex-card.solved::after{content:"";position:absolute;top:5px;left:5px;width:20px;height:20px;border-radius:50%;background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 1px 0 var(--leaf-2)}
+.cre-chips span.awk{background:var(--sun);color:var(--ink)}
+.dq{margin-top:12px;padding:12px 12px 14px;border-radius:18px;background:var(--sun-soft);text-align:left}
+.dq-t{position:relative;font-family:var(--plain);font-size:15px;line-height:1.55;padding-right:40px;word-break:keep-all}
+.dq-tag{display:inline-block;font-family:var(--font);font-size:14px;padding:2px 9px;border-radius:999px;background:var(--sun);margin-right:6px}
+.dq-say{position:absolute;top:-2px;right:0;width:34px;height:34px;border-radius:12px;background:var(--light);box-shadow:0 2px 0 var(--light-edge);display:grid;place-items:center}
+.dq-say svg{width:20px;height:20px}
+.dq-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.dq-b{min-height:52px;border-radius:16px;background:var(--light);box-shadow:0 3px 0 var(--light-edge);font-size:26px}
+.dq-b:active{transform:translateY(2px)}
+.dq-b.no{opacity:.35;animation:shake .4s}
+.dq-ok{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-size:20px;color:var(--leaf-2)}
+.dq-ok svg{width:22px;height:22px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -545,8 +687,14 @@ const MODES = {
   mix:    {label: '섞어서', cap: 2, note: '밑그림까지'},
   blank:  {label: '빈칸', cap: 3, note: '복원까지'},
   review: {label: '틀린 문제', cap: 3, note: ''},
-  all:    {label: '전체 섞어서', cap: 3, note: ''}
+  all:    {label: '전체 섞어서', cap: 3, note: ''},
+  fast:   {label: '빨리', cap: 2, note: '반짝이게'},
+  due:    {label: '복습', cap: 3, note: ''},
+  weak:   {label: '약한 문제', cap: 3, note: ''},
+  list:   {label: '틀린 문제 연습', cap: 3, note: ''}
 };
+// 속도를 재는 문제: 'a×b=?'를 섞어서 묻는 판 (차례로·빈칸은 순서나 거꾸로 생각하는 힘을 보는 거라 재지 않아요)
+const TIMED = new Set(['mix', 'review', 'all', 'fast', 'due', 'weak', 'list']);
 // 은/는을 붙이지 않고 읽는 것: 이사 팔, 삼이 육, 사이 팔 (집에서 다르게 읽으면 여기만 고치면 돼요)
 const NO_JOSA = new Set(['2x4', '3x2', '4x2']);
 
@@ -621,11 +769,20 @@ function speakable(text) {
 
 /* ═══════════════ 기록 (이 기기에만 저장) ═══════════════ */
 const KEY = 'ant-gugudan-v1';
-function fresh() { return {facts: {}, steps: {}, sound: true, day: {d: '', n: 0}, story: {n: 0}, dex: {got: {}, day: ''}, intro: false}; }
+function fresh() { return {facts: {}, steps: {}, sound: true, day: {d: '', n: 0}, story: {n: 0}, dex: {got: {}, day: '', q: {}}, intro: false, test: {sel: [], log: {}, pass: {}}, hist: {}}; }
+// 예전 기록에 없던 칸만 새로 만들어요. 있던 기록은 하나도 바꾸지 않아요.
+function normalize(d) {
+  d.facts = d.facts || {}; d.steps = d.steps || {};
+  d.dex = d.dex || {got: {}, day: ''}; d.dex.got = d.dex.got || {}; d.dex.q = d.dex.q || {};
+  d.test = d.test || {}; d.test.sel = Array.isArray(d.test.sel) ? d.test.sel.map(Number).filter(n => n >= 1 && n <= 9) : [];
+  d.test.log = d.test.log || {}; d.test.pass = d.test.pass || {};
+  d.hist = d.hist || {};
+  return d;
+}
 function load() {
   try {
     const s = localStorage.getItem(KEY);
-    if (s) { const d = JSON.parse(s); if (d && typeof d === 'object') return Object.assign(fresh(), d); }
+    if (s) { const d = JSON.parse(s); if (d && typeof d === 'object') return normalize(Object.assign(fresh(), d)); }
   } catch (e) {}
   return fresh();
 }
@@ -682,6 +839,7 @@ function dayNum(d) {
   return p.length === 3 && p.every(n => n > 0) ? p[0] * 10000 + p[1] * 100 + p[2] : 0;
 }
 // 다른 기기 기록(R)을 이 기기 기록(L)에 합쳐요. 자란 단계는 큰 쪽, 도감은 합치고, 지운 기록은 따라가요.
+const FX = ['lx', 'ms', 'lv', 'due'];
 function mergeInto(L, R) {
   if (!R || typeof R !== 'object') return false;
   const ra = L.resetAt || 0, rb = R.resetAt || 0;
@@ -689,6 +847,7 @@ function mergeInto(L, R) {
     const keepSound = L.sound;
     Object.keys(L).forEach(k => { delete L[k]; });
     Object.assign(L, fresh(), JSON.parse(JSON.stringify(R)), {sound: keepSound});
+    normalize(L);
     return true;
   }
   if (ra > rb) return false;
@@ -698,7 +857,9 @@ function mergeInto(L, R) {
     const y = R.facts[k] || {}, x = L.facts[k];
     if (!x) { L.facts[k] = Object.assign({s: 0, c: 0, w: 0, r: 0}, y); changed = true; return; }
     const before = JSON.stringify(x);
-    if ((y.t || 0) > (x.t || 0)) { x.r = y.r || 0; x.t = y.t; }
+    // lx 최근 결과 · ms 걸린 시간 · lv/due 복습 단계와 날짜: 더 나중에 푼 기기 것을 따라요
+    if ((y.t || 0) > (x.t || 0)) { x.r = y.r || 0; x.t = y.t; FX.forEach(q => { if (y[q] != null) x[q] = y[q]; }); }
+    else FX.forEach(q => { if (x[q] == null && y[q] != null) x[q] = y[q]; });
     x.s = Math.max(x.s || 0, y.s || 0); x.c = Math.max(x.c || 0, y.c || 0); x.w = Math.max(x.w || 0, y.w || 0);
     if (JSON.stringify(x) !== before) changed = true;
   });
@@ -718,6 +879,24 @@ function mergeInto(L, R) {
     if (!mine || (dayNum(rg[id]) && dayNum(rg[id]) < dayNum(mine))) { if (mine !== rg[id]) { L.dex.got[id] = rg[id]; changed = true; } }
   });
   if (R.dex && dayNum(R.dex.day) > dayNum(L.dex.day)) { L.dex.day = R.dex.day; changed = true; }
+  L.dex.q = L.dex.q || {};
+  Object.keys((R.dex && R.dex.q) || {}).forEach(id => { if (!L.dex.q[id]) { L.dex.q[id] = 1; changed = true; } });
+  // 시험 연습: 단계마다 가장 최근 결과, 통과 도장은 먼저 받은 날
+  normalize(L);
+  const RT = R.test || {};
+  Object.keys(RT.log || {}).forEach(key => {
+    const ml = L.test.log[key] || (L.test.log[key] = {});
+    Object.keys(RT.log[key] || {}).forEach(st => {
+      const y = RT.log[key][st], x = ml[st];
+      if (y && (!x || (y.at || 0) > (x.at || 0))) { ml[st] = Object.assign({}, y); changed = true; }
+    });
+  });
+  Object.keys(RT.pass || {}).forEach(key => {
+    const mine = L.test.pass[key], th = RT.pass[key];
+    if (!mine || (dayNum(th) && dayNum(th) < dayNum(mine))) { if (mine !== th) { L.test.pass[key] = th; changed = true; } }
+  });
+  if (!L.test.sel.length && Array.isArray(RT.sel) && RT.sel.length) { L.test.sel = RT.sel.map(Number); changed = true; }
+  Object.keys(R.hist || {}).forEach(k => { if ((R.hist[k] || 0) > (L.hist[k] || 0)) { L.hist[k] = R.hist[k]; changed = true; } });
   const rd = R.day || {d: '', n: 0};
   L.day = L.day || {d: '', n: 0};
   if (rd.d === L.day.d) { if ((rd.n || 0) > (L.day.n || 0)) { L.day.n = rd.n; changed = true; } }
@@ -772,6 +951,7 @@ function syncStateText() {
 
 const fk = (a, b) => a + 'x' + b;
 // s: 드러난 단계(0 흙 · 1 화석 · 2 밑그림 · 3 복원), c: 한 번에 맞힌 횟수, w: 틀린 횟수, r: 다시 풀 문제인지
+// lx: 최근 결과(1 빨리 · 2 느림 · 3 틀림), ms: 답을 누르기 시작할 때까지 걸린 시간, lv·due: 복습 단계와 다음 복습 날짜
 function fact(a, b) { const k = fk(a, b); return data.facts[k] || (data.facts[k] = {s: 0, c: 0, w: 0, r: 0}); }
 function stageOf(a, b) { const f = data.facts[fk(a, b)]; return f ? f.s : 0; }
 function danStages(a) { const out = []; for (let b = 1; b <= 9; b++) out.push(stageOf(a, b)); return out; }
@@ -784,11 +964,19 @@ function reviewList() {
   return out;
 }
 function todayKey() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-function countToday() { const t = todayKey(); if (!data.day || data.day.d !== t) data.day = {d: t, n: 0}; data.day.n++; }
+function countToday() {
+  const t = todayKey();
+  if (!data.day || data.day.d !== t) data.day = {d: t, n: 0};
+  data.day.n++;
+  data.hist = data.hist || {}; data.hist[t] = Math.max(data.hist[t] || 0, data.day.n);
+  const ks = Object.keys(data.hist);
+  if (ks.length > 40) ks.sort((p, q) => dayNum(p) - dayNum(q)).slice(0, ks.length - 40).forEach(k => { delete data.hist[k]; });
+}
 function todayCount() { return data.day && data.day.d === todayKey() ? data.day.n : 0; }
 function modeFor(a) { const m = Math.min.apply(null, danStages(a)); return m < 1 ? 'order' : m < 2 ? 'mix' : m < 3 ? 'blank' : 'mix'; }
 function nextTask() {
   if (!data.intro) return {type: 'intro'};
+  if (dueList().length) return {type: 'due'};
   for (const a of DANS) {
     if (danDone(a)) continue;
     const st = data.steps[a] || {};
@@ -796,7 +984,88 @@ function nextTask() {
     if (!st.recite) return {type: 'recite', a: a};
     return {type: 'quiz', a: a, mode: modeFor(a)};
   }
-  return {type: reviewList().length ? 'review' : 'all'};
+  if (reviewList().length) return {type: 'review'};
+  const w = DANS.find(a => danDone(a) && !isAwake(a));
+  return w ? {type: 'wake', a: w} : {type: 'all'};
+}
+
+/* ═══════════════ 빨리 맞히기 · 며칠 뒤 다시 묻기 ═══════════════ */
+// 문제가 나오고 3초 안에 답을 누르기 시작하면 '빨리'. 복원한 조각을 빨리 맞히면 반짝이고, 9조각이 다 반짝이면 생물이 깨어나요.
+// 복원한 조각은 1·2·4·7·14·30일 뒤에 다시 물어봐요. 빨리 맞히면 간격이 늘고, 틀리면 다음 날 다시 나와요.
+const FAST_MS = 3000;
+const INTV = [1, 2, 4, 7, 14, 30];
+function dayAfter(n) { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+function todayNum() { return dayAfter(0); }
+function dayLabel(n) { return n ? `${Math.floor(n / 100) % 100}월 ${n % 100}일` : ''; }
+// 'YYYY-M-D' → 오늘 / 어제 / 12월 18일 (점수 12/18과 헷갈리지 않게)
+const dShort = d => {
+  const p = String(d || '').split('-'); if (p.length !== 3) return '';
+  const n = +p[0] * 10000 + +p[1] * 100 + +p[2];
+  return n === todayNum() ? '오늘' : n === dayAfter(-1) ? '어제' : `${+p[1]}월 ${+p[2]}일`;
+};
+function dueOn(n) {
+  let c = 0;
+  DANS.forEach(a => { for (let b = 1; b <= 9; b++) { const f = data.facts[fk(a, b)]; if (f && f.s >= 3 && f.due && f.due <= n) c++; } });
+  return c;
+}
+function dueList() {
+  const t = todayNum(), out = [];
+  DANS.forEach(a => { for (let b = 1; b <= 9; b++) { const f = data.facts[fk(a, b)]; if (f && f.s >= 3 && f.due && f.due <= t) out.push([a, b, f.due, f.lv || 0]); } });
+  return out.sort((x, y) => x[2] - y[2] || x[3] - y[3]).map(v => [v[0], v[1]]);
+}
+function isFast(a, b) { const f = data.facts[fk(a, b)]; return !!f && f.s >= 3 && f.lx === 1; }
+function sparkArr(a) { const o = []; for (let b = 1; b <= 9; b++) o.push(isFast(a, b)); return o; }
+function sparkN(a) { return sparkArr(a).filter(Boolean).length; }
+const awkId = a => 'awk' + a;
+function isAwake(a) { return !!(data.dex && data.dex.got && data.dex.got[awkId(a)]); }
+function pendingAwake() { return DANS.filter(a => danDone(a) && sparkN(a) === 9 && !isAwake(a)); }
+// 엄마 확인 표의 색: fast 빨리 · slow 느림 · wrong 틀림 · ok 맞힘(속도 기록 없음) · none 아직
+function factState(a, b) {
+  const f = data.facts[fk(a, b)];
+  if (!f || (!f.s && !f.c && !f.w)) return 'none';
+  if (f.r || f.lx === 3) return 'wrong';
+  if (f.lx === 2) return 'slow';
+  if (f.lx === 1) return 'fast';
+  return 'ok';
+}
+function weakList() {
+  const red = [], yel = [];
+  DANS.forEach(a => { for (let b = 1; b <= 9; b++) { const st = factState(a, b); if (st === 'wrong') red.push([a, b]); else if (st === 'slow') yel.push([a, b]); } });
+  return red.concat(yel);
+}
+// 한 문제를 풀 때마다 기록해요. timed: 속도를 재는 문제, rt: 답을 누르기 시작할 때까지 걸린 시간(밀리초)
+function noteAnswer(x, y, o) {
+  const f = fact(x, y), due = f.s >= 3 && f.due && f.due <= todayNum();
+  f.t = Date.now();
+  if (!o.ok) {
+    if (o.first) { f.lx = 3; if (f.s >= 3) { f.lv = 0; f.due = dayAfter(1); } }
+    return;
+  }
+  if (!o.first || o.hinted) return;
+  if (o.timed) {
+    const fast = o.rt <= FAST_MS;
+    f.lx = fast ? 1 : 2; f.ms = Math.round(Math.min(o.rt, 60000) / 100) * 100;
+    if (due) {
+      if (fast) f.lv = Math.min((f.lv || 0) + 1, INTV.length - 1);
+      f.due = dayAfter(fast ? INTV[f.lv || 0] : 1);
+    }
+  } else {
+    if (f.lx === 3) f.lx = 0;
+    if (due) f.due = dayAfter(INTV[f.lv || 0]);
+  }
+}
+// 처음 복원한 조각은 다음 날 복습해요
+function firstRestore(f) { if (f.s >= 3 && !f.due) { f.lv = 0; f.due = dayAfter(1); } }
+// 예전 기록 옮기기: 이미 복원한 조각에 복습 날짜를 정해 줘요. 교과서 순서대로 두 단씩 하루 간격 (2·5단은 오늘)
+function planReviews() {
+  let changed = false;
+  DANS.forEach((a, i) => {
+    for (let b = 1; b <= 9; b++) {
+      const f = data.facts[fk(a, b)];
+      if (f && f.s >= 3 && !f.due) { f.lv = 1; f.due = dayAfter(Math.floor(i / 2)); changed = true; }
+    }
+  });
+  if (changed) saveLocal();
 }
 
 /* ═══════════════ 타이머 ═══════════════ */
@@ -1346,10 +1615,17 @@ function tilePiece(a, i, st) {
   const x = (i % 3) * 40, y = Math.floor(i / 3) * 40;
   return `<svg x="${x}" y="${y}" width="40" height="40" viewBox="${x} ${y} 40 40">${tileInner(a, st)}</svg>`;
 }
-function boardSVG(a, stages, cls) {
+// 3초 안에 맞힌 조각 오른쪽 위에 반짝이를 달아요
+const SPARK = (x, y) => `<path d="M${x} ${y - 7}L${x + 1.8} ${y - 1.8}L${x + 7} ${y}L${x + 1.8} ${y + 1.8}L${x} ${y + 7}L${x - 1.8} ${y + 1.8}L${x - 7} ${y}L${x - 1.8} ${y - 1.8}z"/>`;
+function boardSVG(a, stages, cls, spark) {
   let s = `<svg class="${cls || 'bd'}" viewBox="0 0 120 120" aria-hidden="true">`;
   for (let i = 0; i < 9; i++) s += tilePiece(a, i, stages[i]);
   if (!stages.every(v => v >= 3)) s += SEAMS;
+  if (spark && spark.some(Boolean)) {
+    s += '<g class="spks">';
+    spark.forEach((on, i) => { if (on) s += SPARK((i % 3) * 40 + 31, Math.floor(i / 3) * 40 + 9); });
+    s += '</g>';
+  }
   return s + '</svg>';
 }
 function tileSVG(a, b, s, cls) {
@@ -1367,7 +1643,7 @@ function boardView(a, o) {
     return `<span class="bl s${v}${up ? ' up' : ''}"><span>${a}×${i + 1}${v >= 3 ? '=' + a * (i + 1) : ''}</span></span>`;
   }).join('')}</div>` : '';
   const sk = o.cover ? boardSVG(a, st.map(v => Math.min(v, 2)), 'sk') : '';
-  return `<div class="board${o.cover ? ' cover' : ''}">${boardSVG(a, st)}${sk}${cells}</div>`;
+  return `<div class="board${o.cover ? ' cover' : ''}${isAwake(a) ? ' awake' : ''}">${boardSVG(a, st, null, sparkArr(a))}${sk}${cells}</div>`;
 }
 
 function antRow(a, r, isNew, isLast) {
@@ -1395,7 +1671,10 @@ const ICON = {
   follow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="3"/></svg>',
   hide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20 20 4"/></svg>',
   show: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/></svg>',
-  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5h11v13H9L3.5 12z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>'
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5h11v13H9L3.5 12z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>',
+  stamp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="5.6" stroke-dasharray="2 2.2"/><path d="M9.4 12.2l1.8 1.8 3.5-3.7"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3z" fill="currentColor"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg>'
 };
 
 /* 아래에서 올라오는 판 · 잠깐 뜨는 말 */
@@ -1435,6 +1714,8 @@ function startTask(t, replace) {
   else if (t.type === 'recite') go('recite', {a: t.a}, replace);
   else if (t.type === 'quiz') go('quiz', {a: t.a, mode: t.mode}, replace);
   else if (t.type === 'review') go('quiz', {mode: 'review'}, replace);
+  else if (t.type === 'due') go('quiz', {mode: 'due'}, replace);
+  else if (t.type === 'wake') go('quiz', {a: t.a, mode: 'fast'}, replace);
   else go('quiz', {mode: 'all'}, replace);
 }
 
@@ -1499,7 +1780,12 @@ function todayCopy(t) {
     return {title: m[0], sub: m[1], btn: '문제 풀기'};
   }
   if (t.type === 'review') return {title: '헷갈린 문제를 다시 풀어 보자', sub: `틀렸던 문제 ${reviewList().length}개가 기다려요`, btn: '다시 풀기'};
-  return {title: '숨은 생물 9마리를 다 복원했어!', sub: '가끔 섞어서 복습해요', btn: '섞어서 10문제'};
+  if (t.type === 'due') return {title: '기억나는지 확인해 보자', sub: `복습할 문제 ${dueList().length}개가 기다려요. 3초 안에 맞히면 조각이 반짝여요`, btn: '복습하기'};
+  if (t.type === 'wake') {
+    const c = CRE[t.a];
+    return {title: `${t.a}단 ${c.name}${josa(c.name, '을', '를')} 깨우자!`, sub: `9조각을 모두 3초 안에 맞히면 깨어나요. 지금 반짝 ${sparkN(t.a)}/9`, btn: '빨리 풀기'};
+  }
+  return {title: '숨은 생물을 모두 깨웠어!', sub: '가끔 섞어서 복습해요', btn: '섞어서 10문제'};
 }
 function chamber(a, i, t) {
   const s = danStages(a), n3 = s.filter(v => v >= 3).length, done = n3 === 9, here = t.a === a;
@@ -1507,15 +1793,16 @@ function chamber(a, i, t) {
   const begun = s.some(v => v > 0) || st.learn || st.recite;
   // 가장 많이 드러난 단계를 보여 줘요 (0/9 같은 숫자 대신)
   const top = Math.max.apply(null, s), topN = s.filter(v => v === top).length;
-  const cap = done ? CRE[a].name
+  const sn = sparkN(a), awake = isAwake(a);
+  const cap = done ? (awake ? `${CRE[a].name} 깨어남!` : `${CRE[a].name} · 반짝 ${sn}/9`)
     : here && !begun ? '여기서 시작!'
     : top === 3 ? `복원 ${n3}/9`
     : top > 0 ? `${STAGE_KO[top]} ${topN}조각`
     : '누가 숨어 있을까?';
-  return `<button class="chamber ${i % 2 ? 'r' : 'l'}${here ? ' here' : ''}${done ? ' done' : ''}" data-act="dan" data-a="${a}" aria-label="${a}단, ${cap}">` +
+  return `<button class="chamber ${i % 2 ? 'r' : 'l'}${here ? ' here' : ''}${done ? ' done' : ''}${awake ? ' awake' : ''}" data-act="dan" data-a="${a}" aria-label="${a}단, ${cap}">` +
     (done ? sym('crown', 'crown') : '') +
     `<span class="ch-num">${a}<small>단</small></span>` +
-    `<span class="ch-board">${boardSVG(a, s)}</span>` +
+    `<span class="ch-board">${boardSVG(a, s, null, sparkArr(a))}</span>` +
     `<span class="ch-cap">${cap}</span>` +
     (here ? sym('ant', 'here-ant') : '') +
     '</button>';
@@ -1545,6 +1832,8 @@ SCREENS.home = function () {
   const learned = learnedDans(), storyN = (data.story && data.story.n) || 0;
   const dexGot = (data.dex && data.dex.got) || {}, dexN = DEX.filter(s => dexGot[s.id]).length + DANS.filter(a => dexGot[creId(a)]).length;
   const metToday = !!data.dex && data.dex.day === todayKey();
+  const antsLeft = DEX.filter(s => !s.legend && !dexGot[s.id]).length;
+  const dexSub = antsLeft ? (metToday ? '내일 또 새 친구가 와요' : '한 판 끝내면 새 친구!') : (dexGot.legend ? '개미 친구를 다 모았어요' : '81조각을 모으면 황금 개미!');
   app.innerHTML = `
     <header class="surface">
       <div class="title-row">
@@ -1566,7 +1855,11 @@ SCREENS.home = function () {
         </button>
         <button class="tile" data-act="dex">
           <span class="t-ico t-dex">${sym('ant')}</span><em class="t-count">${dexN}/${DEX.length + DANS.length}</em><b>도감</b>
-          <span class="t-sub">${metToday ? '오늘 친구를 만났어요' : '한 판 끝내면 새 친구!'}</span>
+          <span class="t-sub">${dexSub}</span>
+        </button>
+        <button class="tile t-wide" data-act="exam">
+          <span class="t-ico t-exam">${ICON.stamp}</span><span class="t-txt"><b>시험 연습</b>
+          <span class="t-sub">${data.test.pass[selKey(examSel())] ? `${selName(examSel())} 통과!` : `${selName(examSel())} 학원 시험처럼`}</span></span>
         </button>
       </div>
       <div class="ground">${WALKER}${GROUND}</div>
@@ -1579,6 +1872,7 @@ SCREENS.home = function () {
       <span class="chip">오늘 맞힌 문제 ${todayCount()}개</span>
       <button class="chip" data-act="sound">${data.sound ? '소리 켜짐' : '소리 꺼짐'}</button>
       ${PLAY ? '' : `<button class="chip" data-act="sync">${syncLabel()}</button>`}
+      <button class="chip" data-act="parent">엄마 확인</button>
       <button class="chip" data-act="reset">기록 지우기</button>
     </footer>`;
   handlers.today = () => startTask(t);
@@ -1588,6 +1882,8 @@ SCREENS.home = function () {
     go('story', {});
   };
   handlers.dex = () => go('dex', {});
+  handlers.exam = () => go('exam', {});
+  handlers.parent = () => go('parent', {});
   handlers.sync = () => openSyncSheet();
   handlers.syncStart = async () => {
     syncCode = newCode();
@@ -1629,7 +1925,7 @@ SCREENS.home = function () {
   };
   requestAnimationFrame(drawTunnels);
   // 다 복원했는데 아직 못 본 생물이 있으면 (다른 패드에서 끝냈거나 결과 화면을 빨리 넘긴 경우) 보여 줘요
-  if (pendingCre().length) later(() => { if (!revealEl && !sheetEl) celebrateCre(); }, 700);
+  if (pendingCre().length || pendingAwake().length) later(() => { if (!revealEl && !sheetEl) celebrateCre(); }, 700);
 };
 
 /* ═══════════════ 단 화면 ═══════════════ */
@@ -1638,14 +1934,15 @@ SCREENS.dan = function (p) {
   const cnt = [0, 0, 0, 0]; s.forEach(v => cnt[v]++);
   const sub = done ? `${c.name}${josa(c.name, '을', '를')} ${c.kind === 'gone' ? '복원했어요' : '찾았어요'}`
     : [3, 2, 1, 0].filter(i => cnt[i]).map(i => `${STAGE_KO[i]} ${cnt[i]}조각`).join(', ');
-  const rec = !st.learn ? 'learn' : !st.recite ? 'recite' : done ? 'story' : modeFor(a);
-  const quizRec = ['order', 'mix', 'blank'].indexOf(rec) >= 0;
+  const awake = isAwake(a), sn = sparkN(a);
+  const rec = !st.learn ? 'learn' : !st.recite ? 'recite' : done ? (awake ? 'story' : 'fast') : modeFor(a);
+  const quizRec = ['order', 'mix', 'blank', 'fast'].indexOf(rec) >= 0;
   app.innerHTML = `
     <div class="topbar">
       <button class="icon-btn" data-act="back" aria-label="뒤로">${ICON.back}</button>
       <div class="tb-title col"><b>${a}단</b><span class="tb-sub">${sub}</span></div>
     </div>
-    <div class="dig">${boardView(a, {labels: !done})}${done ? `<div class="dig-cap"><b>${c.name}</b><small>${c.era}</small><button class="btn-link" data-act="creCard">카드 보기</button></div>` : ''}</div>
+    <div class="dig">${boardView(a, {labels: !done})}${done ? `<div class="dig-cap"><b>${c.name}</b><small>${awake ? '깨어났어요!' : `반짝 ${sn}/9 · 9조각을 3초 안에 맞히면 깨어나요`}</small><button class="btn-link" data-act="creCard">카드 보기</button></div>` : ''}</div>
     ${done ? '' : `<p class="grow-note"><span class="gn-lead">한 번에 맞히면 한 단계씩 드러나요</span>${[0, 1, 2, 3].map(v => `<span class="gn">${tic(a, 5, v)}${STAGE_KO[v]}</span>`).join('<i>›</i>')}</p>`}
     <div class="path">
       <button class="path-step${st.learn ? ' done-step' : ''}${rec === 'learn' ? ' rec-step' : ''}" data-act="learn">
@@ -1661,13 +1958,15 @@ SCREENS.dan = function (p) {
         <span class="txt"><b>문제 풀기</b><span>어려운 단계일수록 그림이 더 많이 드러나요</span></span>
       </div>
       <div class="levels">${['order', 'mix', 'blank'].map(m =>
-        `<button class="level${rec === m ? ' rec' : ''}" data-act="quiz" data-m="${m}">${tic(a, 5, MODES[m].cap)}<b>${MODES[m].label}</b><span>${MODES[m].note}</span></button>`).join('')}</div>
+        `<button class="level${rec === m ? ' rec' : ''}" data-act="quiz" data-m="${m}">${tic(a, 5, MODES[m].cap)}<b>${MODES[m].label}</b><span>${MODES[m].note}</span></button>`).join('')}` +
+        `<button class="level lv-fast${rec === 'fast' ? ' rec' : ''}" data-act="quiz" data-m="fast"><span class="lv-ico">${ICON.spark}</span><b>빨리</b><span>${done ? `반짝 ${sn}/9` : '3초 안에'}</span></button></div>
       <button class="path-step story-step${rec === 'story' ? ' rec-step' : ''}" data-act="story"${st.learn ? '' : ' aria-disabled="true"'}>
         <span class="num">4</span>
         <span class="txt"><b>이야기 문제</b><span>${a}단 이야기를 읽고 식을 세워요</span></span>
       </button>
     </div>
-    <p class="fine">힌트를 보고 맞히거나 틀린 문제는 그 판에선 그림이 바뀌지 않아요.<br>다음 판에 또 기회가 있어요.</p>
+    <div class="tips"><b>외우는 요령</b><ul>${TIPS[a].map(t => `<li>${t}</li>`).join('')}</ul></div>
+    <p class="fine">힌트를 보고 맞히거나 틀린 문제는 그 판에선 그림이 바뀌지 않아요.<br>'빨리'에서 3초 안에 맞힌 조각은 반짝여요.</p>
     <p class="fine"><button class="btn-link" data-act="intro">곱셈이 뭔지 다시 보기</button></p>`;
   handlers.learn = () => go('learn', {a: a});
   handlers.recite = () => go('recite', {a: a});
@@ -1800,10 +2099,37 @@ SCREENS.recite = function (p) {
   setTools();
 };
 
+/* ═══════════════ 외우는 요령 ═══════════════ */
+const TIPS = {
+  2: ['같은 수를 두 번 더해요. 2×7 = 7+7 = 14', '2단의 답은 모두 짝수예요. 2, 4, 6, 8, 10…'],
+  5: ['끝자리가 5, 0, 5, 0으로 번갈아 나와요.', '시계 긴바늘이 7에 있으면 35분! 5×7 = 35'],
+  3: ['3씩 뛰어 세요. 3, 6, 9, 12, 15…', '모르면 아는 데서 3을 더해요. 3×4 = 12 → 3×5 = 15'],
+  6: ['5단 답에 한 번 더 더해요. 5×7 = 35 → 35+7 = 42', '3단 답을 두 번 더해도 돼요. 3×6 = 18 → 18+18 = 36'],
+  4: ['2단 답을 두 번 더해요. 2×6 = 12 → 12+12 = 24', '4단의 답도 모두 짝수예요.'],
+  8: ['4단 답을 두 번 더해요. 4×7 = 28 → 28+28 = 56', '끝자리가 8, 6, 4, 2, 0 차례로 돌아와요.'],
+  7: ['5단과 2단을 더해요. 5×6 = 30, 2×6 = 12 → 30+12 = 42', '순서를 바꿔도 답이 같아요. 7×3 = 3×7 = 21'],
+  9: ['10단에서 빼요. 9×7 = 70−7 = 63', '답의 두 숫자를 더하면 9예요. 63 → 6+3 = 9'],
+  1: ['1을 곱하면 그대로예요. 1×8 = 8', '어떤 수에 1을 곱해도 그 수 그대로예요.']
+};
+// 틀렸을 때: 정답만 알려 주지 않고, 아는 것에서 출발해 답을 찾아가는 길을 보여 줘요 (show 화면 글, speak 읽어 줄 말)
+function tipFor(x, y) {
+  const p = x * y;
+  if (x === 1 || y === 1) return {show: `1을 곱하면 그대로예요. ${x}×${y} = ${p}`, speak: '1을 곱하면 그대로야'};
+  if (y < x && stageOf(y, x) >= 3) return {show: `순서를 바꿔도 답이 같아요. ${y}×${x} = ${p}`, speak: `순서를 바꿔도 답이 같아. ${reading(y, x)}`};
+  if (x === 2) return {show: `같은 수를 두 번 더해요. ${y}+${y} = ${p}`, speak: `같은 수를 두 번 더해 봐. ${y} 더하기 ${y}, ${p}`};
+  if (x === 5) return {show: `시계 긴바늘이 ${y}에 있으면 ${p}분! 5단은 끝자리가 5, 0, 5, 0…`, speak: `시계 긴바늘이 ${y}에 있으면 ${p}분이야`};
+  if (x === 9) return {show: `10×${y} = ${10 * y}에서 ${y}를 빼요. ${10 * y}−${y} = ${p}`, speak: `십 곱하기 ${y}, ${10 * y}. 거기서 ${y} 빼기, ${p}`};
+  const q = x * (y - 1);
+  return {show: `${x}×${y - 1} = ${q}에 ${x}를 더해요. ${q}+${x} = ${p}`, speak: `${x} 곱하기 ${y - 1}, ${q}. 거기에 ${x} 더하기, ${p}`};
+}
+
 /* ═══════════════ 3. 문제 풀기 ═══════════════ */
-function makeRound(mode, a) {
+function makeRound(mode, a, list) {
   let items;
   if (mode === 'review') items = shuffle(reviewList()).slice(0, 10);
+  else if (mode === 'due') items = shuffle(dueList().slice(0, 10));
+  else if (mode === 'weak') items = shuffle(weakList().slice(0, 12));
+  else if (mode === 'list') items = shuffle((list || []).slice(0, 18));
   else if (mode === 'all') {
     const all = []; DANS.forEach(d => { for (let b = 1; b <= 9; b++) all.push([d, b]); });
     items = shuffle(all).slice(0, 10);
@@ -1815,16 +2141,18 @@ function makeRound(mode, a) {
   return {
     mode: mode, a: a, cap: MODES[mode].cap, items: items,
     keys: items.map(it => fk(it[0], it[1])), queue: items.slice(),
-    done: new Set(), tries: {}, hinted: new Set(), grew: {}, first: 0, doneBefore: doneBefore
+    done: new Set(), tries: {}, hinted: new Set(), grew: {}, first: 0, doneBefore: doneBefore,
+    timed: 0, fast: 0, sparked: {}
   };
 }
 
 SCREENS.quiz = function (p) {
-  const mode = p.mode, a = p.a, R = makeRound(mode, a);
-  if (!R.queue.length) { goHome(); return; }
-  const my = token;
-  let input = '', locked = false, cur = null, qid = 0;
-  const title = mode === 'review' ? '틀린 문제 다시 풀기' : mode === 'all' ? '전체 섞어서' : `${a}단 ${MODES[mode].label}`;
+  const mode = p.mode, a = p.a, R = makeRound(mode, a, p.items);
+  if (!R.queue.length) { if (stack.length > 1) back(); else goHome(); return; }
+  const my = token, timed = TIMED.has(mode);
+  let input = '', locked = false, cur = null, qid = 0, qAt = 0, keyAt = 0;
+  const title = {review: '틀린 문제 다시 풀기', all: '전체 섞어서', due: '복습', weak: '약한 문제 연습', list: '틀린 문제 연습'}[mode] ||
+    (mode === 'fast' ? `${a}단 빨리 풀기` : `${a}단 ${MODES[mode].label}`);
   app.innerHTML = `
     <div class="topbar">
       <button class="icon-btn" data-act="back" aria-label="그만하기">${ICON.close}</button>
@@ -1865,16 +2193,19 @@ SCREENS.quiz = function (p) {
     card.innerHTML = `
       <div class="qz-who">${tic(x, y, stageOf(x, y))}<span>${title}${R.tries[k] ? ', 다시 나온 문제' : ''}</span></div>
       <div class="qz-q" aria-label="${x} 곱하기 ${y}">${q}</div>
-      <button class="hint-btn${R.hinted.has(k) ? ' used' : ''}" data-act="hint">${sym('ant')}개미로 보기</button>`;
+      ${mode === 'fast' ? '<div class="speedbar" id="spd" aria-hidden="true"><i></i></div><p class="spd-note">3초 안에 답을 눌러 봐!</p>'
+        : `<button class="hint-btn${R.hinted.has(k) ? ' used' : ''}" data-act="hint">${sym('ant')}개미로 보기</button>`}`;
     okb.disabled = true;
     drawDots();
-    later(() => {
+    qAt = performance.now(); keyAt = 0;
+    if (mode !== 'fast') later(() => {
       if (qid !== myQ || locked) return;
       say(mode === 'blank' ? `${x} 곱하기 얼마가 ${x * y}일까?` : `${x} 곱하기 ${y}${eunNeun(y)}?`, {rate: .95});
     }, 250);
   }
   function press(d) {
     if (locked || sheetEl) return;
+    if (!keyAt) { keyAt = performance.now(); const sb = $('#spd'); if (sb) sb.classList.add('stop'); }
     if (input === '0') input = '';
     if (input.length >= 2) return;
     input += d; sfx.tap(); setSlot();
@@ -1883,7 +2214,7 @@ SCREENS.quiz = function (p) {
     if (locked || !input || !cur) return;
     locked = true;
     const x = cur[0], y = cur[1], k = fk(x, y), f = fact(x, y);
-    f.t = Date.now();
+    const rt = (keyAt || performance.now()) - qAt, sec = (rt / 1000).toFixed(1);
     const ans = mode === 'blank' ? y : x * y;
     const first = !R.tries[k], hinted = R.hinted.has(k), myQ = qid;
     R.tries[k] = (R.tries[k] || 0) + 1;
@@ -1891,16 +2222,25 @@ SCREENS.quiz = function (p) {
     const slot = $('#slot');
     if (+input === ans) {
       R.done.add(k); countToday();
-      const from = f.s; let grew = false;
+      let grew = false;
+      const wasFast = isFast(x, y);
       if (first && !hinted) {
         R.first++; f.c++; f.r = 0;
-        if (f.s < R.cap) { f.s++; grew = true; R.grew[k] = f.s; }
+        if (f.s < R.cap) { f.s++; grew = true; R.grew[k] = f.s; firstRestore(f); }
       }
+      noteAnswer(x, y, {ok: true, first: first, hinted: hinted, timed: timed, rt: rt});
+      const measured = timed && first && !hinted, quick = measured && rt <= FAST_MS;
+      if (measured) { R.timed++; if (quick) R.fast++; }
+      const sparkled = !wasFast && isFast(x, y);
+      if (sparkled) R.sparked[k] = 1;
       save();
       slot.className = 'slot right'; slot.textContent = ans;
       drawDots();
-      sfx.right(); if (grew) later(sfx.grow, 420);
+      sfx.right(); if (grew || sparkled) later(sfx.grow, 420);
       const note = grew ? GROW_MSG[f.s]
+        : sparkled ? `${sec}초! 조각이 반짝반짝 빛나요`
+        : quick ? `번쩍! ${sec}초`
+        : measured ? `${sec}초 걸렸어. 다음엔 3초 안에 해 보자!`
         : !first ? '이번엔 맞혔다!'
         : hinted ? '다음엔 개미 없이 해 보자!'
         : f.s >= 3 ? '복원한 조각이라 척척!'
@@ -1911,30 +2251,34 @@ SCREENS.quiz = function (p) {
             <div class="fb-big">딩동댕!</div>
             <div class="fb-sub">${x} × ${y} = ${x * y}<small>${reading(x, y)}, ${note}</small></div>
           </div>
-          ${grew ? `<div class="fb-board">${boardSVG(x, danStages(x))}<i class="hl" style="left:${(y - 1) % 3 * 33.33}%;top:${Math.floor((y - 1) / 3) * 33.33}%"></i></div>` : ''}
+          ${grew || sparkled ? `<div class="fb-board">${boardSVG(x, danStages(x), null, sparkArr(x))}<i class="hl" style="left:${(y - 1) % 3 * 33.33}%;top:${Math.floor((y - 1) / 3) * 33.33}%"></i></div>` : ''}
         </div>`);
       sheetEl.setAttribute('data-act', 'next');
       handlers.next = () => { if (qid === myQ) ask(); };
       later(() => {
         if (qid !== myQ) return;
-        say(reading(x, y), {rate: .9, onend: () => later(() => { if (qid === myQ) ask(); }, grew ? 800 : 400)});
+        say(reading(x, y), {rate: .9, onend: () => later(() => { if (qid === myQ) ask(); }, grew || sparkled ? 800 : 400)});
       }, 450);
     } else {
-      f.w++; f.r = 1; save();
+      f.w++; f.r = 1;
+      noteAnswer(x, y, {ok: false, first: first});
+      save();
       R.queue.splice(Math.min(2, R.queue.length), 0, cur);
       slot.className = 'slot fix'; slot.textContent = ans;
       sfx.soft();
+      const tp = tipFor(x, y);
       openSheet('wrong', `
         <div class="fb-big">괜찮아!</div>
         <div class="fb-sub">정답은 ${ans}${iya(ans)}. ${x} × ${y} = ${x * y}<small>${reading(x, y)}. 이 문제는 조금 있다가 또 나와요.</small></div>
+        <p class="tip"><b>이렇게 찾아봐</b>${tp.show}</p>
         <button class="btn btn-sun" data-act="next">알았어!</button>`);
       handlers.next = () => { if (qid === myQ) { hush(); ask(); } };
-      later(() => { if (qid === myQ) say(reading(x, y), {rate: .85}); }, 350);
+      later(() => { if (qid === myQ) say(`${reading(x, y)}. ${tp.speak}`, {rate: .85}); }, 350);
     }
   }
   function finish() {
     const newly = DANS.filter(d => !R.doneBefore[d] && danDone(d));
-    go('result', {a: a, mode: mode, items: R.items, grew: R.grew, first: R.first, newly: newly}, true);
+    go('result', {a: a, mode: mode, items: R.items, grew: R.grew, first: R.first, newly: newly, timed: R.timed, fast: R.fast, sparked: R.sparked}, true);
   }
   handlers.key = el => press(el.getAttribute('data-k'));
   handlers.del = () => { if (locked || sheetEl) return; input = input.slice(0, -1); setSlot(); };
@@ -2470,42 +2814,114 @@ SCREENS.story = function (p) {
 // 단어장처럼 "끝내면 친구가 한 마리씩": 하루에 한 판(또는 알아보기·따라 하기)을 끝내면 다음 친구가 와요.
 // 생물을 복원한 날엔 한 마리 더, 81조각을 다 복원하면 전설의 황금 개미.
 const DEX = [
-  {id: 'worker', name: '일개미', art: {c: '#8A4520', bg: '#F6E1B6'},
-    fact: '개미굴 일은 거의 다 일개미가 해요. 먹이를 나르고, 알을 돌보고, 굴도 파요.'},
-  {id: 'queen', name: '여왕개미', art: {c: '#6E2D10', g: 1.35, wing: true, crown: true, bg: '#FCE7B0'},
-    fact: '알을 낳는 엄마 개미예요. 어떤 여왕개미는 20년 넘게 살아요.'},
-  {id: 'male', name: '수개미', art: {c: '#2E2320', h: .82, wing: true, bg: '#DDEFF6'},
-    fact: '날개가 있어서 결혼비행을 하는 날 하늘로 날아올라요.'},
-  {id: 'soldier', name: '병정개미', art: {c: '#8A4520', h: 1.45, jaw: 'soldier', bg: '#F3D9C4'},
-    fact: '머리와 턱이 아주 커서 집을 지키고 큰 먹이를 잘라요.'},
-  {id: 'gom', name: '곰개미', art: {c: '#2A1E1A', h: .95, bg: '#E4E9D6'},
-    fact: '우리나라 마당이나 길가에서 흔히 볼 수 있는 까만 개미예요.'},
-  {id: 'wang', name: '일본왕개미', art: {c: '#1F1714', g: 1.15, h: 1.1, shine: true, bg: '#EADFCB'},
-    fact: '우리나라에서 볼 수 있는 개미 중에 몸집이 큰 편이에요.'},
-  {id: 'fire', name: '불개미', art: {c: '#C8371F', spark: '#FF8A3D', bg: '#FFE1D2'},
-    fact: '쏘이면 불에 덴 것처럼 따가워서 불개미라고 불러요.'},
-  {id: 'leaf', name: '잎꾼개미', art: {c: '#A4471B', leaf: true, bg: '#E3F2D6'},
-    fact: '잎을 먹지 않아요. 잘라 온 잎으로 버섯을 키워서 먹어요.'},
-  {id: 'honey', name: '꿀단지개미', art: {c: '#8A4520', g: 1.7, gc: '#F2A93B', honey: true, bg: '#FFF0C2'},
-    fact: '배에 꿀을 가득 채워서 살아 있는 꿀 창고가 돼요.'},
-  {id: 'weaver', name: '베짜기개미', art: {c: '#D9822B', scene: 'weave', bg: '#DCEFCF'},
-    fact: '애벌레가 뽑아내는 실로 나뭇잎을 붙여서 집을 지어요.'},
-  {id: 'army', name: '군대개미', art: {c: '#5A2A12', army: true, bg: '#EAD7C1'},
-    fact: '집을 짓지 않고, 엄청나게 많은 개미가 함께 옮겨 다니며 살아요.'},
-  {id: 'trap', name: '덫개미', art: {c: '#7A3A1A', jaw: 'trap', bg: '#F6E1B6'},
-    fact: '턱을 아주 빠르게 닫아요. 그 힘으로 펄쩍 뛰어오르기도 해요.'},
-  {id: 'desert', name: '사막개미', art: {c: '#B0461C', gc: '#2A1E1A', legs: 1.35, scene: 'desert', bg: '#FFE9B8'},
-    fact: '걸음 수를 세어서 집까지 얼마나 왔는지 안대요. 개미도 수를 세요!'},
-  {id: 'silver', name: '은색개미', art: {c: '#AEB6C0', shine: true, legs: 1.3, scene: 'desert', bg: '#FFF3D6'},
-    fact: '은빛 털이 햇빛을 튕겨 내서 뜨거운 사막에서도 버텨요.'},
-  {id: 'turtle', name: '거북개미', art: {c: '#3B2A20', shield: true, bg: '#E7E0F2'},
-    fact: '납작한 머리로 집 입구를 문처럼 막아요.'},
-  {id: 'spiny', name: '가시개미', art: {c: '#2E2320', spines: true, bg: '#E0E6EE'},
-    fact: '등에 뾰족한 가시가 있어서 몸을 지켜 줘요.'},
-  {id: 'bullet', name: '총알개미', art: {c: '#3A1C12', g: 1.15, h: 1.1, spark: '#FFC53A', bg: '#F2DCCF'},
-    fact: '쏘이면 총에 맞은 것처럼 아프다고 해서 총알개미라는 이름이 붙었어요.'},
-  {id: 'legend', legend: true, name: '황금 개미', art: {c: '#E2A62A', shine: true, crown: true, scene: 'sparkle', bg: '#FFF2C9'},
-    fact: '구구단 81조각을 모두 복원한 친구에게만 나타나는 전설의 개미예요!'}
+  {id: 'worker', name: '일개미', home: '개미굴 어디에나', art: {c: '#8A4520', bg: '#F6E1B6'},
+    fact: '개미굴 일은 거의 다 일개미가 해요. 먹이를 나르고, 알을 돌보고, 굴도 파요.',
+    more: '길에 냄새를 묻혀 두면, 친구들이 그 냄새를 따라 먹이까지 줄지어 와요.',
+    q: ['일개미 다리는 6개예요. 일개미 3마리의 다리는 모두 몇 개일까?', 6, 3]},
+  {id: 'queen', name: '여왕개미', home: '개미굴 가장 안쪽', art: {c: '#6E2D10', g: 1.35, wing: true, crown: true, bg: '#FCE7B0'},
+    fact: '알을 낳는 엄마 개미예요. 어떤 여왕개미는 20년 넘게 살아요.',
+    more: '결혼비행을 마치면 날개를 스스로 떼어 내고, 혼자서 새 개미굴을 시작해요.',
+    q: ['여왕개미 날개는 4장이에요. 여왕개미 2마리의 날개는 모두 몇 장일까?', 4, 2]},
+  {id: 'male', name: '수개미', home: '개미굴에서 하늘로', art: {c: '#2E2320', h: .82, wing: true, bg: '#DDEFF6'},
+    fact: '날개가 있어서 결혼비행을 하는 날 하늘로 날아올라요.',
+    more: '하늘에서 여왕개미를 찾아야 해서, 일개미보다 눈이 커요.',
+    q: ['수개미 날개는 4장이에요. 수개미 5마리의 날개는 모두 몇 장일까?', 4, 5]},
+  {id: 'soldier', name: '병정개미', home: '개미굴 입구', art: {c: '#8A4520', h: 1.45, jaw: 'soldier', bg: '#F3D9C4'},
+    fact: '머리와 턱이 아주 커서 집을 지키고 큰 먹이를 잘라요.',
+    more: '병정개미도 일개미예요. 몸집이 아주 크게 자란 일개미가 집을 지켜요.',
+    q: ['병정개미의 큰 턱은 2개예요. 병정개미 7마리의 턱은 모두 몇 개일까?', 2, 7]},
+  {id: 'gom', name: '곰개미', home: '우리나라 마당·길가', art: {c: '#2A1E1A', h: .95, bg: '#E4E9D6'},
+    fact: '우리나라 마당이나 길가에서 흔히 볼 수 있는 까만 개미예요.',
+    more: '진딧물을 지켜 주고, 진딧물이 내놓는 달콤한 단물을 받아먹어요.',
+    q: ['개미 몸은 머리, 가슴, 배 3부분이에요. 곰개미 4마리면 모두 몇 부분일까?', 3, 4]},
+  {id: 'wang', name: '일본왕개미', home: '우리나라·일본', art: {c: '#1F1714', g: 1.15, h: 1.1, shine: true, bg: '#EADFCB'},
+    fact: '우리나라에서 볼 수 있는 개미 중에 몸집이 큰 편이에요.',
+    more: '여왕개미는 몸길이가 1.5센티미터가 넘을 만큼 커요.',
+    q: ['일본왕개미 더듬이는 2개예요. 6마리의 더듬이는 모두 몇 개일까?', 2, 6]},
+  {id: 'fire', name: '붉은불개미', home: '남아메리카에서 온 개미', art: {c: '#C8371F', spark: '#FF8A3D', bg: '#FFE1D2'},
+    fact: '쏘이면 불에 덴 것처럼 따가워서 이름에 \'불\'이 들어가요. 우리나라 항구에서 발견된 적도 있어요.',
+    more: '홍수가 나면 서로 몸을 붙잡고 뗏목을 만들어 물 위를 떠다녀요.',
+    q: ['붉은불개미가 5마리씩 4줄로 뗏목을 만들었어요. 모두 몇 마리일까?', 5, 4]},
+  {id: 'leaf', name: '잎꾼개미', home: '중남미 열대 숲', art: {c: '#A4471B', leaf: true, bg: '#E3F2D6'},
+    fact: '잎을 먹지 않아요. 잘라 온 잎으로 버섯을 키워서 먹어요.',
+    more: '자기 몸보다 훨씬 무거운 잎 조각을 번쩍 들고 날라요.',
+    q: ['잎꾼개미 8마리가 잎 조각을 2개씩 날라요. 잎 조각은 모두 몇 개일까?', 2, 8]},
+  {id: 'honey', name: '꿀단지개미', home: '뜨거운 사막', art: {c: '#8A4520', g: 1.7, gc: '#F2A93B', honey: true, bg: '#FFF0C2'},
+    fact: '배에 꿀을 가득 채워서 살아 있는 꿀 창고가 돼요.',
+    more: '먹을 것이 모자랄 때 친구들에게 꿀을 나눠 줘요.',
+    q: ['꿀단지개미 한 마리에 꿀방울이 5개씩 있어요. 3마리면 꿀방울은 모두 몇 개일까?', 5, 3]},
+  {id: 'weaver', name: '베짜기개미', home: '아시아·아프리카의 숲', art: {c: '#D9822B', scene: 'weave', bg: '#DCEFCF'},
+    fact: '애벌레가 뽑아내는 실로 나뭇잎을 붙여서 집을 지어요.',
+    more: '여러 마리가 몸을 이어 사슬을 만들고, 나뭇잎을 끌어당겨 붙여요.',
+    q: ['베짜기개미가 5마리씩 사슬 6개를 만들었어요. 모두 몇 마리일까?', 5, 6]},
+  {id: 'army', name: '군대개미', home: '열대 숲', art: {c: '#5A2A12', army: true, bg: '#EAD7C1'},
+    fact: '집을 짓지 않고, 엄청나게 많은 개미가 함께 옮겨 다니며 살아요.',
+    more: '틈을 만나면 서로 몸을 이어 살아 있는 다리를 만들고 건너가요.',
+    q: ['군대개미가 9마리씩 3줄로 걸어가요. 모두 몇 마리일까?', 9, 3]},
+  {id: 'trap', name: '덫개미', home: '따뜻한 나라의 숲', art: {c: '#7A3A1A', jaw: 'trap', bg: '#F6E1B6'},
+    fact: '턱을 아주 빠르게 닫아요. 그 힘으로 펄쩍 뛰어오르기도 해요.',
+    more: '턱을 활짝 벌리고 다니다가, 먹이가 턱 안쪽 털에 닿으면 탁! 닫아요.',
+    q: ['덫개미 턱은 2개예요. 덫개미 9마리의 턱은 모두 몇 개일까?', 2, 9]},
+  {id: 'desert', name: '사막개미', home: '사하라 사막', art: {c: '#B0461C', gc: '#2A1E1A', legs: 1.35, scene: 'desert', bg: '#FFE9B8'},
+    fact: '걸음 수를 세어서 집까지 얼마나 왔는지 안대요. 개미도 수를 세요!',
+    more: '해가 있는 쪽을 보고 집으로 가는 방향을 찾아요.',
+    q: ['사막개미가 한 번에 4걸음씩, 7번 걸었어요. 모두 몇 걸음일까?', 4, 7]},
+  {id: 'silver', name: '은색개미', home: '사하라 사막', art: {c: '#AEB6C0', shine: true, legs: 1.3, scene: 'desert', bg: '#FFF3D6'},
+    fact: '은빛 털이 햇빛을 튕겨 내서 뜨거운 사막에서도 버텨요.',
+    more: '1초에 자기 몸길이의 100배 넘게 달려요. 가장 빠른 개미예요.',
+    q: ['은색개미 다리는 6개예요. 5마리의 다리는 모두 몇 개일까?', 6, 5]},
+  {id: 'turtle', name: '거북개미', home: '중남미 열대 숲', art: {c: '#3B2A20', shield: true, bg: '#E7E0F2'},
+    fact: '납작한 머리로 집 입구를 문처럼 막아요.',
+    more: '어떤 거북개미는 나무에서 떨어지면 몸을 틀어서, 미끄러지듯 날아 나무줄기로 돌아가요.',
+    q: ['거북개미가 입구 3곳을 2마리씩 막고 있어요. 모두 몇 마리일까?', 2, 3]},
+  {id: 'spiny', name: '가시개미', home: '아시아·오스트레일리아의 숲', art: {c: '#2E2320', spines: true, bg: '#E0E6EE'},
+    fact: '등에 뾰족한 가시가 있어서 몸을 지켜 줘요.',
+    more: '애벌레가 뽑는 실로 나뭇잎 사이에 집을 짓기도 해요.',
+    q: ['가시개미 다리는 6개예요. 4마리의 다리는 모두 몇 개일까?', 6, 4]},
+  {id: 'bullet', name: '총알개미', home: '중남미 열대 숲', art: {c: '#3A1C12', g: 1.15, h: 1.1, spark: '#FFC53A', bg: '#F2DCCF'},
+    fact: '쏘이면 총에 맞은 것처럼 아프다고 해서 총알개미라는 이름이 붙었어요.',
+    more: '몸길이가 2센티미터쯤 되는 큰 개미예요.',
+    q: ['총알개미 다리는 6개예요. 7마리의 다리는 모두 몇 개일까?', 6, 7]},
+  {id: 'crem', name: '꼬리치레개미', home: '우리나라 나무 위', art: {c: '#2A1A14', gc: '#3B2219', raise: true, scene: 'twig', bg: '#E8E3D2'},
+    fact: '위험하면 하트처럼 생긴 배를 머리 위로 번쩍 들어 올려요.',
+    more: '주로 나무에 살면서, 나뭇가지 속이나 나무껍질 밑에 집을 지어요.',
+    q: ['꼬리치레개미 더듬이는 2개예요. 4마리의 더듬이는 모두 몇 개일까?', 2, 4]},
+  {id: 'bighead', name: '혹개미', home: '우리나라 땅속', art: {c: '#A0522D', duo: true, bg: '#F1DFC4'},
+    fact: '머리가 아주 큰 병정개미와 작은 일개미가 한집에 함께 살아요.',
+    more: '어떤 혹개미의 큰머리 병정은 단단한 씨앗을 턱으로 깨뜨려요.',
+    q: ['병정 1마리에 작은 일개미가 9마리씩 있어요. 병정이 3마리면 일개미는 몇 마리일까?', 9, 3]},
+  {id: 'harvest', name: '수확개미', home: '들판과 메마른 땅', art: {c: '#5A2416', h: 1.2, carry: true, scene: 'seed', bg: '#F4E6C4'},
+    fact: '풀씨를 모아서 땅속 곳간에 차곡차곡 쌓아 둬요.',
+    more: '씨앗 껍질을 벗기고 잘게 부숴서 먹어요.',
+    q: ['수확개미 7마리가 씨앗을 3개씩 날라요. 씨앗은 모두 몇 개일까?', 3, 7]},
+  {id: 'acorn', name: '도토리개미', home: '북아메리카의 숲', art: {c: '#C2803E', small: true, scene: 'acorn', bg: '#EAF0D9'},
+    fact: '몸이 아주 작아서, 도토리 한 알 속에 개미 가족이 모두 살아요.',
+    more: '이사할 때 길을 아는 개미가 친구를 데리고 천천히 걸으며 길을 가르쳐 줘요.',
+    q: ['도토리 하나에 개미가 8마리씩 살아요. 도토리 5개면 개미는 모두 몇 마리일까?', 8, 5]},
+  {id: 'bulldog', name: '불독개미', home: '오스트레일리아', art: {c: '#8A2A12', gc: '#1E1612', eye: 1.5, jaw: 'long', legs: 1.15, bg: '#F7DCCB'},
+    fact: '눈이 커서 멀리 있는 것도 잘 봐요.',
+    more: '어떤 불독개미는 몸길이가 3센티미터가 넘어요. 침에 쏘이면 무척 아파요.',
+    q: ['불독개미 눈은 2개예요. 5마리의 눈은 모두 몇 개일까?', 2, 5]},
+  {id: 'jumper', name: '점프개미', home: '인도', art: {c: '#7A3A1A', gc: '#2A1A14', eye: 1.4, jaw: 'long', legs: 1.25, lift: true, scene: 'jump', bg: '#E3EEF7'},
+    fact: '펄쩍펄쩍 뛰어서, 날아다니는 곤충도 잡아요.',
+    more: '여왕개미가 없으면 일개미가 여왕 대신 알을 낳기도 해요.',
+    q: ['점프개미가 한 번에 4칸씩 6번 뛰었어요. 모두 몇 칸일까?', 4, 6]},
+  {id: 'green', name: '초록머리개미', home: '오스트레일리아', art: {c: '#2F7F5F', gc: '#5A3E86', shine: true, bg: '#E2F1EA'},
+    fact: '몸이 금속처럼 반짝여서, 햇빛을 받으면 초록빛과 보랏빛이 나요.',
+    more: '오스트레일리아의 마당이나 숲에서 흔히 볼 수 있어요.',
+    q: ['개미 몸은 머리, 가슴, 배 3부분이에요. 초록머리개미 9마리면 모두 몇 부분일까?', 3, 9]},
+  {id: 'giant', name: '거인개미', home: '남아메리카', art: {c: '#1A1412', shine: true, big: true, scene: 'ruler', bg: '#EFE6D8'},
+    fact: '몸길이가 3센티미터가 넘는, 세상에서 가장 큰 개미 가운데 하나예요.',
+    more: '여왕개미가 따로 없어요. 대장 일개미가 알을 낳아요.',
+    q: ['거인개미 한 마리는 3센티미터쯤이에요. 3마리가 한 줄로 서면 몇 센티미터쯤일까?', 3, 3]},
+  {id: 'argentine', name: '아르헨티나개미', home: '남아메리카에서 온 세계로', art: {c: '#8B5A2B', crowd: true, bg: '#F2E8D2'},
+    fact: '다른 집 개미끼리도 싸우지 않고 친구처럼 지내요.',
+    more: '그래서 유럽 바닷가를 따라 6천 킬로미터나 이어진 엄청나게 큰 개미 무리를 만들었어요.',
+    q: ['아르헨티나개미가 7마리씩 8줄로 모였어요. 모두 몇 마리일까?', 7, 8]},
+  {id: 'legend', legend: true, name: '황금 개미', home: '구구단 81조각 끝', art: {c: '#E2A62A', shine: true, crown: true, scene: 'sparkle', bg: '#FFF2C9'},
+    fact: '구구단 81조각을 모두 복원한 친구에게만 나타나는 전설의 개미예요!',
+    more: '81조각은 한 단에 9조각씩, 9단이에요.',
+    q: ['한 단에 조각이 9개씩, 9단까지 있어요. 조각은 모두 몇 개일까?', 9, 9]}
 ];
 
 // 종마다 몸 비율·색·턱·날개 같은 걸 바꿔서 그려요 (개미 그림과 같은 48×36 좌표)
@@ -2527,22 +2943,27 @@ function antBody(o) {
     `</g><g fill="none" stroke="${c}" stroke-linecap="round" stroke-width="2">` +
     `<path d="M${at(-1.8, -5.8)}C${at(-2.4, -9.6)} ${at(0.2, -12.6)} ${at(4.2, -12.4)}"/>` +
     `<path d="M${at(1.2, -6.2)}C${at(2.6, -9.4)} ${at(5.2, -10.2)} ${at(7.6, -8.8)}"/></g>`;
-  s += `<ellipse cx="${f(gx)}" cy="19.5" rx="${f(grx)}" ry="${f(gry)}" fill="${gc}"${o.honey ? ' stroke="#C98420" stroke-width="1.2"' : ''}/>` +
-    `<circle cx="24.3" cy="19.6" r="2.7" fill="${c}"/>` +
+  // 배(뒤쪽 큰 동그라미): 꼬리치레개미는 위험할 때처럼 배를 위로 들어 올려 그려요
+  let gs = `<ellipse cx="${f(gx)}" cy="19.5" rx="${f(grx)}" ry="${f(gry)}" fill="${gc}"${o.honey ? ' stroke="#C98420" stroke-width="1.2"' : ''}/>`;
+  if (!o.honey) gs += `<path d="M${f(gx + 4 * g)} ${f(19.5 - 7.6 * g)}Q${f(gx + 7.4 * g)} 19.5 ${f(gx + 4 * g)} ${f(19.5 + 7.6 * g)}" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="1.4"/>`;
+  gs += `<ellipse cx="${f(gx - 3.4 * g)}" cy="${f(19.5 - 4.4 * g)}" rx="${f(4.2 * g)}" ry="${f(2.4 * g)}" fill="#fff" fill-opacity="${o.shine || o.honey ? .6 : .24}"/>`;
+  s += o.raise ? `<g transform="rotate(48 23.5 19.6)">${gs}</g>` : gs;
+  s += `<circle cx="24.3" cy="19.6" r="2.7" fill="${c}"/>` +
     `<ellipse cx="30.2" cy="18.2" rx="5.6" ry="4.4" transform="rotate(-12 30.2 18.2)" fill="${c}"/>` +
-    `<circle cx="${f(hx)}" cy="${f(hy)}" r="${f(hr)}" fill="${c}"/>`;
-  if (!o.honey) s += `<path d="M${f(gx + 4 * g)} ${f(19.5 - 7.6 * g)}Q${f(gx + 7.4 * g)} 19.5 ${f(gx + 4 * g)} ${f(19.5 + 7.6 * g)}" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="1.4"/>`;
-  s += `<ellipse cx="${f(gx - 3.4 * g)}" cy="${f(19.5 - 4.4 * g)}" rx="${f(4.2 * g)}" ry="${f(2.4 * g)}" fill="#fff" fill-opacity="${o.shine || o.honey ? .6 : .24}"/>` +
+    `<circle cx="${f(hx)}" cy="${f(hy)}" r="${f(hr)}" fill="${c}"/>` +
     `<ellipse cx="${f(hx - 2.6 * h)}" cy="${f(hy - 4 * h)}" rx="${f(2.4 * h)}" ry="${f(1.4 * h)}" fill="#fff" fill-opacity="${o.shine ? .6 : .24}"/>`;
   if (o.spines) s += `<path d="M27.4 15.4l1.4-6.6 2.3 6zM31 14.3l2.8-6.2 1 6z" fill="${c}"/>`;
   if (o.shield) s += `<ellipse cx="${f(hx + 4 * h)}" cy="${f(hy - .6)}" rx="${f(3.4 * h)}" ry="${f(7.2 * h)}" fill="#6B5545" stroke="#2A1E16" stroke-width="1"/>`;
-  const ex = hx + 2.3 * h, ey = hy - 1.3 * h, er = 2.9 * Math.min(h, 1.15);
+  const ex = hx + 2.3 * h, ey = hy - 1.3 * h, er = 2.9 * Math.min(h, 1.15) * (o.eye || 1);
   s += `<circle cx="${f(ex)}" cy="${f(ey)}" r="${f(er)}" fill="#fff"/><circle cx="${f(ex + .8)}" cy="${f(ey + .3)}" r="${f(er * .53)}" fill="#2B170C"/>` +
     `<circle cx="${f(ex + 1.4)}" cy="${f(ey - .4)}" r="${f(er * .19)}" fill="#fff"/>` +
     `<ellipse cx="${f(hx + 3.8 * h)}" cy="${f(hy + 3 * h)}" rx="1.7" ry="1.05" fill="#FF9F8C" fill-opacity=".8"/>`;
   if (o.jaw === 'trap') {
     const jx = hx + hr * .78, jy = hy + hr * .45;
     s += `<g stroke="${c}" stroke-width="2" stroke-linecap="round" fill="none"><path d="M${f(jx)} ${f(jy - 1)}L${f(jx + 11)} ${f(jy - 3.6)}l-1.6 2"/><path d="M${f(jx)} ${f(jy + 1.5)}L${f(jx + 11)} ${f(jy + 3.8)}l-1.6 -2"/></g>`;
+  } else if (o.jaw === 'long') {
+    const jx = hx + hr * .82, jy = hy + hr * .4;
+    s += `<g stroke="${c}" stroke-width="2.1" stroke-linecap="round" fill="none"><path d="M${f(jx)} ${f(jy - 1.4)}Q${f(jx + 7)} ${f(jy - 3.2)} ${f(jx + 11.5)} ${f(jy - .6)}"/><path d="M${f(jx)} ${f(jy + 1.6)}Q${f(jx + 7)} ${f(jy + 3.6)} ${f(jx + 11.5)} ${f(jy + 1.4)}"/></g>`;
   } else if (o.jaw === 'soldier') {
     const jx = hx + hr * .78, jy = hy + hr * .42;
     s += `<g stroke="${c}" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M${f(jx)} ${f(jy - 1.6)}q5 -3.2 8.4 1.2"/><path d="M${f(jx - .6)} ${f(jy + 2.2)}q5.2 .8 6.8 5.6"/></g>`;
@@ -2550,6 +2971,7 @@ function antBody(o) {
   if (o.spark) s += `<path d="M${f(gx - grx - .5)} 21.5l-4.2-1.6 3.2-1.2-3.6-3.2" fill="none" stroke="${o.spark}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
   if (o.leaf) s += `<use href="#leaf" xlink:href="#leaf" x="${f(hx - 14)}" y="${f(hy - hr - 18)}" width="30" height="19" style="color:#6FC060"/>`;
   if (o.crown) s += `<use href="#crown" xlink:href="#crown" x="${f(hx - 6.5 * h)}" y="${f(hy - hr - 7.5)}" width="${f(13 * h)}" height="${f(8 * h)}"/>`;
+  if (o.carry) s += `<ellipse cx="${f(hx + hr + 3.6)}" cy="${f(hy + hr * .5)}" rx="3.6" ry="2.5" transform="rotate(-18 ${f(hx + hr + 3.6)} ${f(hy + hr * .5)})" fill="#E8C27A" stroke="#B88A3E" stroke-width=".8"/>`;
   return s;
 }
 function antArt(o) {
@@ -2558,14 +2980,30 @@ function antArt(o) {
   else if (o.scene === 'weave') bg = '<path d="M6 74C18 32 70 10 114 18 106 60 60 88 6 74z" fill="#8FD07F"/>' +
     '<path d="M12 70C40 58 74 40 108 22" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>' +
     '<path d="M30 64l8-22M52 60l6-24M74 52l4-22" stroke="#fff" stroke-width="1.3" stroke-dasharray="2 2"/>';
+  else if (o.scene === 'twig') bg = '<path d="M-4 84C30 76 70 80 124 70" fill="none" stroke="#9A6A3E" stroke-width="7" stroke-linecap="round"/><path d="M84 76c6-10 14-16 24-18" fill="none" stroke="#9A6A3E" stroke-width="4" stroke-linecap="round"/><path d="M104 58c6-6 12-6 16-4-4 6-10 8-16 4z" fill="#8FC77E"/>';
+  else if (o.scene === 'seed') bg = '<path d="M0 82Q60 72 120 82V96H0z" fill="#E2C48E"/>' +
+    [[14, 84], [26, 88], [98, 86], [110, 82], [86, 90]].map(q => `<ellipse cx="${q[0]}" cy="${q[1]}" rx="3.8" ry="2.6" fill="#E8C27A" stroke="#B88A3E" stroke-width=".8"/>`).join('');
+  else if (o.scene === 'acorn') bg = '<g transform="translate(4 18)"><path d="M10 26Q10 62 30 66Q50 62 50 26z" fill="#B57A3C"/><path d="M6 28Q30 8 54 28Q52 18 30 14Q8 18 6 28z" fill="#7A5230"/>' +
+    '<path d="M28 8v8" stroke="#7A5230" stroke-width="3" stroke-linecap="round"/><ellipse cx="34" cy="46" rx="6" ry="5" fill="#4A2E18"/><ellipse cx="20" cy="38" rx="3" ry="6" fill="#fff" fill-opacity=".22"/></g>';
+  else if (o.scene === 'jump') bg = '<path d="M8 84Q26 30 54 46" fill="none" stroke="#9CB8D2" stroke-width="2.4" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M0 86H120V96H0z" fill="#CFE0C3"/>' +
+    '<g transform="translate(100 18)"><ellipse cx="0" cy="0" rx="4" ry="2.8" fill="#5A5A5A"/><ellipse cx="-2" cy="-3" rx="3.6" ry="2" fill="#fff" fill-opacity=".85"/><ellipse cx="2" cy="-3" rx="3.6" ry="2" fill="#fff" fill-opacity=".85"/></g>';
   else if (o.scene === 'sparkle') bg = [[16, 18, 6], [102, 16, 7], [108, 70, 5], [12, 70, 4]].map(p => {
     const x = p[0], y = p[1], r = p[2], q = r * .28;
     return `<path d="M${x} ${y - r}L${x + q} ${y - q}L${x + r} ${y}L${x + q} ${y + q}L${x} ${y + r}L${x - q} ${y + q}L${x - r} ${y}L${x - q} ${y - q}z" fill="#FFC53A"/>`;
   }).join('');
+  let fg = '';
+  if (o.scene === 'ruler') fg = '<g transform="translate(10 80)"><rect width="100" height="12" rx="2" fill="#F6D27A" stroke="#C99A3A"/>' +
+    Array.from({length: 11}, (_, i) => `<path d="M${5 + i * 9} 0v${i % 5 === 0 ? 6 : 3.5}" stroke="#8A6420" stroke-width="1"/>`).join('') +
+    '<text x="96" y="10.5" font-size="7" text-anchor="end" fill="#6B4A14" font-family="sans-serif">3cm</text></g>';
   const body = o.army
     ? `<g transform="translate(-4 50) scale(.75)" opacity=".8">${antBody(o)}</g><g transform="translate(18 40) scale(.95)" opacity=".9">${antBody(o)}</g><g transform="translate(44 28) scale(1.25)">${antBody(o)}</g>`
+    : o.crowd ? [[6, 12, .62], [52, 8, .58], [80, 34, .66], [10, 56, .64], [46, 44, .72], [70, 64, .6]].map(q => `<g transform="translate(${q[0]} ${q[1]}) scale(${q[2]})">${antBody(o)}</g>`).join('')
+    : o.duo ? `<g transform="translate(2 50) scale(.78)">${antBody({c: o.c, h: .9})}</g><g transform="translate(32 20) scale(1.3)">${antBody({c: o.c, h: 1.6, jaw: 'soldier'})}</g>`
+    : o.small ? `<g transform="translate(58 44) scale(1.05)">${antBody(o)}</g>`
+    : o.big ? `<g transform="translate(10 4) scale(2.05)">${antBody(o)}</g>`
+    : o.lift ? `<g transform="translate(30 20) rotate(-16 24 18) scale(1.3)">${antBody(o)}</g>`
     : `<g transform="translate(26 26) scale(1.55)">${antBody(o)}</g>`;
-  return `<svg viewBox="0 0 120 96" aria-hidden="true">${bg}${body}</svg>`;
+  return `<svg viewBox="0 0 120 96" aria-hidden="true">${bg}${body}${fg}</svg>`;
 }
 
 function nextSpecies() { const got = (data.dex && data.dex.got) || {}; return DEX.find(s => !s.legend && !got[s.id]) || null; }
@@ -2576,16 +3014,28 @@ function takeCre() {
   const t = todayKey();
   return pendingCre().map(a => { data.dex.got[creId(a)] = t; return {cre: a}; });
 }
-function celebrateCre() { const list = takeCre(); if (list.length) { save(); showReveals(list); } }
+function takeAwake() {
+  if (!data.dex || !data.dex.got) data.dex = {got: {}, day: '', q: {}};
+  const t = todayKey();
+  return pendingAwake().map(a => { data.dex.got[awkId(a)] = t; return {wake: a}; });
+}
+function celebrateCre() {
+  const woke = takeAwake(), list = takeCre().concat(woke);
+  // 판 중간에 그만둬서 첫 화면에서 깨어났어도, 깨운 날의 개미 친구 한 마리는 같이 와요
+  woke.forEach(() => { const sp = nextSpecies(); if (sp) { data.dex.got[sp.id] = todayKey(); list.push(sp); } });
+  if (list.length) { save(); showReveals(list); }
+}
 // 결과 화면에서 밑그림으로 가려 둔 판을 색칠된 그림으로 바꿔요
 function uncover() { document.querySelectorAll('.board.cover').forEach(b => b.classList.remove('cover')); }
 // 무언가를 끝냈을 때 부르면: 복원한 생물 먼저, 오늘 친구가 아직이면 한 마리, 생물을 복원했으면 한 마리 더
 function celebrate(newly) {
   if (!data.dex || !data.dex.got) data.dex = {got: {}, day: ''};
-  const t = todayKey(), got = takeCre();
+  const t = todayKey(), got = takeCre(), woke = takeAwake();
   const take = sp => { if (sp) { data.dex.got[sp.id] = t; got.push(sp); } };
+  woke.forEach(w => got.push(w));
   if (data.dex.day !== t) { const sp = nextSpecies(); if (sp) { data.dex.day = t; take(sp); } }
   (newly || []).forEach(() => take(nextSpecies()));
+  woke.forEach(() => take(nextSpecies()));   // 생물을 깨운 날엔 개미 친구도 한 마리 더
   const legend = DEX.find(s => s.legend);
   if (grownTotal() >= 81 && !data.dex.got[legend.id]) take(legend);
   if (got.length) { save(); showReveals(got); } else uncover();
@@ -2602,6 +3052,7 @@ function nextReveal() {
     return;
   }
   if (sp.cre) { showRestore(sp.cre); return; }
+  if (sp.wake) { showAwake(sp.wake); return; }
   const el = document.createElement('div');
   el.className = 'reveal';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '새 개미 친구');
@@ -2662,15 +3113,37 @@ function showRestore(a) {
   setTimeout(show, 2500);
   keep.addEventListener('click', () => { hush(); nextReveal(); });
 }
+// 깨어난 생물은 그림 속에서 살랑살랑 움직여요
+function aliveArt(a) {
+  const u = id => `<use href="#${id}" xlink:href="#${id}" width="120" height="120"/>`;
+  return `${u('hb-' + a)}<g class="alive">${u('cr-' + a)}</g>`;
+}
 function creArt(a, has) {
-  return `<svg viewBox="0 0 120 120" aria-hidden="true">${has ? tileInner(a, 3) : boardSVG(a, danStages(a)).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${has ? (isAwake(a) ? aliveArt(a) : tileInner(a, 3)) : boardSVG(a, danStages(a)).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`;
+}
+// 깨어나는 장면: 9조각을 모두 3초 안에 맞히면 생물이 움직이기 시작해요
+function showAwake(a) {
+  const c = CRE[a], el = document.createElement('div'), nm = c.name + josa(c.name, '이', '가');
+  el.className = 'reveal rs';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `${a}단 생물이 깨어났어요`);
+  el.innerHTML = `
+    <p class="rv-title">${a}단 ${nm} 깨어났어!</p>
+    <div class="rs-board awake"><svg viewBox="0 0 120 120" aria-hidden="true">${aliveArt(a)}<g class="spks">${[[18, 20], [100, 16], [104, 92], [14, 98]].map(q => SPARK(q[0], q[1])).join('')}</g></svg></div>
+    <div class="rs-info on" aria-live="polite"><b>${c.name}</b><span class="rs-kick">깨어났어요!</span><p>${a}단 9조각을 모두 3초 안에 맞혔어. 이제 ${a}단은 척척이야!</p></div>
+    <button class="btn btn-main rv-keep" disabled>도감에 넣기</button>`;
+  document.body.appendChild(el);
+  revealEl = el;
+  const keep = el.querySelector('.rv-keep');
+  sfx.fanfare();
+  setTimeout(() => { if (revealEl === el) { keep.disabled = false; say(`${nm} 깨어났어! ${a}단 9조각을 모두 빨리 맞혔어!`, {rate: .92}); } }, 900);
+  keep.addEventListener('click', () => { hush(); nextReveal(); });
 }
 function openCreSheet(a) {
   const c = CRE[a], got = (data.dex && data.dex.got) || {};
   openSheet('hint', `
     <div class="dex-detail cre"><span class="art">${creArt(a, true)}</span>
       <b>${c.name}</b>
-      <div class="cre-chips"><span>${a}단에 숨어 있던 생물</span><span>${c.era}</span></div>
+      <div class="cre-chips"><span>${a}단에 숨어 있던 생물</span><span>${c.era}</span><span class="${isAwake(a) ? 'awk' : ''}">${isAwake(a) ? '깨어났어요!' : `반짝 ${sparkN(a)}/9`}</span></div>
       ${c.link ? `<p class="cre-link">${c.link}</p>` : ''}
       <ul>${c.facts.map(f => `<li>${f}</li>`).join('')}</ul>
       <small>${foundOn(got[creId(a)], c.kind === 'gone' ? '복원했어요' : '찾았어요')}</small></div>
@@ -2680,34 +3153,73 @@ function openCreSheet(a) {
 
 SCREENS.dex = function () {
   const got = (data.dex && data.dex.got) || {}, owned = DEX.filter(s => got[s.id]).length, creN = DANS.filter(a => got[creId(a)]).length;
+  const metToday = !!data.dex && data.dex.day === todayKey(), nxt = nextSpecies();
+  const antsLeft = DEX.filter(s => !s.legend && !got[s.id]).length, creLeft = DANS.length - creN;
+  const sleepN = DANS.filter(a => !isAwake(a)).length, solvedN = DEX.filter(s => got[s.id] && data.dex.q && data.dex.q[s.id]).length;
+  const bonus = creLeft ? '생물을 복원하거나 깨운 날엔 한 마리 더!' : sleepN ? '생물을 깨운 날엔 한 마리 더!' : '';
+  const antNote = !antsLeft
+    ? (got.legend ? '개미 친구를 모두 만났어요!' : '개미 친구를 모두 만났어요! 81조각을 다 복원하면 전설의 황금 개미가 나타나요.')
+    : `하루에 한 판을 끝내면 새 친구가 한 마리씩 와요. ${bonus} 남은 친구는 ${antsLeft}마리예요.` +
+      ` <b>${metToday ? '오늘 친구는 벌써 왔어요. 다음 친구는 내일 만나요.' : '오늘 한 판 끝내면 다음 친구가 와요.'}</b>`;
   app.innerHTML = `
     <div class="topbar">
       <button class="icon-btn" data-act="back" aria-label="뒤로">${ICON.back}</button>
       <div class="tb-title col"><b>도감</b><span class="tb-sub">복원한 생물 ${creN}/${DANS.length}, 개미 친구 ${owned}/${DEX.length}</span></div>
     </div>
     <h3 class="dex-h">숨은 생물<small>${creN}/${DANS.length}</small></h3>
-    <p class="dex-note">단마다 생물이 하나씩 숨어 있어요. 9조각을 다 복원하면 만나요.</p>
+    <p class="dex-note">단마다 생물이 하나씩 숨어 있어요. 9조각을 다 복원하면 만나고, 9조각을 모두 3초 안에 맞히면 깨어나요!</p>
     <div class="dex-grid">${DANS.map(a => {
-      const has = !!got[creId(a)], nm = CRE[a].name;
-      return `<button class="dex-card cre${has ? '' : ' locked'}" data-act="cre" data-a="${a}" aria-label="${has ? nm : a + '단에 숨은 생물'}">` +
-        `<span class="art">${creArt(a, has)}</span><b${has && nm.length > 5 ? ' class="long"' : ''}>${has ? nm : a + '단 ?'}</b></button>`;
+      const has = !!got[creId(a)], nm = CRE[a].name, awake = isAwake(a);
+      return `<button class="dex-card cre${has ? '' : ' locked'}${awake ? ' awake' : ''}" data-act="cre" data-a="${a}" aria-label="${has ? nm : a + '단에 숨은 생물'}">` +
+        `<span class="art">${creArt(a, has)}</span><b${has && nm.length > 5 ? ' class="long"' : ''}>${has ? nm : a + '단 ?'}</b>` +
+        (has ? `<small class="dc-sub">${awake ? '깨어났어요' : `반짝 ${sparkN(a)}/9`}</small>` : '') + '</button>';
     }).join('')}</div>
     <h3 class="dex-h">개미 친구<small>${owned}/${DEX.length}</small></h3>
-    <p class="dex-note">하루에 한 판을 끝내면 새 친구가 한 마리씩 와요. 생물을 복원한 날엔 한 마리 더!</p>
+    <p class="dex-note">${antNote}${owned ? ` 카드를 누르면 개미 문제가 있어요. 푼 문제 ${solvedN}/${owned}` : ''}</p>
     <div class="dex-grid">${DEX.map((s, i) => {
-      const has = !!got[s.id];
-      return `<button class="dex-card${has ? '' : ' locked'}${s.legend ? ' legend' : ''}" data-act="card" data-i="${i}" aria-label="${has ? s.name : '아직 못 만난 친구'}">` +
-        `<span class="art" style="background:${has ? s.art.bg : '#EBD3A6'}">${antArt(s.art)}</span><b>${has ? s.name : '?'}</b></button>`;
+      const has = !!got[s.id], isNext = !has && nxt && s.id === nxt.id, when = metToday ? '내일 와요' : '오늘 와요';
+      const solved = has && data.dex.q && data.dex.q[s.id];
+      return `<button class="dex-card${has ? '' : ' locked'}${s.legend ? ' legend' : ''}${isNext ? ' next' : ''}${solved ? ' solved' : ''}" data-act="card" data-i="${i}" aria-label="${has ? s.name + (solved ? ', 문제 풀었어요' : '') : isNext ? '다음에 올 친구, ' + when : '아직 못 만난 친구'}">` +
+        `<span class="art" style="background:${has ? s.art.bg : '#EBD3A6'}">${antArt(s.art)}</span><b>${has ? s.name : isNext ? when : '?'}</b></button>`;
     }).join('')}</div>`;
   handlers.card = el => {
     const s = DEX[+el.getAttribute('data-i')];
-    if (!got[s.id]) { toast(s.legend ? '81조각을 다 복원하면 나타나요!' : '한 판 끝내면 만날 수 있어!'); return; }
-    openSheet('hint', `
-      <div class="dex-detail"><span class="art" style="background:${s.art.bg}">${antArt(s.art)}</span>
-        <b>${s.name}</b><p>${s.fact}</p><small>${foundOn(got[s.id])}</small></div>
-      <button class="btn btn-soft" data-act="closeHint">닫기</button>`, true);
+    if (!got[s.id]) {
+      toast(s.legend ? '81조각을 다 복원하면 나타나요!'
+        : nxt && s.id === nxt.id ? (metToday ? '오늘 친구는 벌써 왔어! 내일 한 판 끝내면 만나요.' : '오늘 한 판 끝내면 만날 수 있어!')
+        : '친구들은 하루에 한 마리씩 차례로 와요!');
+      return;
+    }
+    antSheet(s);
     say(`${s.name}${copula(s.name)}. ${s.fact}`, {rate: .92});
   };
+  // 개미 카드: 사는 곳, 이야기 두 개, 곱셈 문제 하나 (보기 세 개 중에 고르기)
+  function antSheet(s) {
+    const solved = data.dex.q && data.dex.q[s.id], q = s.q, ans = q[1] * q[2];
+    const lo = ans - q[1] > 0 ? ans - q[1] : ans + 2 * q[1];
+    const opts = shuffle([ans, ans + q[1], lo]);
+    openSheet('hint', `
+      <div class="dex-detail"><span class="art" style="background:${s.art.bg}">${antArt(s.art)}</span>
+        <b>${s.name}</b>
+        <div class="cre-chips"><span>${s.home}</span>${got[s.id] ? `<span>${foundOn(got[s.id])}</span>` : ''}</div>
+        <ul><li>${s.fact}</li><li>${s.more}</li></ul>
+        <div class="dq${solved ? ' done' : ''}">
+          <p class="dq-t"><span class="dq-tag">개미 문제</span>${q[0]}<button class="dq-say" data-act="dqSay" aria-label="문제 듣기">${ICON.speaker}</button></p>
+          ${solved ? `<p class="dq-ok">${ICON.check}${q[1]}×${q[2]}=${ans} 맞혔어요!</p>`
+            : `<div class="dq-ch">${opts.map(v => `<button class="dq-b" data-act="dq" data-v="${v}">${v}</button>`).join('')}</div>`}
+        </div></div>
+      <button class="btn btn-soft" data-act="closeHint">닫기</button>`, true);
+    handlers.dqSay = () => say(q[0], {rate: .95});
+    handlers.dq = el => {
+      if (+el.getAttribute('data-v') === ans) {
+        data.dex.q = data.dex.q || {}; data.dex.q[s.id] = 1; save();
+        sfx.right(); antSheet(s); say(`딩동댕! ${reading(q[1], q[2])}`, {rate: .92});
+        const card = document.querySelector(`.dex-card[data-i="${DEX.indexOf(s)}"]`); if (card) card.classList.add('solved');
+      } else {
+        sfx.soft(); el.disabled = true; el.classList.add('no'); say('다시 생각해 봐!', {rate: .95});
+      }
+    };
+  }
   handlers.cre = el => {
     const a = +el.getAttribute('data-a');
     if (!got[creId(a)]) { toast(`${a}단 9조각을 다 복원하면 만날 수 있어!`); return; }
@@ -2743,12 +3255,27 @@ SCREENS.result = function (p) {
     return;
   }
   const items = p.items || [], grewN = Object.keys(p.grew || {}).length, newly = p.newly || [];
-  const label = p.mode === 'review' ? '틀린 문제' : p.mode === 'all' ? '전체 섞어서' : `${p.a}단 ${MODES[p.mode].label}`;
+  const label = {review: '틀린 문제', all: '전체 섞어서', due: '복습', weak: '약한 문제 연습', list: '틀린 문제 연습'}[p.mode] ||
+    (p.mode === 'fast' ? `${p.a}단 빨리 풀기` : `${p.a}단 ${MODES[p.mode].label}`);
   const title = newly.length ? `${newly.join('단, ')}단 조각을<br>다 맞췄어!` : `${label} 끝!`;
-  const single = !!p.a && ['order', 'mix', 'blank'].indexOf(p.mode) >= 0;
+  const single = !!p.a && ['order', 'mix', 'blank', 'fast'].indexOf(p.mode) >= 0;
+  const sparkedN = Object.keys(p.sparked || {}).length;
   let primary = null, second = null;
   if (p.mode === 'review') {
     if (reviewList().length) primary = {label: '남은 틀린 문제 풀기', run: () => go('quiz', {mode: 'review'}, true)};
+  } else if (p.mode === 'due') {
+    const n = dueList().length;
+    if (n) primary = {label: `남은 복습 ${n}개 풀기`, run: () => go('quiz', {mode: 'due'}, true)};
+    else { const t = nextTask(); if (t.type !== 'all') primary = {label: '이어서 하기', run: () => startTask(t, true)}; }
+  } else if (p.mode === 'weak') {
+    const toParent = stack.length > 2 ? {label: '엄마 확인으로', run: () => back()} : null;
+    if (weakList().length) { primary = {label: '약한 문제 한 판 더', run: () => go('quiz', {mode: 'weak'}, true)}; second = toParent; }
+    else primary = toParent;
+  } else if (p.mode === 'list') {
+    if (stack.length > 2) primary = {label: '시험 연습으로', run: () => back()};
+  } else if (p.mode === 'fast') {
+    if (!isAwake(p.a) && sparkN(p.a) < 9) primary = {label: '빨리 한 판 더', run: () => go('quiz', {a: p.a, mode: 'fast'}, true)};
+    else { const t = nextTask(); if (t.type !== 'all' && !(t.a === p.a && t.type === 'wake')) primary = {label: '이어서 하기', run: () => startTask(t, true)}; }
   } else if (p.mode === 'all') {
     primary = {label: '섞어서 한 판 더', run: () => go('quiz', {mode: 'all'}, true)};
   } else if (!danDone(p.a)) {
@@ -2768,9 +3295,14 @@ SCREENS.result = function (p) {
       <p class="sub">한 번에 맞힌 문제 ${p.first}/${items.length}</p>
       ${single ? `<div class="dig">${boardView(p.a, {labels: true, up: p.grew, cover: newly.indexOf(p.a) >= 0})}</div>` : `<div class="res-grid">${items.map((it, i) => {
         const x = it[0], y = it[1], k = fk(x, y), up = p.grew && p.grew[k] != null;
-        return `<div class="cell s${stageOf(x, y)}${up ? ' up' : ''}" style="--i:${i}">${tic(x, y, stageOf(x, y))}<span>${x}×${y}</span></div>`;
+        return `<div class="cell s${stageOf(x, y)}${up ? ' up' : ''}${isFast(x, y) ? ' fast' : ''}" style="--i:${i}">${tic(x, y, stageOf(x, y))}<span>${x}×${y}</span></div>`;
       }).join('')}</div>`}
-      <p class="sub">${grewN ? `조각 ${grewN}개가 한 단계 드러났어요.` : '이번엔 바뀐 조각이 없어요. 다음 판에 또 기회가 있어요.'}</p>
+      <p class="sub">${[
+        grewN ? `조각 ${grewN}개가 한 단계 드러났어요.` : p.timed ? '' : '이번엔 바뀐 조각이 없어요. 다음 판에 또 기회가 있어요.',
+        p.timed ? `3초 안에 맞힌 문제 ${p.fast}/${p.timed}` : '',
+        sparkedN ? `새로 반짝인 조각 ${sparkedN}개` : '',
+        p.mode === 'fast' ? `반짝 조각 ${sparkN(p.a)}/9${sparkN(p.a) === 9 && danDone(p.a) ? ' · 생물이 깨어나요!' : ''}` : ''
+      ].filter(Boolean).join(' · ')}</p>
       <div class="res-actions">
         ${primary ? `<button class="btn btn-main" data-act="primary">${primary.label}</button>` : ''}
         ${second ? `<button class="btn btn-soft" data-act="second">${second.label}</button>` : ''}
@@ -2781,8 +3313,241 @@ SCREENS.result = function (p) {
   if (second) handlers.second = () => second.run();
   if (newly.length) { sfx.fanfare(); later(() => say(`${newly[0]}단 조각을 다 맞췄어! 누가 나올까?`), 500); }
   else if (grewN) { sfx.grow(); later(() => say(`조각 ${grewN}개가 드러났어!`), 500); }
+  else if (sparkedN) { sfx.grow(); later(() => say(`조각 ${sparkedN}개가 반짝반짝 빛나!`), 500); }
+  else if (p.timed) later(() => say(`3초 안에 ${p.fast}문제를 맞혔어! 잘했어!`), 400);
   else later(() => say('잘했어!'), 400);
   later(() => celebrate(newly), newly.length ? 1600 : 2000);
+};
+
+
+/* ═══════════════ 6. 시험 연습 ═══════════════ */
+// 학원 시험처럼: 고른 단을 순서대로 → 거꾸로 → 섞어서. 힌트가 없고, 틀린 문제는 다시 나오지 않아요.
+const EXAM = {
+  o: {label: '순서대로', sub: '×1부터 ×9까지 차례로', timed: false},
+  r: {label: '거꾸로', sub: '×9부터 ×1까지 거꾸로', timed: false},
+  m: {label: '섞어서', sub: '모두 섞어서 풀어요', timed: true}
+};
+const EXAM_ST = ['o', 'r', 'm'];
+const bySeq = sel => sel.slice().sort((x, y) => DANS.indexOf(x) - DANS.indexOf(y));
+function examSel() { const s = bySeq(((data.test && data.test.sel) || []).filter(a => DANS.indexOf(a) >= 0)); return s.length ? s : DANS.slice(0, 2); }
+const selKey = sel => bySeq(sel).join(',');
+const selName = sel => bySeq(sel).join('·') + '단';
+function examLog(sel) { return (data.test.log || {})[selKey(sel)] || {}; }
+function examPassed(sel) { const L = examLog(sel); return EXAM_ST.every(st => L[st] && L[st].ok); }
+function examItems(sel, st) {
+  const out = [];
+  if (st === 'm') { sel.forEach(a => { for (let b = 1; b <= 9; b++) out.push([a, b]); }); return shuffle(out); }
+  sel.forEach(a => { for (let i = 1; i <= 9; i++) out.push([a, st === 'r' ? 10 - i : i]); });
+  return out;
+}
+const fmtSec = n => n >= 60 ? `${Math.floor(n / 60)}분 ${n % 60}초` : `${n}초`;
+
+SCREENS.exam = function () {
+  let sel = examSel();
+  function draw() {
+    const key = selKey(sel), L = examLog(sel), passD = data.test.pass[key];
+    app.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn" data-act="back" aria-label="뒤로">${ICON.back}</button>
+        <div class="tb-title col"><b>시험 연습</b><span class="tb-sub">학원 시험처럼 힌트 없이 풀어요</span></div>
+      </div>
+      <p class="ex-h">어떤 단을 볼까요?</p>
+      <div class="ex-dans">${DANS.map(a => `<button class="ex-dan${sel.indexOf(a) >= 0 ? ' on' : ''}" data-act="pick" data-a="${a}" aria-pressed="${sel.indexOf(a) >= 0}">${a}단</button>`).join('')}</div>
+      ${passD ? `<div class="ex-pass">${ICON.stamp}<span><b>${selName(sel)} 통과!</b><small>${foundOn(passD, '통과했어요')}</small></span></div>` : ''}
+      <div class="ex-stages">${EXAM_ST.map((st, i) => {
+        const r = L[st], ok = r && r.ok;
+        const res = !r ? '아직 안 했어요' : ok ? `${dShort(r.d)} 통과` : `${r.n - r.w}/${r.n} 맞힘`;
+        return `<button class="ex-stage${ok ? ' ok' : ''}" data-act="stage" data-st="${st}">
+          <span class="num">${ok ? ICON.check : i + 1}</span>
+          <span class="txt"><b>${EXAM[st].label}</b><span>${EXAM[st].sub}</span></span>
+          <span class="ex-res">${res}${st === 'm' && r ? `<small>3초 안에 ${r.f}/${r.n}</small>` : ''}</span></button>`;
+      }).join('')}</div>
+      <p class="fine">세 가지를 모두 다 맞히면 통과 도장을 받아요.<br>틀린 문제는 끝나고 따로 연습할 수 있어요.</p>`;
+  }
+  draw();
+  handlers.pick = el => {
+    const a = +el.getAttribute('data-a'), i = sel.indexOf(a);
+    if (i >= 0) { if (sel.length === 1) { toast('단을 하나는 골라야 해요'); return; } sel.splice(i, 1); }
+    else sel = bySeq(sel.concat([a]));
+    data.test.sel = sel.slice(); save(); draw();
+  };
+  handlers.stage = el => go('examq', {sel: sel.slice(), st: el.getAttribute('data-st')});
+};
+
+SCREENS.examq = function (p) {
+  const sel = p.sel || examSel(), st = p.st || 'o', cfg = EXAM[st], items = examItems(sel, st), my = token;
+  let i = 0, input = '', locked = false, qAt = 0, keyAt = 0;
+  const t0 = Date.now(), res = [];
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" data-act="back" aria-label="그만하기">${ICON.close}</button>
+      <div class="ex-prog" aria-hidden="true"><i id="prog"></i></div>
+      <div class="qz-count" id="cnt"></div>
+    </div>
+    <p class="ex-tag">${selName(sel)} 시험 · ${cfg.label}</p>
+    <div class="qz" id="card"></div>
+    <div class="keypad">
+      ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button class="key" data-act="key" data-k="${d}">${d}</button>`).join('')}
+      <button class="key del" data-act="del" aria-label="지우기">${ICON.del}</button>
+      <button class="key" data-act="key" data-k="0">0</button>
+      <button class="key ok" data-act="ok" id="okb" aria-label="확인" disabled>${ICON.check}</button>
+    </div>`;
+  const card = $('#card'), cnt = $('#cnt'), okb = $('#okb'), prog = $('#prog');
+  function setSlot() {
+    const sl = $('#slot'); if (!sl) return;
+    sl.textContent = input || '?'; sl.className = 'slot' + (input ? '' : ' empty');
+    okb.disabled = !input;
+  }
+  function ask() {
+    if (token !== my) return;
+    if (i >= items.length) { done(); return; }
+    const x = items[i][0], y = items[i][1];
+    input = ''; locked = false;
+    card.innerHTML = `<div class="qz-q" aria-label="${x} 곱하기 ${y}"><span>${x}</span><span class="op">×</span><span>${y}</span><span class="op">=</span><span class="slot empty" id="slot">?</span></div>` +
+      (cfg.timed ? '<div class="speedbar" id="spd" aria-hidden="true"><i></i></div>' : '');
+    cnt.textContent = `${i + 1}/${items.length}`;
+    prog.style.width = (i / items.length * 100) + '%';
+    okb.disabled = true; qAt = performance.now(); keyAt = 0;
+  }
+  function press(d) {
+    if (locked) return;
+    if (!keyAt) { keyAt = performance.now(); const sb = $('#spd'); if (sb) sb.classList.add('stop'); }
+    if (input === '0') input = '';
+    if (input.length >= 2) return;
+    input += d; sfx.tap(); setSlot();
+  }
+  function submit() {
+    if (locked || !input) return;
+    locked = true;
+    const x = items[i][0], y = items[i][1], ans = x * y, ok = +input === ans, rt = (keyAt || performance.now()) - qAt;
+    const f = fact(x, y);
+    res.push({a: x, b: y, ok: ok, rt: Math.round(rt)});
+    countToday();
+    if (ok) { f.r = 0; noteAnswer(x, y, {ok: true, first: true, timed: cfg.timed, rt: rt}); }
+    else { f.w++; f.r = 1; noteAnswer(x, y, {ok: false, first: true}); }
+    saveLocal();
+    const sl = $('#slot');
+    sl.className = 'slot ' + (ok ? 'right' : 'fix'); sl.textContent = ans;
+    const next = () => { if (token === my) { i++; ask(); } };
+    if (ok) {
+      sfx.right();
+      if (st === 'm') later(next, 450);
+      else later(() => say(reading(x, y), {rate: 1.05, onend: () => later(next, 150)}), 120);
+    } else {
+      sfx.soft();
+      card.insertAdjacentHTML('beforeend', `<p class="ex-wrong">${x} × ${y} = ${ans}</p>`);
+      later(() => say(reading(x, y), {rate: .9, onend: () => later(next, 500)}), 200);
+    }
+  }
+  function done() {
+    const n = items.length, w = res.filter(r => !r.ok).length, f = res.filter(r => r.ok && r.rt <= FAST_MS).length;
+    const sec = Math.round((Date.now() - t0) / 1000), key = selKey(sel);
+    (data.test.log[key] || (data.test.log[key] = {}))[st] = {ok: w ? 0 : 1, n: n, w: w, f: f, sec: sec, d: todayKey(), at: Date.now()};
+    let newPass = false;
+    if (examPassed(sel) && !data.test.pass[key]) { data.test.pass[key] = todayKey(); newPass = true; }
+    save();
+    go('examres', {sel: sel, st: st, res: res, sec: sec, newPass: newPass}, true);
+  }
+  handlers.key = el => press(el.getAttribute('data-k'));
+  handlers.del = () => { if (locked) return; input = input.slice(0, -1); setSlot(); };
+  handlers.ok = () => submit();
+  keyHandler = e => {
+    if (/^[0-9]$/.test(e.key)) press(e.key);
+    else if (e.key === 'Backspace') handlers.del();
+    else if (e.key === 'Enter') submit();
+  };
+  ask();
+};
+
+SCREENS.examres = function (p) {
+  const sel = p.sel, st = p.st, cfg = EXAM[st], res = p.res || [], n = res.length;
+  const wrong = res.filter(r => !r.ok), slow = cfg.timed ? res.filter(r => r.ok && r.rt > FAST_MS) : [];
+  const ok = !wrong.length, L = examLog(sel), nextSt = EXAM_ST.find(s2 => !(L[s2] && L[s2].ok));
+  const quick = res.filter(r => r.ok && r.rt <= FAST_MS).length;
+  app.innerHTML = `
+    <div class="res">
+      ${ok ? PARADE : ''}
+      ${p.newPass ? `<div class="ex-stamp" aria-hidden="true">${ICON.stamp}<b>통과</b></div>` : ''}
+      <h2>${p.newPass ? `${selName(sel)}<br>시험 통과!` : ok ? `${cfg.label} 통과!` : '아깝다!<br>한 번 더 해 볼까?'}</h2>
+      <p class="sub">맞힌 문제 ${n - wrong.length}/${n} · 걸린 시간 ${fmtSec(p.sec || 0)}${cfg.timed ? ` · 3초 안에 ${quick}/${n}` : ''}</p>
+      ${wrong.length ? `<div class="ex-list"><b>틀린 문제</b>${wrong.map(r => `<span>${r.a}×${r.b}=${r.a * r.b}</span>`).join('')}</div>` : ''}
+      ${slow.length ? `<div class="ex-list slow"><b>3초가 넘은 문제</b>${slow.map(r => `<span>${r.a}×${r.b}</span>`).join('')}</div>` : ''}
+      <div class="ex-steps">${EXAM_ST.map(s2 => `<span class="${L[s2] && L[s2].ok ? 'ok' : ''}">${L[s2] && L[s2].ok ? ICON.check : ''}${EXAM[s2].label}</span>`).join('')}</div>
+      <div class="res-actions">
+        ${wrong.length || slow.length ? `<button class="btn btn-main" data-act="fix">${wrong.length ? '틀린' : '느렸던'} 문제만 연습</button>` : ''}
+        ${!ok ? `<button class="btn btn-soft" data-act="again">${cfg.label} 다시 하기</button>` : nextSt ? `<button class="btn btn-main" data-act="nextSt">${EXAM[nextSt].label} 하러 가기</button>` : ''}
+        <button class="btn btn-soft" data-act="hub">시험 연습으로</button>
+      </div>
+    </div>`;
+  handlers.fix = () => go('quiz', {mode: 'list', items: (wrong.length ? wrong : slow).map(r => [r.a, r.b])}, true);
+  handlers.again = () => go('examq', {sel: sel, st: st}, true);
+  handlers.nextSt = () => go('examq', {sel: sel, st: nextSt}, true);
+  handlers.hub = () => back();
+  if (ok) { sfx.fanfare(); later(() => say(p.newPass ? `${selName(sel)} 시험 통과! 정말 잘했어!` : `${cfg.label} 통과! 잘했어!`), 500); }
+  else { sfx.soft(); later(() => say('괜찮아! 틀린 문제만 다시 연습해 보자.'), 500); }
+  later(() => celebrate(), 2200);
+};
+
+/* ═══════════════ 7. 엄마 확인 ═══════════════ */
+const STATE_KO = {fast: '빨리 맞힘', slow: '맞혔지만 3초 넘음', wrong: '최근에 틀림', ok: '맞힘 (속도 기록 없음)', none: '아직 안 풀었어요'};
+SCREENS.parent = function () {
+  const t = todayNum(), dueT = dueOn(t), dueTm = dueOn(dayAfter(1)) - dueT;
+  const fastTotal = DANS.reduce((n, a) => n + sparkN(a), 0), weak = weakList();
+  const rows = DANS.map(a => {
+    let fast = 0, cells = '';
+    for (let b = 1; b <= 9; b++) {
+      const st = factState(a, b); if (st === 'fast') fast++;
+      cells += `<button class="pc ${st}" data-act="pc" data-a="${a}" data-b="${b}" aria-label="${a}×${b}, ${STATE_KO[st]}">${a * b}</button>`;
+    }
+    return `<div class="pr"><b>${a}단</b>${cells}<span class="pr-n">${fast}</span></div>`;
+  }).join('');
+  const days = [];
+  for (let k = 6; k >= 0; k--) {
+    const d = new Date(); d.setDate(d.getDate() - k);
+    const key = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    days.push({n: (data.hist || {})[key] || 0, lab: k === 0 ? '오늘' : '일월화수목금토'[d.getDay()]});
+  }
+  const maxN = Math.max(10, ...days.map(d => d.n));
+  const tests = Object.keys(data.test.log || {}).map(key => {
+    const sel = key.split(',').map(Number).filter(Boolean), L = data.test.log[key] || {}, passD = data.test.pass[key];
+    return `<div class="pa-test"><b>${selName(sel)}${passD ? ` <em>${dShort(passD)} 통과</em>` : ''}</b>${EXAM_ST.map(st => {
+      const r = L[st];
+      return `<span class="${r ? (r.ok ? 'ok' : 'no') : ''}">${EXAM[st].label} ${!r ? '–' : `${r.n - r.w}/${r.n}${st === 'm' ? ` (3초 안 ${r.f})` : ''} · ${dShort(r.d)}`}</span>`;
+    }).join('')}</div>`;
+  }).join('');
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" data-act="back" aria-label="뒤로">${ICON.back}</button>
+      <div class="tb-title col"><b>엄마 확인</b><span class="tb-sub">구구단 기록을 한눈에 봐요</span></div>
+    </div>
+    <div class="pa-sum">
+      <div><b>${todayCount()}</b><span>오늘 푼 문제</span></div>
+      <div><b>${dueT}</b><span>오늘 복습할 문제${dueTm > 0 ? `<br>내일 ${dueTm}개 더` : ''}</span></div>
+      <div><b>${fastTotal}<small>/81</small></b><span>3초 안에 맞히는 조각</span></div>
+    </div>
+    <h3 class="pa-h">구구단 표</h3>
+    <div class="pa-legend"><span class="fast">빨리</span><span class="slow">느림</span><span class="wrong">틀림</span><span class="ok">맞힘</span><span class="none">아직</span></div>
+    <div class="ptable">${rows}</div>
+    <p class="pa-note">빨리는 문제가 나오고 3초 안에 답을 누르기 시작한 문제예요. 맞힘은 차례로·빈칸 문제로만 맞혀서 속도 기록이 아직 없는 문제예요. 오른쪽 숫자는 그 단에서 빨리 맞히는 조각 수예요. 칸을 누르면 자세히 볼 수 있어요.</p>
+    ${weak.length ? `<button class="btn btn-main pa-btn" data-act="weak">틀림·느림 문제만 연습 (${weak.length}개)</button>` : ''}
+    <h3 class="pa-h">최근 7일 푼 문제</h3>
+    <div class="pa-week">${days.map(d => `<div><span class="bar"><i style="height:${Math.round(d.n / maxN * 100)}%"></i></span><b>${d.n || ''}</b><small>${d.lab}</small></div>`).join('')}</div>
+    <h3 class="pa-h">시험 연습 기록</h3>
+    ${tests || '<p class="pa-note">아직 시험 연습을 하지 않았어요.</p>'}`;
+  handlers.pc = el => {
+    const a = +el.getAttribute('data-a'), b = +el.getAttribute('data-b'), f = data.facts[fk(a, b)] || {}, st = factState(a, b);
+    const lines = [STATE_KO[st]];
+    if (f.ms) lines.push(`최근에 걸린 시간 ${(f.ms / 1000).toFixed(1)}초`);
+    lines.push(`한 번에 맞힌 횟수 ${f.c || 0}번 · 틀린 횟수 ${f.w || 0}번`);
+    if (f.s >= 3 && f.due) lines.push(f.due <= t ? '오늘 복습할 차례예요' : `다음 복습 ${dayLabel(f.due)}`);
+    else lines.push(`그림 단계: ${STAGE_KO[f.s || 0]}`);
+    openSheet('hint', `
+      <div class="pa-detail"><b>${a} × ${b} = ${a * b}</b><span class="pc ${st}">${STATE_KO[st]}</span>
+        <ul>${lines.slice(1).map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <button class="btn btn-soft" data-act="closeHint">닫기</button>`, true);
+  };
+  handlers.closeHint = () => closeSheet();
+  handlers.weak = () => go('quiz', {mode: 'weak'});
 };
 
 /* ═══════════════ 시작 ═══════════════ */
@@ -2792,6 +3557,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 if (inTop) { try { history.replaceState({ant: 1}, ''); } catch (e) {} }
+planReviews();
 render();
 // 다른 패드에서 바뀐 게 있으면 받아서 합치고, 첫 화면이면 다시 그려요
 function refreshIfIdle(changed) {
